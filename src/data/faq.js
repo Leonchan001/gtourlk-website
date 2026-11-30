@@ -6,7 +6,7 @@ export function getFaqs(lang) {
     return [
       {
         q: 'How much does a tour cost?',
-        a: `${price.minimumMinutes}-minute minimum; choose 60, 90 or 150 minutes. For 1–2 guests: NT$${price.oneToTwoHourly} per vehicle per hour. For 3 or more: NT$${price.threePlusHourlyPerPerson} per guest per hour, including groups using multiple vehicles. Add our official LINE account and book through LINE for 5% off. Private charters, companies and schools can ask for a tailored quote. Payment: cash or bank transfer. Bank details are provided after confirmation. The 150-minute tour includes a visit to the Folk Arts Museum; admission is NT$70 per person, paid by guests and not included in the tour fee.`,
+        a: `${price.minimumMinutes}-minute minimum; choose 60, 90 or 150 minutes. For 1–2 guests: NT$${price.oneToTwoHourly} per vehicle per hour. For 3 or more: NT$${price.threePlusHourlyPerPerson} per guest per hour, including groups using multiple vehicles. Add our official LINE account and book through LINE for 5% off. Private charters, companies and schools can ask for a tailored quote. Payment: cash or bank transfer. Bank details are provided after confirmation. The 150-minute tour includes a visit to the Folk Arts Museum: admission is NT$70 per person when you arrive on a GtourLK tour (NT$130 full price on your own), paid by guests at the door and not included in the tour fee.`,
       },
       {
         q: 'How many guests can ride?',
@@ -22,7 +22,7 @@ export function getFaqs(lang) {
       },
       {
         q: 'Are the routes fixed?',
-        a: 'No. The 60, 90 and 150-minute suggestions are starting points, not fixed packages. Your priorities come first; meeting points, traffic, queues and time at each sight shape the route. Stops count toward tour time. Extensions require guide availability and confirmation of the proportional extra fee before continuing.',
+        a: 'Not rigidly. The 90 and 150-minute tours follow a GtourLK standard route (see each tour page), and the 60-minute tour uses suggested sights. These are starting points, not fixed packages. Your priorities come first; meeting points, traffic, queues and time at each sight shape the route. Stops count toward tour time. Extensions require guide availability and confirmation of the proportional extra fee before continuing.',
       },
       {
         q: 'How far in advance should I book?',
@@ -41,7 +41,7 @@ export function getFaqs(lang) {
   return [
     {
       q: '費用怎麼收？',
-      a: `${price.minimumMinutes} 分鐘起訂，可選 60、90、150 分鐘。1–2 人為 NT$${price.oneToTwoHourly}／車／小時；3 人以上為 NT$${price.threePlusHourlyPerPerson}／人／小時，多車仍依總人數計費。加入官方 LINE 好友並透過 LINE 預約，享導覽費 95 折。包車、企業或學校團體可洽詢專案報價。付款方式：現金或銀行轉帳；匯款資訊於確認後提供。150 分鐘行程會進入民俗文物館參觀，門票 NT$70／人由旅客自行購買，不含在導覽費內。`,
+      a: `${price.minimumMinutes} 分鐘起訂，可選 60、90、150 分鐘。1–2 人為 NT$${price.oneToTwoHourly}／車／小時；3 人以上為 NT$${price.threePlusHourlyPerPerson}／人／小時，多車仍依總人數計費。加入官方 LINE 好友並透過 LINE 預約，享導覽費 95 折。包車、企業或學校團體可洽詢專案報價。付款方式：現金或銀行轉帳；匯款資訊於確認後提供。150 分鐘行程會進入民俗文物館參觀：搭導鹿導覽車入館門票為 NT$70／人（自行前往為全票 NT$130），由旅客現場購買，不含在導覽費內。`,
     },
     {
       q: '一台車可以坐幾個人？',
@@ -57,7 +57,7 @@ export function getFaqs(lang) {
     },
     {
       q: '路線固定嗎？可以延長嗎？',
-      a: '沒有固定套裝路線。60、90、150 分鐘景點只是參考，必去地點優先，其餘依上下車位置、路況、排隊與停留時間調整。停留皆計入導覽時間；若希望延長，需先由導覽員確認後續時段與按相同比例計算的加價金額，再繼續行程。',
+      a: '90、150 分鐘有導鹿的標準路線（見各路線頁），60 分鐘依參考景點安排；這些都是起點，不是不能改的套裝行程。必去地點優先，其餘依上下車位置、路況、排隊與停留時間調整。停留皆計入導覽時間；若希望延長，需先由導覽員確認後續時段與按相同比例計算的加價金額，再繼續行程。',
     },
     {
       q: '需要提前多久預約？',

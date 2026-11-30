@@ -106,7 +106,7 @@ export const EXPERIENCE_COPY = {
     },
     booking: {
       defaultRoute:
-        '沒有特別要求，就按所選時長的導鹿預設路線安排；想去特定地方，直接跟導覽員說明即可。',
+        '沒有特別要求，就按所選時長的導鹿標準路線安排；想去特定地方，直接跟導覽員說明即可。',
       title: ['你的鹿港，', '從這裡開始。'],
       intro:
         '選好導覽時間，把摘要帶到 LINE。路線交給我們，特別需求直接和導覽員聊。',
@@ -258,7 +258,7 @@ export const EXPERIENCE_COPY = {
     },
     booking: {
       defaultRoute:
-        'We follow the GtourLK default route for your chosen duration unless you request otherwise. Tell your guide directly about any special requests.',
+        'We follow the GtourLK standard route for your chosen duration unless you request otherwise. Tell your guide directly about any special requests.',
       title: ['Your Lukang', 'begins here.'],
       intro:
         'Choose your group size and tour length. Take your summary to LINE; your guide will help with the route and any special requests.',

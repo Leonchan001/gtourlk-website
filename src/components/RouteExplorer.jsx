@@ -20,8 +20,11 @@ const DRAWING = { 鹿港天后宮: 'tianhou', 鹿港龍山寺: 'longshan', 辜�
 const UI = {
   zh: {
     overview: { 60: '從北鹿港開始，認識天后宮、老街與桂花巷。', 90: '把時間留給廟宇與巷弄，從老街讀到龍山寺。', 150: '為宅邸、廟宇與老街多留一些時間，從容認識南北鹿港。' },
-    total: (km, m) => `全程步行約 ${m.toLocaleString('en')} 公尺，不含停留。`,
-    walk: (m, a, b) => `步行約 ${m} 公尺・${a}–${b} 分鐘`,
+    total: (km, m) => `步行示意：景點間距離合計約 ${m.toLocaleString('en')} 公尺。全程搭車，不必走完。`,
+    hopOff: '通常下車走走：',
+    hopOffDefault: '導覽員會挑一兩站下車走走，其餘在車上解說。',
+    easy: '想少走路？長輩、輪椅或嬰兒車請預約時告知，可改成多在車上解說；想改上車點（例如民宿），也請事先確認。',
+    walk: (m) => `相距約 ${m} 公尺`,
     others: '地圖上的其他景點', all: '全部 16 處景點', outside: '不在這條路線上，可與導覽員討論',
     more: '看完整介紹', cta: minutes => `詢問 ${minutes} 分鐘行程`, ctaSub: '下一步填寫日期與人數，由導鹿確認安排。',
     note: '路線為步行示意，不是車行路線或固定停靠；實際行程依需求、上下車地點、路況與停留時間安排。地圖街道依 OpenStreetMap 繪製，上北下南、東西南北等比例。',
@@ -29,8 +32,11 @@ const UI = {
   },
   en: {
     overview: { 60: 'Begin in northern Lukang with Tianhou, the old streets and Osmanthus Alley.', 90: 'Make time for temples and historic lanes, from the old streets to Longshan.', 150: 'Allow more time for mansions, temples and old streets across northern and southern Lukang.' },
-    total: (km) => `About ${km} km on foot in total, excluding time at each place.`,
-    walk: (m, a, b) => `About ${m} m on foot · ${a}–${b} min`,
+    total: (km) => `Walking guide only: about ${km} km between sights in total. You ride the whole way and never need to walk it all.`,
+    hopOff: 'We usually stop and walk at: ',
+    hopOffDefault: 'Your guide stops for a short walk at one or two sights and explains the rest from the vehicle.',
+    easy: 'Want less walking? Tell us about older guests, wheelchairs or strollers when you book, and your guide can explain more from the vehicle. Want a different pickup point, such as your guesthouse? Please confirm it in advance.',
+    walk: (m) => `About ${m} m apart`,
     others: 'Also on the map', all: 'All 16 places', outside: 'Not on this route; ask your guide about adding it',
     more: 'Read the full guide', cta: minutes => `Enquire about ${minutes} minutes`, ctaSub: 'Next, add your date and group size. Your guide will confirm the arrangements.',
     note: 'The line shows an example walk, not a vehicle route or guaranteed stops. Your guide adapts the visit to your interests, pickup point, traffic and time at each place. Streets drawn from OpenStreetMap, north up, true to scale.',
@@ -124,6 +130,8 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
             <p className="route-plan-name">{plan.minutes} {lang === 'zh' ? '分鐘' : 'min'}・{plan.title}</p>
             <p className="route-summary">{ui.overview[plan.minutes]}</p>
             <p className="route-total">{ui.total((metres / 1000).toFixed(1), Math.round(metres / 10) * 10)}</p>
+            <p className="route-hopoff">{plan.route ? <><strong>{ui.hopOff}</strong>{plan.route.hopOff.join(lang === 'zh' ? '、' : ', ')}</> : ui.hopOffDefault}</p>
+            <p className="route-easy">{ui.easy}</p>
             {offRoute && <article className="route-offroute" aria-live="polite">
               <p className="route-offroute-label">{ui.outside}</p>
               <h3>{selected[lang].name}</h3>
@@ -135,7 +143,7 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
                 const open = selectedId === place.id
                 const story = ATLAS_STORIES[place.id]
                 return <li key={place.id} className={open ? 'is-open' : ''}>
-                  {leg && <p className="route-walk">{ui.walk(Math.round(leg.meters / 10) * 10, Math.ceil(leg.meters / 80), Math.ceil(leg.meters / 60))}</p>}
+                  {leg && <p className="route-walk">{ui.walk(Math.round(leg.meters / 10) * 10)}</p>}
                   <div className="route-stop">
                     <button type="button" className="route-stop-head" aria-expanded={open} aria-controls={`route-stop-${index}`} onClick={() => toggle(place.id)}>
                       <span className="route-stop-number" aria-hidden="true">{index + 1}</span>

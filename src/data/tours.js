@@ -80,7 +80,7 @@ const TOUR_DEFINITIONS = [
         path: ['天后宮停車場旁上車', '日茂行', '鹿港天后宮', '新祖宮', '鹿港公會堂', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '興安宮・九曲巷・意樓', '丁家大宅', '和興青創基地', '謝家甕牆', '鹿港民俗文物館', '天后宮廣場下車'],
         hopOff: ['日茂行或新祖宮', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷（意樓、十宜樓）', '丁家大宅', '鹿港民俗文物館（入館參觀）'],
         notes: [
-          '民俗文物館需購票入館，門票 NT$70／人，由旅客自行購買，不含在導覽費內。',
+          '民俗文物館需購票入館：搭導鹿導覽車為 NT$70／人（自行前往為全票 NT$130），由旅客現場購買，不含在導覽費內。',
           '週一休館：日茂行、丁家大宅、民俗文物館；週二休館：丁家大宅。',
         ],
       },
@@ -98,7 +98,7 @@ const TOUR_DEFINITIONS = [
         path: ['Pick-up beside the Tianhou Temple car park', 'Rimao Hang', 'Lukang Tianhou Temple', 'Xinzu Temple', 'Lukang Public Hall', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Xing’an Temple · Nine-Turns Lane · Yi House', 'Ding Family Mansion', 'Hexing Creative Hub', 'Xie Family Urn Wall', 'Lukang Folk Arts Museum', 'Drop-off at Tianhou Temple square'],
         hopOff: ['Rimao Hang or Xinzu Temple', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane (Yi House, Shiyi House)', 'Ding Family Mansion', 'Lukang Folk Arts Museum (with a visit inside)'],
         notes: [
-          'The Folk Arts Museum charges admission of NT$70 per person, paid by guests and not included in the tour fee.',
+          'Folk Arts Museum admission is NT$70 per person when you arrive on a GtourLK tour (NT$130 full price on your own), paid by guests at the door and not included in the tour fee.',
           'Closed on Mondays: Rimao Hang, Ding Family Mansion and the Folk Arts Museum. Closed on Tuesdays: Ding Family Mansion.',
         ],
       },
