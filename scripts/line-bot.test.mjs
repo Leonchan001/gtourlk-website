@@ -738,3 +738,53 @@ test('pick-up buttons start with 天后宮停車場旁; staff cards warn about M
   assert.equal(bot.ctx.closedNote('2026-12-15'), '週二：丁家大宅休館')
   assert.equal(bot.ctx.closedNote('2026-12-17'), '')
 })
+
+test('review invite: a second tap while the first is sending does not push again', () => {
+  const bot = load({ props: { PUSH_TO: MOM } })
+  finish(bot)
+  const invite = buttons(pushes(bot)[0].body.messages[0]).find((a) => a.label === '邀請留評論')
+  const before = pushes(bot).length
+  // The other staff member has already claimed the invite but the push has not finished yet.
+  bot.getSheet().rows[1][18] = '送出中'
+  send(bot, pb(invite.data, null, MOM))
+  assert.equal(pushes(bot).length, before)
+  assert.match(lastReply(bot)[0].text, /已經邀請過/)
+})
+
+test('review invite: a failed push leaves no claim and can be retried', () => {
+  const bot = load({ props: { PUSH_TO: MOM } })
+  finish(bot)
+  const invite = buttons(pushes(bot)[0].body.messages[0]).find((a) => a.label === '邀請留評論')
+  const limit = bot.store.PUSH_MONTHLY_LIMIT
+  bot.store.PUSH_MONTHLY_LIMIT = '0'
+  const before = pushes(bot).length
+  send(bot, pb(invite.data, null, MOM))
+  assert.equal(pushes(bot).length, before)
+  assert.equal(bot.getSheet().rows[1][18], '')
+  assert.notEqual(bot.getSheet().rows[1][16], '已搭乘')
+  if (limit === undefined) delete bot.store.PUSH_MONTHLY_LIMIT
+  else bot.store.PUSH_MONTHLY_LIMIT = limit
+  send(bot, pb(invite.data, null, MOM))
+  assert.equal(pushes(bot).length, before + 1)
+  assert.match(String(bot.getSheet().rows[1][18]), /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/)
+})
+
+test('setup only replaces its own triggers', () => {
+  const bot = load()
+  const triggers = ['sendMorningDigest', 'healthCheck', 'someoneElsesJob'].map((name) => ({ getHandlerFunction: () => name }))
+  const deleted = []
+  const created = []
+  const builder = (name) => {
+    const b = { timeBased: () => b, everyDays: () => b, everyHours: () => b, atHour: () => b, inTimezone: () => b, create: () => created.push(name) }
+    return b
+  }
+  bot.ctx.ScriptApp = {
+    getProjectTriggers: () => triggers,
+    deleteTrigger: (t) => deleted.push(t.getHandlerFunction()),
+    newTrigger: builder,
+  }
+  bot.ctx.SpreadsheetApp.newDataValidation = () => { throw new Error('not needed') }
+  bot.ctx.setup()
+  assert.deepEqual(deleted.sort(), ['healthCheck', 'sendMorningDigest'])
+  assert.deepEqual(created.sort(), ['healthCheck', 'sendMorningDigest'])
+})

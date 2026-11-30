@@ -61,13 +61,18 @@ var PRICING = { oneToTwoHourly: 600, threePlusHourlyPerPerson: 200, guestsPerVeh
 // ---------------------------------------------------------------- 安裝
 
 /** 安裝時在編輯器手動執行一次：建立試算表分頁、WEBHOOK_KEY、綁定碼，以及每天早上推送晚間詢問的觸發。 */
+var OWN_TRIGGERS = ['sendMorningDigest', 'healthCheck'];
+
 function setup() {
   var sheet = logSheet();
   try {
     var rule = SpreadsheetApp.newDataValidation().requireValueInList(RESULTS, true).setAllowInvalid(true).build();
     sheet.getRange(2, COL['結果'], 1000, 1).setDataValidation(rule);
   } catch (err) { console.warn('結果欄下拉選單沒設成功：' + err); }
-  ScriptApp.getProjectTriggers().forEach(function (t) { ScriptApp.deleteTrigger(t); });
+  // Only rebuild the triggers this file owns, so other schedules in the same project survive.
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (OWN_TRIGGERS.indexOf(t.getHandlerFunction()) !== -1) ScriptApp.deleteTrigger(t);
+  });
   ScriptApp.newTrigger('sendMorningDigest').timeBased().everyDays(1)
     .atHour(Number(prop('REPLY_START_HOUR'))).inTimezone(TZ).create();
   ScriptApp.newTrigger('healthCheck').timeBased().everyHours(1).create();
@@ -1140,7 +1145,7 @@ function handleStaffAction(data, staffId, replyToken, now) {
   if (listProp('PUSH_TO').indexOf(staffId) === -1) return;
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
-  var sheet, row, r;
+  var sheet, row, r, claimed = false;
   try {
     sheet = logSheet();
     row = data.id ? findRow(sheet, data.id) : 0;
@@ -1150,6 +1155,10 @@ function handleStaffAction(data, staffId, replyToken, now) {
       if (CARD_RESULTS.indexOf(data.v) === -1) return;
       sheet.getRange(row, COL['結果'], 1, 1).setValues([[data.v]]);
       r[COL['結果'] - 1] = data.v;
+    } else if (!r[COL['已邀評論'] - 1]) {
+      // Claim the invite while still holding the lock, so two staff tapping at once send it only once.
+      sheet.getRange(row, COL['已邀評論'], 1, 1).setValues([[INVITE_SENDING]]);
+      claimed = true;
     }
   } finally {
     lock.releaseLock();
@@ -1160,11 +1169,17 @@ function handleStaffAction(data, staffId, replyToken, now) {
     return reply(replyToken, [staffCard(rowKind(r), trip, now, '', data.v, invited)]);
   }
   // 邀請留評論
-  if (invited) return reply(replyToken, [text('已經邀請過 ' + (trip.name || '這位旅客') + ' 了。')]);
+  if (invited || !claimed) return reply(replyToken, [text('已經邀請過 ' + (trip.name || '這位旅客') + ' 了。')]);
   var msg = trip.lang === 'en'
     ? 'Thank you for touring Lukang with GtourLK 🦌\nIf you enjoyed it, would you leave us a quick Google review? It means a lot to us.\n' + prop('REVIEW_URL')
     : '謝謝您搭乘導鹿的鹿港導覽 🦌\n如果玩得開心，願意花一分鐘幫我們留個 Google 評論嗎？對我們幫助很大！\n' + prop('REVIEW_URL');
-  if (!pushTo([trip.userId], [text(msg)], now)) {
+  var sent = false;
+  try {
+    sent = pushTo([trip.userId], [text(msg)], now);
+  } finally {
+    if (!sent) releaseInvite(sheet, row);
+  }
+  if (!sent) {
     return reply(replyToken, [text('這個月的推播額度不夠，沒有送出。可以直接到聊天室貼評論連結：\n' + prop('REVIEW_URL'))]);
   }
   var stamp = Utilities.formatDate(now, TZ, 'yyyy-MM-dd HH:mm');
@@ -1176,6 +1191,20 @@ function handleStaffAction(data, staffId, replyToken, now) {
     lock.releaseLock();
   }
   reply(replyToken, [text('已邀請 ' + (trip.name || '這位旅客') + ' 留評論 ⭐'), staffCard(rowKind(r), trip, now, '', '已搭乘', true)]);
+}
+
+var INVITE_SENDING = '送出中';
+
+/** The push failed: clear the claim so staff can try again later. */
+function releaseInvite(sheet, row) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    var cell = sheet.getRange(row, COL['已邀評論'], 1, 1);
+    if (cell.getValues()[0][0] === INVITE_SENDING) cell.setValues([['']]);
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** 推給所有綁定的負責人。 */
