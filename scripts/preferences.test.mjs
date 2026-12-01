@@ -70,7 +70,7 @@ for (const lang of ['zh', 'en'])
     )
     assert.match(
       summary,
-      lang === 'zh' ? /導鹿預設路線/ : /GtourLK default route/,
+      lang === 'zh' ? /導鹿標準路線/ : /GtourLK standard route/,
     )
     assert.doesNotMatch(
       summary,

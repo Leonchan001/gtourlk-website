@@ -30,7 +30,9 @@
 
 .route-plan-name { margin: 0; color: var(--muted); font-size: 15px; }
 .route-summary { margin: 6px 0 4px; font: 22px/1.6 var(--serif); }
-.route-total { margin: 0 0 20px; color: var(--muted); font-size: 15px; }
+.route-total { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.route-hopoff { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+.route-easy { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 
 .route-stops { list-style: none; margin: 0; padding: 0; }
 .route-walk { margin: 0 0 0 23px; padding: 6px 0 6px 26px; border-left: 2px dotted var(--accent); color: var(--muted); font-size: 14px; }

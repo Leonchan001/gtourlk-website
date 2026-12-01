@@ -56,7 +56,7 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
     '10:30',
     '6 位',
     '150 分鐘',
-    '導鹿預設路線',
+    '導鹿標準路線',
     '停車場',
     '折疊輪椅',
     '2 台',
@@ -68,7 +68,7 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
     assert.ok(zh.includes(text), text)
   const en = bookingSummary(trip, 'en')
   for (const text of [
-    'GtourLK default route',
+    'GtourLK standard route',
     'NT$2,850',
     'Campaign coupons are not included',
     'Mobile: 0912-345-678',
@@ -77,7 +77,7 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
 })
 test('guide-choice summary has no fabricated stops or booking confirmation', () => {
   const summary = bookingSummary(INITIAL_TRIP, 'zh')
-  assert.ok(summary.includes('導鹿預設路線'))
+  assert.ok(summary.includes('導鹿標準路線'))
   assert.ok(summary.includes('日期：待確認'))
   assert.ok(summary.includes('麻煩協助確認'))
 })
