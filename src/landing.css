@@ -93,3 +93,24 @@ figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
 }
+
+/* Gentle arrival on sight and route pages, CSS only (these pages ship no JS). */
+@keyframes lp-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes lp-settle { from { transform: scale(1.05); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero-copy > *, .lp-intro > * { animation: lp-rise 650ms var(--ease) both; }
+  .lp-hero-copy > :nth-child(2), .lp-intro > :nth-child(2) { animation-delay: 90ms; }
+  .lp-hero-copy > :nth-child(3), .lp-intro > :nth-child(3) { animation-delay: 180ms; }
+  .lp-hero-copy > :nth-child(n + 4), .lp-intro > :nth-child(n + 4) { animation-delay: 260ms; }
+  .lp-hero-figure img { animation: lp-settle 1600ms var(--ease) both; }
+  .lp-cards img { transition: transform 700ms var(--ease); }
+  .lp-cards a:hover img { transform: scale(1.04); }
+  /* Cards and stops fade in as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .lp-cards > li, .lp-stops > li, .lp-highlights > * {
+      animation: lp-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}

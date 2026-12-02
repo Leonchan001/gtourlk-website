@@ -1,0 +1,59 @@
+/* Motion layer: arrivals, scroll reveals and press feedback.
+   Only opacity and transform move, so layout never shifts.
+   Everything here is off when the visitor asks for reduced motion. */
+@keyframes motion-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes motion-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+@keyframes motion-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+@keyframes motion-dock { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: copy arrives line by line, the photo settles into place. */
+  .hero h1 { animation: none; }
+  .hero-copy > .eyebrow,
+  .hero h1 > span,
+  .hero-intro,
+  .hero-script,
+  .hero-facts,
+  .hero-actions,
+  .hero-reservation { animation: motion-rise 700ms var(--ease) both; }
+  .hero h1 > span { display: inline-block; }
+  .hero-copy > .eyebrow { animation-delay: 40ms; }
+  .hero h1 > span:nth-child(1) { animation-delay: 120ms; }
+  .hero h1 > span:nth-child(2) { animation-delay: 220ms; }
+  .hero h1 > span:nth-child(3) { animation-delay: 320ms; }
+  .hero h1 > span:nth-child(4) { animation-delay: 420ms; }
+  .hero-script, .hero-intro { animation-delay: 420ms; }
+  .hero-facts { animation-delay: 500ms; }
+  .hero-actions { animation-delay: 580ms; }
+  .hero-reservation { animation-delay: 640ms; }
+  .hero-figure picture img { animation: motion-settle 1800ms var(--ease) both; }
+  .hero-explore > span { animation: motion-nudge 1400ms var(--ease) 1200ms 3; }
+
+  /* Scroll reveals (set up by src/motion.js). */
+  [data-reveal] {
+    transition: opacity 760ms var(--ease), transform 760ms var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal='wait'] { opacity: 0; transform: translateY(28px); }
+  .brand-panorama[data-reveal] img { transition: transform 1400ms var(--ease); }
+  .brand-panorama[data-reveal='wait'] img { transform: scale(1.06); }
+
+  /* Press and hover feedback. */
+  .button, .quick-contact a, .quick-contact button {
+    transition: background-color var(--motion-ui), border-color var(--motion-ui), color var(--motion-ui),
+      transform var(--micro) var(--ease), box-shadow var(--micro) var(--ease);
+  }
+  .button:active, .quick-contact a:active, .quick-contact button:active { transform: scale(.97); }
+  .reviews-quotes > * { transition: opacity 760ms var(--ease), transform 300ms var(--ease); }
+  .reviews-quotes > [data-reveal] { transition: opacity 760ms var(--ease) var(--reveal-delay, 0ms), transform 760ms var(--ease) var(--reveal-delay, 0ms); }
+
+  /* The floating LINE / phone bar slides up instead of popping in. */
+  .floating-booking { animation: motion-dock 360ms var(--ease) both; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgb(0 0 0 / .14); }
+  .button:active { transform: translateY(0) scale(.97); box-shadow: none; }
+  .people-photo img, .brand-panorama img { transition: transform 900ms var(--ease); }
+  .people-photo:hover img { transform: scale(1.03); }
+}
