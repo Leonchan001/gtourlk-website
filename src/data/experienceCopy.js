@@ -1,19 +1,23 @@
 import { BUSINESS } from './business.js'
+import { TOUR_PRICING } from './tours.js'
 
 const [asOfYear, asOfMonth] = BUSINESS.reviewsAsOf.split('-').map(Number)
+// Worked price example (2 guests, 90 minutes) using the calculator's formula.
+const exampleTotal = TOUR_PRICING.oneToTwoHourly * 1.5
+const exampleLine = Math.round(exampleTotal * TOUR_PRICING.lineDiscountRate)
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 
 export const EXPERIENCE_COPY = {
   zh: {
     hero: {
-      kicker: '在地人帶路・鹿港慢旅行',
+      kicker: '鹿港四輪電動車導覽・在地人帶路',
       lines: ['鹿港，', '值得慢慢來。'],
-      intro: '和熟悉鹿港的人同車，從一條巷弄開始，聽見一座老城的故事。',
+      intro: '導覽員兼司機，全程和你同車。60／90／150 分鐘，走天后宮、老街、龍山寺，長輩同行也輕鬆。',
       book: '預約導覽',
-      explore: '探索行程',
+      explore: '看路線與時間',
       note: '建議提前預約・臨時有空檔也可來電詢問',
       photo: '桂花巷藝術村 ／ 導鹿四輪電動導覽車',
-      metadata: '60–150 分鐘 ／ 在地導覽員全程同車',
+      metadata: '每車最多 5 位成人 ／ LINE 預約 95 折',
     },
     brand: {
       title: ['有些地方，走過。', '有些故事，', '有人帶你才懂。'],
@@ -91,7 +95,7 @@ export const EXPERIENCE_COPY = {
       large: '3 人以上',
       vehicle: '每車／小時',
       person: '每人／小時',
-      note: '60 分鐘起訂，可選 90／150 分鐘。每車最多 5 位成人；6 人以上安排多台車，仍依總人數計費。',
+      note: `60 分鐘起訂，可選 90／150 分鐘。每車最多 5 位成人；6 人以上安排多台車，仍依總人數計費。例如 2 人 90 分鐘 NT$${exampleTotal}，LINE 預約 95 折為 NT$${exampleLine}。`,
       calculator: '算算這趟旅程',
       guests: '同行人數',
       duration: '導覽時間',
@@ -160,12 +164,12 @@ export const EXPERIENCE_COPY = {
       kicker: 'Lukang · Private electric tours',
       lines: ['Through the lanes.', 'Into the stories', 'of Lukang.'],
       intro:
-        'Ride with someone who knows these streets. A quiet electric vehicle, a local guide, and an old town with stories to tell.',
+        'A private electric-vehicle tour of Lukang, 60 to 150 minutes. Your local guide drives and rides with you, from Tianhou Temple and the old streets to Longshan Temple.',
       book: 'Plan your visit',
-      explore: 'Find your route',
+      explore: 'Routes & times',
       note: 'Advance booking recommended · Call for last-minute availability',
       photo: 'Osmanthus Alley Art Village / GtourLK',
-      metadata: '60–150 minutes / Your local guide rides with you',
+      metadata: 'Up to 5 adults per vehicle / 5% off when you book on LINE',
     },
     brand: {
       title: ['Some places you pass.', 'Some stories', 'you are invited into.'],
@@ -246,7 +250,7 @@ export const EXPERIENCE_COPY = {
       large: '3+ guests',
       vehicle: 'per vehicle / hour',
       person: 'per guest / hour',
-      note: '60-minute minimum, with 90 and 150-minute options. Up to five adults per vehicle. Groups of six or more use multiple vehicles and are charged by total guest count.',
+      note: `60-minute minimum, with 90 and 150-minute options. Up to five adults per vehicle. Groups of six or more use multiple vehicles and are charged by total guest count. Example: 2 guests for 90 minutes is NT$${exampleTotal}, or NT$${exampleLine} with the 5% LINE booking discount.`,
       calculator: 'Estimate your tour',
       guests: 'Guests travelling',
       duration: 'Tour length',
