@@ -1,4 +1,4 @@
-export const CAMPAIGN_END = new Date('2026-11-01T00:00:00+08:00').getTime()
+export const CAMPAIGN_END = new Date('2027-03-01T00:00:00+08:00').getTime()
 export const COUPON_LINE_URL = 'https://line.me/R/ti/p/@lukang2012'
 export const CAMPAIGN_SOURCE_URL =
   'https://www.facebook.com/tkfl.tw/posts/1672752741526725/'
@@ -8,7 +8,7 @@ export const CAMPAIGN_COPY = {
     noticeLabel: '期間限定',
     noticeText: '150 分鐘導覽｜LINE 95 折後，每車再折 NT$50',
     noticeLink: '查看領券方式',
-    eyebrow: 'SPECIAL OFFER · 2026.08.15—10.31',
+    eyebrow: 'SPECIAL OFFER · 2026.08.15—2027.02.28',
     heading: '先領券，再預約。\n帶你從鹿港出發，也把優惠帶上車。',
     intro:
       '導鹿是「鹿港上青生活圈｜走鹿食光飽盒」38 間合作店家之一。活動期間預約 150 分鐘導覽，可先享導鹿官方 LINE 預約 95 折，再憑活動優惠券每車折 NT$50。',
@@ -41,7 +41,7 @@ export const CAMPAIGN_COPY = {
     rules: [
       '適用 150 分鐘導覽；每台車限用 1 張有效優惠券。',
       '多人分乘多台車時，每台車須分別出示並核銷 1 張有效優惠券。',
-      '活動至 2026 年 10 月 31 日；實際使用期限及核銷規則以當月券面為準。',
+      '活動至 2027 年 2 月 28 日；實際使用期限及核銷規則以當月券面為準。',
     ],
     source: '查看活動官方說明',
     distinction: '領券請至鹿港囝仔 LINE；預約與行程確認請回到導鹿官方 LINE。',
@@ -51,7 +51,7 @@ export const CAMPAIGN_COPY = {
     noticeText:
       '150-min tour｜5% LINE booking discount + NT$50 off per vehicle',
     noticeLink: 'How to claim',
-    eyebrow: 'SPECIAL OFFER · AUG 15—OCT 31, 2026',
+    eyebrow: 'SPECIAL OFFER · AUG 15, 2026—FEB 28, 2027',
     heading: 'Claim the coupon first.\nThen book your Lukang ride.',
     intro:
       'GtourLK is one of 38 partners in the “Walk Lukang, Taste the Town” campaign. Book a 150-minute tour during the campaign to receive our 5% official LINE booking discount, plus another NT$50 off each vehicle with a valid campaign coupon.',
@@ -84,7 +84,7 @@ export const CAMPAIGN_COPY = {
     rules: [
       'Valid for the 150-minute tour; one valid coupon per vehicle.',
       'For multiple vehicles, one separate valid coupon is required for each vehicle.',
-      'Campaign ends Oct 31, 2026. Validity and redemption terms follow the current month’s coupon screen.',
+      'Campaign ends Feb 28, 2027. Validity and redemption terms follow the current month’s coupon screen.',
     ],
     source: 'View the official campaign post',
     distinction:
