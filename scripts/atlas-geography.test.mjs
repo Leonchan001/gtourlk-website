@@ -68,7 +68,9 @@ test('duration paths use connected real street edges, not point-to-point chords'
       assert.ok(Math.abs(measured - leg.meters) <= .5)
     })
   }
-  assert.ok(!ATLAS_ITINERARIES[150].order.includes('摸乳巷'), 'plans are not cumulative')
+  // Map numbering follows the operator's real route (tours.js route.path).
+  assert.deepEqual(ATLAS_ITINERARIES[150].order.slice(0, 6), ATLAS_ITINERARIES[90].order)
+  assert.equal(ATLAS_ITINERARIES[150].order.at(-1), '辜家大宅')
 })
 
 test('walking estimates derive from short connected legs, not whole-tour duration', () => {

@@ -1,4 +1,4 @@
-import { BUSINESS } from '../data/business'
+import { BUSINESS, phoneText } from '../data/business'
 import { EXPERIENCE_COPY } from '../data/experienceCopy'
 import { useLanguage } from '../i18n'
 import { getTourPlans } from '../data/tours'
@@ -65,7 +65,7 @@ export default function Footer() {
                 className="footer-phone"
               >
                 <small>{copy.header.phoneLabels[i]}</small>
-                {phone.display}
+                {phoneText(phone, lang)}
               </a>
             ))}
           </div>

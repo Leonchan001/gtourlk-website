@@ -87,7 +87,11 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
   const copy = EXPERIENCE_COPY[lang].route
   const ui = UI[lang]
   const plans = getTourPlans(lang)
-  const plan = plans.find(item => item.minutes === trip.minutes) || plans[1]
+  // Browsing a tab only changes the map. The booking calculator keeps its own
+  // duration until the guest presses the route button below.
+  const [viewMinutes, setViewMinutes] = useState(trip.minutes)
+  useEffect(() => { setViewMinutes(trip.minutes) }, [trip.minutes])
+  const plan = plans.find(item => item.minutes === viewMinutes) || plans[1]
   const itinerary = ATLAS_ITINERARIES[plan.minutes] || ATLAS_ITINERARIES[90]
   const [selectedId, setSelectedId] = useState(itinerary.order[0])
   const tabs = useRef([])
@@ -98,7 +102,7 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
   const offRoute = selected && !itinerary.order.includes(selected.id)
   const metres = itinerary.legs.reduce((sum, leg) => sum + leg.meters, 0)
 
-  function selectDuration(index) { updateTrip({ minutes: plans[index].minutes }) }
+  function selectDuration(index) { setViewMinutes(plans[index].minutes) }
   function keySelect(event, index) {
     const last = plans.length - 1
     const next = event.key === 'ArrowRight' ? (index + 1) % plans.length : event.key === 'ArrowLeft' ? (index + last) % plans.length : event.key === 'Home' ? 0 : event.key === 'End' ? last : null

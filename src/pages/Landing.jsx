@@ -1,7 +1,7 @@
 // Static sight and route pages: build-time HTML only, no client JavaScript.
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { BUSINESS, lineMessageUrl } from '../data/business.js'
+import { BUSINESS, lineMessageUrl, phoneText } from '../data/business.js'
 import { SITE_COPY } from '../data/siteCopy.js'
 import { getTourPlans } from '../data/tours.js'
 import {
@@ -101,7 +101,7 @@ function Header({ lang, alternate }) {
           </span>
         </a>
         <nav aria-label={copy.home}>
-          <a href={placesPath(lang)}>{copy.places}</a>
+          <a className="lp-nav-places" href={placesPath(lang)}>{copy.places}</a>
           <a href={`${homePath(lang)}#routes`}>{copy.routes}</a>
           <a href={alternate} lang={copy.switchLang} hrefLang={copy.switchLang}>
             {copy.switchLabel}
@@ -143,7 +143,7 @@ function Cta({ lang, title, lineText, showPrice = true }) {
           {copy.book} <span aria-hidden="true">↗</span>
         </a>
         <a className="lp-text-link" href={`tel:${phone.tel}`}>
-          {phone.display}
+          {phoneText(phone, lang)}
         </a>
         <a className="lp-text-link" href={`${homePath(lang)}#contact`}>
           {copy.plan} <span aria-hidden="true">→</span>
@@ -177,7 +177,7 @@ function Footer({ lang, year }) {
           </a>
           {BUSINESS.phones.map((phone, i) => (
             <a key={phone.tel} href={`tel:${phone.tel}`}>
-              {SITE_COPY[lang].header.phoneLabels[i]}・{phone.display}
+              {SITE_COPY[lang].header.phoneLabels[i]}・{phoneText(phone, lang)}
             </a>
           ))}
         </div>

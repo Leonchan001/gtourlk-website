@@ -30,7 +30,19 @@ export function getFaqs(lang) {
       },
       {
         q: 'How far in advance should I book?',
-        a: 'Advance booking is recommended. Call for last-minute requests; we can arrange a ride when a slot and vehicle are available. For weekends and holidays, we recommend contacting us by LINE or phone three days ahead. There are no fixed departures; we confirm the departure time with you.',
+        a: 'You can book ahead or on the day, subject to availability. For same-day tours, message us on LINE or call and we confirm whether a vehicle and guide are free. There are no fixed departures; we confirm the departure time with you.',
+      },
+      {
+        q: 'Is the tour in English?',
+        a: 'We have an English-speaking guide. Please mention that you need an English tour when you book, so we can arrange that guide for you.',
+      },
+      {
+        q: 'Will we share the vehicle with other travellers?',
+        a: 'No. Every tour is private to your group; we never combine bookings. Groups of six or more use more than one vehicle.',
+      },
+      {
+        q: 'How are children charged?',
+        a: `Children under 6 pay half the per-guest rate: NT$${price.threePlusHourlyPerPerson * price.childRate} per child per hour. Each vehicle still costs at least NT$${price.oneToTwoHourly} per hour, so for small groups the price is often the vehicle minimum. Enter children in the booking form and the estimate shows the calculation.`,
       },
       {
         q: 'Do you offer local pick-ups and rides without a tour?',
@@ -69,7 +81,19 @@ export function getFaqs(lang) {
     },
     {
       q: '需要提前多久預約？',
-      a: '建議提前預約；臨時需求也歡迎來電，有空檔與車輛即可協助安排。假日與連假建議提早 3 天以 LINE 或電話聯繫，較容易安排希望的出發時間。沒有固定班次，出發時間由雙方確認。',
+      a: '可提前預約，也可當天預約（依當天空車確認）。當天想出發，請用 LINE 或電話詢問，我們確認有空車與導覽員就能安排。沒有固定班次，出發時間由雙方確認。',
+    },
+    {
+      q: '有英文導覽嗎？',
+      a: '有，我們有一位英文導覽員。需要英文導覽，請在預約時告知，我們會為你安排。',
+    },
+    {
+      q: '會和其他旅客併車嗎？',
+      a: '不會。每一趟都是你們這一組的私人導覽，不併車；6 人以上安排多台車。',
+    },
+    {
+      q: '小孩怎麼收費？',
+      a: `6 歲以下兒童半價，每人每小時 NT$${price.threePlusHourlyPerPerson * price.childRate}；但每車每小時最低 NT$${price.oneToTwoHourly}，人數少時通常以每車最低價計算。在預約表單填入兒童人數，試算會列出算式。`,
     },
     {
       q: '有提供一般接送嗎？',

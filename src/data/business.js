@@ -18,13 +18,18 @@ export const BUSINESS = {
   googleReviewsUrl:
     'https://www.google.com/search?q=%E5%B0%8E%E9%B9%BF&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_4VIyVstdjrYJ2nmzpvUvQgPKsuO58_cMHDtn2h0SErbUNni7cM43gVwfHNzp_rUIoLlhdGIV0P3fu6ExxbAtlsYqC9dZfrcxCPyILu5j9llu9cf45D0LNoVTb7WdAqFkwys5dw%3D',
   phones: [
-    { label: '預約專線', tel: '+886927013167', display: '0927-013-167' },
-    { label: '預約專線（備用）', tel: '+886927291828', display: '0927-291-828' },
-    { label: '店面市話', tel: '+88647740142', display: '(04) 7740-142' },
+    { label: '預約專線', tel: '+886927013167', display: '0927-013-167', displayEn: '+886-927-013-167' },
+    { label: '預約專線（備用）', tel: '+886927291828', display: '0927-291-828', displayEn: '+886-927-291-828' },
+    { label: '店面市話', tel: '+88647740142', display: '(04) 7740-142', displayEn: '+886-4-7740-142' },
   ],
 }
 
 // LINE URL scheme: https://line.me/R/oaMessage/{LINE ID}/?{URL-encoded text}
 export function lineMessageUrl(text) {
   return `${BUSINESS.lineMessageBase}?${encodeURIComponent(text)}`
+}
+
+// Visitors from abroad need the country code to dial.
+export function phoneText(phone, lang) {
+  return lang === 'en' ? phone.displayEn : phone.display
 }
