@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>導鹿 GtourLK — 首頁改版示意</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f0e4; --paper:#fffdf7; --ink:#2c2118; --muted:#6f6152;
+  --brick:#9e3b24; --brick-d:#83301d; --line:#ded0ba; --sand:#efe5d2;
+  --green:#159947; --green-d:#0e7c39; --gold:#b07d2b;
+  --serif:"Noto Serif TC","Songti TC",serif; --sans:"Noto Sans TC","PingFang TC",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;
+  padding-bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #d98a5f;outline-offset:2px}
+
+/* 示意標示列 */
+.mockbar{background:#33241a;color:#f3e8d5;font-size:.86rem}
+.mockbar .wrap{display:flex;align-items:center;gap:14px;min-height:44px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.mockbar b{letter-spacing:.12em}
+.mockbar .sp{flex:1}
+.switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:36px}
+.switch input{width:20px;height:20px;accent-color:var(--brick);margin:0}
+
+/* 改版說明註記 */
+.note{display:none;border:1.5px dashed #c08a5e;background:#fdf3e3;color:#7a4a21;border-radius:10px;
+  padding:10px 14px;font-size:.88rem;margin:14px 0 0}
+.note b{color:var(--brick-d)}
+body.show-notes .note{display:block}
+
+/* 頁首 */
+header.site{position:sticky;top:0;z-index:40;background:rgba(246,240,228,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:26px;min-height:64px}
+.brand{text-decoration:none;line-height:1.15}
+.brand .en{font-family:var(--serif);font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+.brand .zh{font-size:.8rem;letter-spacing:.55em;color:var(--brick)}
+nav.main{display:flex;gap:22px;margin-left:auto;font-size:.95rem}
+nav.main a{text-decoration:none;padding:8px 2px}
+nav.main a:hover{color:var(--brick)}
+.lang{font-size:.9rem;color:var(--muted);white-space:nowrap}
+.lang b{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:6px;
+  padding:13px 26px;font-size:1rem;font-weight:700;text-decoration:none;min-height:50px;transition:background .15s}
+.btn-brick{background:var(--brick);color:#fff}
+.btn-brick:hover{background:var(--brick-d)}
+.btn-ghost{background:transparent;color:var(--ink);border-bottom:1.5px solid var(--ink);border-radius:0;padding:13px 4px;font-weight:500}
+.btn-line{background:var(--green);color:#fff;width:100%}
+.btn-line:hover{background:var(--green-d)}
+header .btn{padding:10px 18px;min-height:44px;font-size:.95rem}
+
+/* 首屏 */
+.hero{padding:26px 0 54px}
+.hero-grid{display:grid;gap:26px}
+.hero figure{margin:0;position:relative}
+.hero figure img{width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:4px}
+.hero figcaption{font-size:.82rem;color:var(--muted);margin-top:8px}
+.seal{position:absolute;top:14px;right:14px;background:var(--brick);color:#fff;text-align:center;
+  padding:10px 8px 8px;border-radius:3px;line-height:1.25}
+.seal small{display:block;font-size:.6rem;letter-spacing:.28em}
+.seal span{font-family:var(--serif);font-size:1.15rem;writing-mode:vertical-rl;letter-spacing:.3em;margin-top:4px}
+.kicker{color:var(--brick);font-size:.92rem;letter-spacing:.08em;margin:0 0 10px}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(2.25rem,8vw,3.85rem);white-space:nowrap;line-height:1.18;margin:0 0 16px}
+h1 .accent{color:var(--brick)}
+.lede{font-size:1.06rem;color:#46392c;margin:0 0 20px;max-width:34em}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 24px}
+.facts li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem}
+.facts li b{color:var(--brick-d)}
+.facts .star{color:var(--gold)}
+.hero-cta{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.hero-sub{font-size:.88rem;color:var(--muted);margin:14px 0 0}
+
+/* 區塊標題：功能詞大、詩意小 */
+section{padding:52px 0}
+.sec-head{margin-bottom:28px}
+.sec-head .poem{color:var(--brick);font-size:.92rem;margin:0 0 4px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(1.7rem,4.5vw,2.3rem);margin:0;line-height:1.3}
+.sec-head p.desc{color:var(--muted);margin:10px 0 0;max-width:44em}
+
+/* 路線卡 */
+.cards{display:grid;gap:18px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;overflow:hidden;
+  text-align:left;padding:0;width:100%;display:flex;flex-direction:column;position:relative;color:var(--ink)}
+.card img{height:168px;width:100%;object-fit:cover}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .mins{font-family:var(--serif);font-size:1.5rem;font-weight:700}
+.card .mins small{font-size:.95rem;color:var(--muted);font-weight:500;margin-left:8px}
+.card .spots{margin:0;color:#46392c}
+.card .fit{margin:0;font-size:.92rem;color:var(--muted)}
+.card .prices{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px;font-size:.95rem}
+.card .prices .row{display:flex;justify-content:space-between}
+.card .prices b{color:var(--brick-d);font-size:1.05rem}
+.card .prices s{color:var(--muted);font-size:.86rem;margin-right:6px}
+.card .pick{margin-top:12px;font-weight:700;color:var(--brick);font-size:.95rem}
+.card[aria-pressed="true"]{border-color:var(--brick);box-shadow:0 0 0 2px var(--brick) inset}
+.card[aria-pressed="true"] .pick::after{content:" ✓ 已選，往下試算"}
+.badge{position:absolute;top:12px;left:12px;background:var(--brick);color:#fff;font-size:.82rem;
+  font-weight:700;padding:5px 12px;border-radius:999px;z-index:2}
+.price-rule{margin:18px 0 0;color:var(--muted);font-size:.93rem}
+
+/* 試算＋預約 */
+#booking{background:var(--sand);border-block:1px solid var(--line)}
+.book-grid{display:grid;gap:22px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h3{font-family:var(--serif);font-size:1.2rem;margin:0 0 16px}
+.field{margin-bottom:20px}
+.field>label,.field>.flabel{display:block;font-weight:700;margin-bottom:9px;font-size:.98rem}
+.stepper{display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.stepper button{width:48px;height:48px;border:0;background:transparent;font-size:1.3rem;color:var(--brick-d)}
+.stepper button:disabled{color:#c9bda6;cursor:not-allowed}
+.stepper output{min-width:86px;text-align:center;font-weight:700;font-size:1.05rem}
+.hint{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:92px;min-height:50px;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+  font-size:1rem;font-weight:700;color:var(--ink);padding:8px}
+.seg button small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{border-color:var(--brick);background:#fbeee7;color:var(--brick-d)}
+input[type="date"],input[type="text"],select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;
+  padding:10px 14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
+.two{display:grid;gap:14px}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{min-height:48px;padding:8px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;font-weight:700}
+.slots button small{display:block;font-size:.76rem;font-weight:500;color:var(--green-d)}
+.slots button[aria-pressed="true"]{border-color:var(--brick);background:#fbeee7;color:var(--brick-d)}
+.slots button:disabled{color:#b3a58d;background:#f1ead9;cursor:not-allowed}
+.slots button:disabled small{color:#b3a58d}
+.demo-tag{display:inline-block;background:#f3e3c8;color:#7a4a21;font-size:.76rem;font-weight:700;
+  border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+.summary{position:sticky;top:84px}
+.sum-rows{display:grid;gap:8px;font-size:.98rem}
+.sum-rows .row{display:flex;justify-content:space-between;gap:16px}
+.sum-rows .row span:first-child{color:var(--muted)}
+.sum-rows .minus{color:var(--green-d);font-weight:700}
+.sum-total{border-top:1.5px solid var(--line);margin-top:14px;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.sum-total .amt{font-family:var(--serif);font-size:2rem;font-weight:900;color:var(--brick-d)}
+.sum-meta{font-size:.9rem;color:var(--muted);margin:4px 0 18px;text-align:right}
+.policy-line{background:#f7efe0;border-radius:10px;padding:12px 14px;font-size:.9rem;margin:0 0 16px}
+.msg-preview{display:none;background:#eef7ee;border:1px solid #bcd8bc;border-radius:10px;padding:14px;margin-top:14px}
+.msg-preview.show{display:block}
+.msg-preview pre{white-space:pre-wrap;font-family:var(--sans);font-size:.92rem;margin:0 0 12px;line-height:1.7}
+.msg-preview .rowbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-small{min-height:44px;padding:9px 18px;border-radius:8px;border:1.5px solid var(--green-d);background:#fff;color:var(--green-d);font-weight:700}
+.alt-contact{font-size:.9rem;color:var(--muted);margin:14px 0 0;text-align:center}
+.alt-contact a{color:var(--brick-d);font-weight:700;padding:6px 2px;display:inline-block}
+
+/* 信任與政策 */
+.trust-grid{display:grid;gap:16px}
+.trust{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+.trust h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.trust p{margin:0;color:#46392c;font-size:.96rem}
+.todo{display:inline-block;background:#f3e3c8;color:#7a4a21;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px}
+.guide-ph{display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--sand);border:1.5px dashed #c08a5e;
+  display:grid;place-items:center;font-size:.72rem;color:#7a4a21;text-align:center;line-height:1.3;padding:4px}
+
+/* 評價 */
+.rate{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.rate .big{font-family:var(--serif);font-size:3.2rem;font-weight:900;line-height:1}
+.rate .stars{color:var(--gold);font-size:1.4rem;letter-spacing:.15em}
+.rate p{margin:2px 0;color:var(--muted)}
+.review-grid{display:grid;gap:16px}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px}
+.review .tag{display:inline-block;background:var(--sand);border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;color:var(--brick-d);margin-bottom:10px}
+.review p{margin:0;color:var(--muted);font-size:.95rem}
+.review .who{margin-top:12px;font-size:.86rem;color:var(--muted)}
+
+/* FAQ */
+details{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:18px 20px;min-height:52px;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--brick);font-size:1.2rem;flex:none}
+details[open] summary::after{content:"－"}
+details .ans{padding:0 20px 18px;color:#46392c;margin:0}
+
+/* 頁尾 */
+footer{background:#33241a;color:#e9dcc6;padding:46px 0 40px}
+footer .grid{display:grid;gap:26px}
+footer h3{font-family:var(--serif);color:#fff;margin:0 0 10px;font-size:1.25rem}
+footer p{margin:4px 0;font-size:.95rem}
+footer a{color:#f0c9a8}
+.foot-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.foot-btns a{border:1.5px solid #8a6f52;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:#f3e8d5}
+.foot-note{border-top:1px solid #574233;margin-top:30px;padding-top:18px;font-size:.85rem;color:#c4ae90}
+
+/* 手機黏性預約列 */
+.stickybar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,253,247,.97);
+  border-top:1px solid var(--line);padding:10px 16px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.stickybar .in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.stickybar .price{line-height:1.3}
+.stickybar .price b{font-family:var(--serif);font-size:1.25rem;color:var(--brick-d)}
+.stickybar .price small{display:block;color:var(--muted);font-size:.78rem}
+.stickybar .btn{flex:1;white-space:nowrap;padding:13px 12px}
+
+@media(min-width:760px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .trust-grid{grid-template-columns:repeat(3,1fr)}
+  .review-grid{grid-template-columns:repeat(3,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+  footer .grid{grid-template-columns:1.4fr 1fr 1fr}
+  body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .stickybar{display:none}
+}
+@media(min-width:960px){
+  .hero{padding-top:44px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
+  .hero figure{order:2}
+  .hero figure img{min-height:520px}
+  .book-grid{grid-template-columns:1.25fr .85fr;align-items:start}
+  section{padding:68px 0}
+}
+@media(max-width:959px){
+  nav.main{display:none}
+  .hero-copy{order:2}
+  .hero figure{order:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="show-notes">
+
+<div class="mockbar">
+  <div class="wrap">
+    <b>改版示意・非官方網站</b><span>政策與空檔為示意</span>
+    <span class="sp"></span>
+    <label class="switch"><input type="checkbox" id="noteToggle" checked> 顯示改版說明</label>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="en">GtourLK</span><br><span class="zh">導鹿</span></a>
+    <nav class="main" aria-label="主要導覽">
+      <a href="#routes">路線與時間</a><a href="#booking">價格與預約</a>
+      <a href="#trust">安心資訊</a><a href="#reviews">旅客評價</a><a href="#faq">常見問題</a>
+    </nav>
+    <span class="lang"><b>中文</b> / EN</span>
+    <a class="btn btn-brick" href="#booking">查可預約時間</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <figure>
+        <img src="" alt="導鹿四輪電動導覽車停在桂花巷藝術村入口，藍黃格紋車棚、三排藍色座椅">
+        <div class="seal" aria-hidden="true"><small>LUKANG</small><span>鹿港</span></div>
+        <figcaption>桂花巷藝術村／導鹿四輪電動導覽車（圖片來源：原站）</figcaption>
+      </figure>
+      <div class="hero-copy">
+        <p class="kicker">鹿港四輪電動車導覽・在地人帶路</p>
+        <h1>鹿港，<span class="accent">值得慢慢來</span>。</h1>
+        <p class="lede">導覽員兼司機，全程和你同車。走天后宮、老街、桂花巷、摸乳巷、龍山寺，長輩同行也輕鬆，不用自己找路、不用趕行程。</p>
+        <ul class="facts">
+          <li><b>60／90／150</b> 分鐘</li>
+          <li>每車最多 <b>5 位成人</b></li>
+          <li><b>NT$600</b> 起／每車每小時</li>
+          <li><span class="star">★</span> Google <b>5.0</b>・276 則評價</li>
+          <li>LINE 預約 <b>95 折</b></li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-brick" href="#booking">查可預約時間 →</a>
+          <a class="btn btn-ghost" href="#routes">看路線與時間 ↓</a>
+        </div>
+        <p class="hero-sub">建議提前預約・臨時有空檔也可來電詢問・營業時間 08:00–19:00</p>
+        <p class="note"><b>改版重點：</b>手機首屏先看到車。原版手機第一眼幾乎全是文字，車的照片要捲下去才出現；改版把影像提到最前面，價格、容量、評價與下一步在同一屏交代完。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 路線 -->
+  <section id="routes" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="poem">慢慢走，剛剛好</p>
+        <h2>路線與時間</h2>
+        <p class="desc">三種時長並排比較，點一張卡就帶入下方試算。實際停靠點依當日路況與旅客狀況調整，出發前會再和你確認。</p>
+      </div>
+      <div class="cards" id="routeCards">
+        <button class="card" type="button" data-mins="60" aria-pressed="false">
+          <img src="" alt="鹿港天后宮廟埕與正殿">
+          <span class="body">
+            <span class="mins">60 分鐘<small>精選小走</small></span>
+            <span class="spots">天后宮 → 老街 → 桂花巷藝術村</span>
+            <span class="fit">適合：時間有限、第一次來鹿港、帶長輩想輕鬆走</span>
+            <span class="prices">
+              <span class="row"><span>2 人</span><span><s>NT$600</s><b>NT$570</b></span></span>
+              <span class="row"><span>5 人</span><span><s>NT$1,000</s><b>NT$950</b></span></span>
+            </span>
+            <span class="pick">選這條路線</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-mins="90" aria-pressed="true">
+          <span class="badge">最多人選</span>
+          <img src="" alt="桂花巷藝術村的日式宿舍群與彩色燈籠步道">
+          <span class="body">
+            <span class="mins">90 分鐘<small>經典全線</small></span>
+            <span class="spots">天后宮 → 老街 → 桂花巷 → 摸乳巷 → 龍山寺</span>
+            <span class="fit">適合：想一次看完代表性景點、親子與長輩同行</span>
+            <span class="prices">
+              <span class="row"><span>2 人</span><span><s>NT$900</s><b>NT$855</b></span></span>
+              <span class="row"><span>5 人</span><span><s>NT$1,500</s><b>NT$1,425</b></span></span>
+            </span>
+            <span class="pick">選這條路線</span>
+          </span>
+        </button>
+        <button class="card" type="button" data-mins="150" aria-pressed="false">
+          <img src="" alt="鹿港龍山寺的庭院與正殿">
+          <span class="body">
+            <span class="mins">150 分鐘<small>深度慢遊</small></span>
+            <span class="spots">經典全線＋下車停留更久，在地小吃與巷弄故事慢慢聊</span>
+            <span class="fit">適合：想深入認識鹿港、拍照與逛店時間要夠</span>
+            <span class="prices">
+              <span class="row"><span>2 人</span><span><s>NT$1,500</s><b>NT$1,375</b></span></span>
+              <span class="row"><span>5 人</span><span><s>NT$2,500</s><b>NT$2,325</b></span></span>
+            </span>
+            <span class="pick">選這條路線</span>
+          </span>
+        </button>
+      </div>
+      <p class="price-rule">計價方式：1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。上方為 LINE 預約 95 折後價格，150 分鐘再折 NT$50（已計入）。</p>
+      <p class="note"><b>改版重點：</b>原版路線資訊完整但要讀很多字才能比較；改版卡片化，一眼看完景點、適合誰、2 人與 5 人各多少錢。</p>
+    </div>
+  </section>
+
+  <!-- 試算＋預約 -->
+  <section id="booking">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="poem">先算清楚，再決定</p>
+        <h2>價格試算與預約</h2>
+        <p class="desc">選人數、時長與時間，總價即時算給你看，優惠直接扣好。填完一鍵帶進 LINE，不用重新打字。</p>
+      </div>
+      <div class="book-grid">
+        <div class="panel">
+          <h3>你的行程</h3>
+          <div class="field">
+            <span class="flabel" id="peopleLabel">乘車人數</span>
+            <div class="stepper" role="group" aria-labelledby="peopleLabel">
+              <button type="button" id="minus" aria-label="減少人數">−</button>
+              <output id="peopleOut">2 人</output>
+              <button type="button" id="plus" aria-label="增加人數">＋</button>
+            </div>
+            <p class="hint">每車最多 5 位成人。6 人以上請加 LINE 詢問加車安排。</p>
+          </div>
+          <div class="field">
+            <span class="flabel">導覽時長</span>
+            <div class="seg" id="durSeg" role="group" aria-label="導覽時長">
+              <button type="button" data-mins="60" aria-pressed="false">60 分鐘<small>精選小走</small></button>
+              <button type="button" data-mins="90" aria-pressed="true">90 分鐘<small>最多人選</small></button>
+              <button type="button" data-mins="150" aria-pressed="false">150 分鐘<small>再折 NT$50</small></button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="dateInput">出發日期</label>
+            <input type="date" id="dateInput">
+          </div>
+          <div class="field">
+            <span class="flabel">可預約時間<span class="demo-tag">空檔為示意</span></span>
+            <div class="slots" id="slots" role="group" aria-label="可預約時間"></div>
+            <p class="hint">正式版每天更新空檔；想約的時間不在上面，加 LINE 問看看，臨時也可能有車。</p>
+          </div>
+          <div class="two">
+            <div class="field" style="margin-bottom:0">
+              <label for="pickup">上車地點</label>
+              <select id="pickup">
+                <option>導鹿出發點（永寧街 236 號）</option>
+                <option>鹿港天后宮附近</option>
+                <option>鹿港老街入口</option>
+                <option>其他地點（LINE 裡說明）</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="dropoff">下車地點</label>
+              <select id="dropoff">
+                <option>同上車地點</option>
+                <option>鹿港天后宮附近</option>
+                <option>鹿港老街入口</option>
+                <option>其他地點（LINE 裡說明）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel summary">
+          <h3>費用明細</h3>
+          <div class="sum-rows">
+            <div class="row"><span id="baseLabel">90 分鐘・2 人</span><span id="baseAmt">NT$900</span></div>
+            <div class="row"><span>LINE 預約 95 折</span><span class="minus" id="discAmt">−NT$45</span></div>
+            <div class="row" id="couponRow" hidden><span>150 分鐘優惠券</span><span class="minus">−NT$50</span></div>
+          </div>
+          <div class="sum-total"><span>總計</span><span class="amt" id="totalAmt">NT$855</span></div>
+          <p class="sum-meta" id="perPerson">每人約 NT$428・現場或轉帳付款（待店家確認）</p>
+          <p class="policy-line"><b>取消／改期：</b>政策摘要放在這裡，預約前就看得到，不用翻 FAQ。<span class="todo">示意文案，待店家確認</span></p>
+          <button class="btn btn-line" type="button" id="lineBtn">帶著這份試算，加 LINE 預約</button>
+          <div class="msg-preview" id="msgPreview" aria-live="polite">
+            <pre id="msgText"></pre>
+            <div class="rowbtns">
+              <button class="btn-small" type="button" id="copyBtn">複製預約訊息</button>
+              <span class="hint" style="margin:0;align-self:center">示意：正式版會直接開啟 LINE 並帶入這段文字</span>
+            </div>
+          </div>
+          <p class="alt-contact">不想用 LINE？<a href="#footer">Email／WhatsApp 聯絡（示意）</a></p>
+        </div>
+      </div>
+      <p class="note"><b>改版重點：</b>試算與預約合併，優惠正確計入——2 人 150 分鐘顯示 NT$1,375（95 折後再折 50），不再出現文案與試算對不起來的情況；空檔狀態先給看，不用加了 LINE 才知道沒位置。</p>
+    </div>
+  </section>
+
+  <!-- 信任與政策 -->
+  <section id="trust">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="poem">帶長輩出門，先放心</p>
+        <h2>安心資訊</h2>
+        <p class="desc">導覽員、車輛、保險與政策，全部放在預約附近。以下政策文字為示意，正式上線前由店家確認後填入。</p>
+      </div>
+      <div class="trust-grid">
+        <div class="trust">
+          <h3>帶你走的人</h3>
+          <div class="guide-ph">
+            <div class="avatar">導覽員<br>照片</div>
+            <p>導覽員兼司機全程同車，在地人帶路、邊走邊講故事。正式版放上導覽員照片與名字，出發前就知道跟誰走。</p>
+          </div>
+        </div>
+        <div class="trust">
+          <h3>商號・保險・車輛 <span class="todo">待店家確認</span></h3>
+          <p>商號登記、車輛說明與保險資訊公告於此，讓帶長輩與醫療接送需求的旅客，預約前就能確認。</p>
+        </div>
+        <div class="trust">
+          <h3>雨天怎麼辦 <span class="todo">待店家確認</span></h3>
+          <p>小雨照常出發或調整路線？大雨可否改期？正式版在此寫明判斷方式與通知時間，不讓旅客當天才猜。</p>
+        </div>
+        <div class="trust">
+          <h3>取消與改期 <span class="todo">待店家確認</span></h3>
+          <p>取消／改期的期限、訂金與退款方式，正式版在此完整公告，並在價格區與預約區各放一行摘要。</p>
+        </div>
+        <div class="trust">
+          <h3>付款方式 <span class="todo">待店家確認</span></h3>
+          <p>現金、轉帳或行動支付，是否需要訂金——付款方式不再藏在 FAQ 裡，預約前就交代清楚。</p>
+        </div>
+        <div class="trust">
+          <h3>輪椅與嬰兒車</h3>
+          <p>上下車點與停靠方式可依同行者狀況調整。預約時在 LINE 告訴我們需求，我們先幫你安排好路線。</p>
+        </div>
+      </div>
+      <p class="note"><b>改版重點：</b>原版找不到取消、付款與保險資訊，這是轉換流程最大的漏洞；改版把信任資訊移到預約按鈕附近，內容由店家確認後填入，不捏造條款。</p>
+    </div>
+  </section>
+
+  <!-- 評價 -->
+  <section id="reviews" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="poem">走過的人怎麼說</p>
+        <h2>旅客評價</h2>
+      </div>
+      <div class="rate">
+        <span class="big">5.0</span>
+        <div>
+          <div class="stars" aria-label="五顆星">★★★★★</div>
+          <p>Google 評價・276 則</p>
+        </div>
+      </div>
+      <div class="review-grid">
+        <div class="review"><span class="tag">帶長輩</span>
+          <p>正式版在此顯示 Google 評價原文，並依「帶長輩」情境分類，讓相似需求的旅客快速找到參考。</p>
+          <p class="who">評價示意卡</p></div>
+        <div class="review"><span class="tag">親子同行</span>
+          <p>正式版在此顯示 Google 評價原文，並依「親子同行」情境分類，附評價者姓名與時間。</p>
+          <p class="who">評價示意卡</p></div>
+        <div class="review"><span class="tag">第一次來鹿港</span>
+          <p>正式版在此顯示 Google 評價原文，並依「第一次來」情境分類，連回 Google 看全部 276 則。</p>
+          <p class="who">評價示意卡</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:6px">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="poem">出發前，再聊幾件事</p>
+        <h2>常見問題</h2>
+      </div>
+      <details>
+        <summary>一台車最多坐幾個人？</summary>
+        <p class="ans">每車最多 5 位成人，導覽員兼司機另外同車。6 人以上請加 LINE 詢問加車安排。中英文版資訊統一以此為準。</p>
+      </details>
+      <details>
+        <summary>價格怎麼算？LINE 95 折怎麼折？</summary>
+        <p class="ans">1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。LINE 預約享 95 折，150 分鐘再折 NT$50，上方試算會直接把優惠扣好給你看。</p>
+      </details>
+      <details>
+        <summary>下雨天還能出發嗎？</summary>
+        <p class="ans">雨天安排正式版會在此寫明（示意文案，待店家確認）：包含小雨是否照常、大雨改期方式與通知時間。</p>
+      </details>
+      <details>
+        <summary>帶長輩、輪椅或嬰兒車方便嗎？</summary>
+        <p class="ans">上下車點與停靠方式可依同行者狀況調整，預約時先在 LINE 說明需求，我們會安排適合的路線與停靠點。</p>
+      </details>
+      <details>
+        <summary>在哪裡上車？可以指定下車地點嗎？</summary>
+        <p class="ans">可從導鹿出發點（永寧街 236 號）或約定地點上車，下車地點也可在預約時指定，試算區就能先選好。</p>
+      </details>
+      <details>
+        <summary>付款、取消與改期規則是什麼？</summary>
+        <p class="ans">正式版在此完整公告付款方式、訂金與取消／改期規則（示意文案，待店家確認），價格區與預約區也會各放一行摘要。</p>
+      </details>
+      <details>
+        <summary>不會用 LINE，或是外國旅客怎麼辦？</summary>
+        <p class="ans">英文版提供 Email 與 WhatsApp 聯絡管道，不必為了預約先辦 LINE。頁尾也有電話與聯絡資訊。</p>
+      </details>
+      <p class="note"><b>改版重點：</b>標題功能詞放大、詩意文案退為小字——「常見問題」是大標，「出發前，再聊幾件事」是小字，想快速找資訊的人不用逐段猜。</p>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h3>導鹿 GtourLK</h3>
+        <p>鹿港四輪電動車導覽，導覽員兼司機同車，慢慢走、慢慢看。</p>
+        <div class="foot-btns">
+          <a href="#booking">LINE 預約 @lk167</a>
+          <a href="#footer">Email（示意）</a>
+          <a href="#footer">WhatsApp（示意）</a>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem">聯絡資訊</h3>
+        <p>鹿港・永寧街 236 號</p>
+        <p>營業時間 08:00–19:00</p>
+        <p>LINE：@lk167</p>
+      </div>
+      <div>
+        <h3 style="font-size:1.05rem">語言</h3>
+        <p><b style="color:#fff">中文</b> / EN（切換示意）</p>
+        <p>英文版容量、接送與政策資訊與中文版同步，另提供 Email／WhatsApp 預約。</p>
+      </div>
+    </div>
+    <p class="foot-note">改版示意，非官方網站。價格、評價與聯絡資訊依原站（gtourlk.com.tw）公開內容整理；空檔、政策與評價卡為示意，正式上線前需經店家確認。景點照片：彰化旅遊資訊網。</p>
+  </div>
+</footer>
+
+<div class="stickybar">
+  <div class="in">
+    <div class="price"><b id="stickyPrice">NT$855</b><small id="stickyMeta">90 分鐘・2 人・LINE 95 折後</small></div>
+    <a class="btn btn-brick" href="#booking">查可預約時間</a>
+  </div>
+</div>
+
+<script>
+(function(){
+  var state={people:2,mins:90,slot:"10:30"};
+  var slotsData=[
+    {t:"09:00",label:"可預約",ok:true},
+    {t:"10:30",label:"剩 1 車",ok:true},
+    {t:"13:00",label:"已滿",ok:false},
+    {t:"15:00",label:"可預約",ok:true},
+    {t:"16:30",label:"可預約",ok:true}
+  ];
+  function $(id){return document.getElementById(id)}
+  function fmt(n){return "NT$"+n.toLocaleString("zh-TW")}
+  function calc(){
+    var hours=state.mins/60;
+    var perHour=state.people<=2?600:200*state.people;
+    var base=Math.round(perHour*hours);
+    var after=Math.round(base*0.95);
+    var coupon=state.mins===150?50:0;
+    return {base:base,discount:base-after,coupon:coupon,total:after-coupon};
+  }
+  function dateLabel(){
+    var v=$("dateInput").value;
+    if(!v)return "（未選日期）";
+    var d=new Date(v+"T00:00:00");
+    var wk=["日","一","二","三","四","五","六"][d.getDay()];
+    return (d.getMonth()+1)+" 月 "+d.getDate()+" 日（週"+wk+"）";
+  }
+  function renderSlots(){
+    var box=$("slots");box.innerHTML="";
+    slotsData.forEach(function(s){
+      var b=document.createElement("button");
+      b.type="button";
+      var tooLate=(s.t==="16:30"&&state.mins===150);
+      b.innerHTML=s.t+"<small>"+(tooLate?"150 分鐘太晚出發":s.label)+"</small>";
+      b.disabled=!s.ok||tooLate;
+      b.setAttribute("aria-pressed",state.slot===s.t?"true":"false");
+      b.addEventListener("click",function(){state.slot=s.t;render();});
+      box.appendChild(b);
+    });
+    if(state.slot==="16:30"&&state.mins===150)state.slot="15:00";
+  }
+  function render(){
+    var c=calc();
+    $("peopleOut").textContent=state.people+" 人";
+    $("minus").disabled=state.people<=1;
+    $("plus").disabled=state.people>=5;
+    document.querySelectorAll("#durSeg button").forEach(function(b){
+      b.setAttribute("aria-pressed",+b.dataset.mins===state.mins?"true":"false");
+    });
+    document.querySelectorAll("#routeCards .card").forEach(function(b){
+      b.setAttribute("aria-pressed",+b.dataset.mins===state.mins?"true":"false");
+    });
+    renderSlots();
+    document.querySelectorAll("#slots button").forEach(function(b){
+      b.setAttribute("aria-pressed",b.textContent.indexOf(state.slot)===0?"true":"false");
+    });
+    $("baseLabel").textContent=state.mins+" 分鐘・"+state.people+" 人";
+    $("baseAmt").textContent=fmt(c.base);
+    $("discAmt").textContent="−"+fmt(c.discount);
+    $("couponRow").hidden=c.coupon===0;
+    $("totalAmt").textContent=fmt(c.total);
+    $("perPerson").textContent="每人約 "+fmt(Math.round(c.total/state.people))+"・現場或轉帳付款（待店家確認）";
+    $("stickyPrice").textContent=fmt(c.total);
+    $("stickyMeta").textContent=state.mins+" 分鐘・"+state.people+" 人・LINE 95 折後"+(c.coupon?"再折 50":"");
+    updateMsg(c);
+  }
+  function updateMsg(c){
+    c=c||calc();
+    $("msgText").textContent=
+      "您好，我想預約導鹿導覽：\n"+
+      "日期："+dateLabel()+" "+state.slot+"\n"+
+      "時長："+state.mins+" 分鐘・"+state.people+" 人\n"+
+      "上車："+$("pickup").value+"\n"+
+      "下車："+$("dropoff").value+"\n"+
+      "試算總計："+fmt(c.total)+"（LINE 95 折"+(c.coupon?"＋150 分鐘折 50":"")+"後）\n"+
+      "請問這個時間還有車嗎？謝謝！";
+  }
+  $("minus").addEventListener("click",function(){if(state.people>1){state.people--;render();}});
+  $("plus").addEventListener("click",function(){if(state.people<5){state.people++;render();}});
+  document.querySelectorAll("#durSeg button").forEach(function(b){
+    b.addEventListener("click",function(){state.mins=+b.dataset.mins;render();});
+  });
+  document.querySelectorAll("#routeCards .card").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.mins=+b.dataset.mins;render();
+      document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+    });
+  });
+  ["dateInput","pickup","dropoff"].forEach(function(id){
+    $(id).addEventListener("change",function(){updateMsg();});
+  });
+  $("lineBtn").addEventListener("click",function(){
+    updateMsg();
+    $("msgPreview").classList.add("show");
+    $("msgPreview").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  $("copyBtn").addEventListener("click",function(){
+    var text=$("msgText").textContent,btn=this;
+    function done(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent="複製預約訊息";},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand("copy");done();}catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+  $("noteToggle").addEventListener("change",function(){
+    document.body.classList.toggle("show-notes",this.checked);
+  });
+  var today=new Date(),tom=new Date(today.getTime()+864e5);
+  function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  $("dateInput").min=iso(today);
+  $("dateInput").value=iso(tom);
+  render();
+})();
+</script>
+</body>
+</html>
