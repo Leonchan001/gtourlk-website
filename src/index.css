@@ -26,7 +26,7 @@
   --reveal: 600ms;
   --image: 900ms;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --sans: 'Noto Sans TC', 'PingFang TC', 'Heiti TC', 'Microsoft JhengHei', 'Noto Sans CJK TC', system-ui, sans-serif;
+  --sans: 'Noto Sans TC', 'PingFang TC', 'Heiti TC', 'Noto Sans CJK TC', 'GtourLK Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --serif: 'Noto Serif TC', Georgia, serif;
   --display: 'Cormorant Garamond', Georgia, serif;
 }
@@ -142,6 +142,8 @@ details[id] {
     11px/1.6 ui-monospace,
     SFMono-Regular,
     Consolas,
+    'PingFang TC',
+    'GtourLK Sans TC',
     monospace;
   text-transform: uppercase;
   color: var(--muted);
@@ -711,6 +713,8 @@ details[open] > summary .faq-plus {
 .people-since {
   font:
     11px/1.7 ui-monospace,
+    'PingFang TC',
+    'GtourLK Sans TC',
     monospace;
   margin-top: 20px;
   color: var(--muted);
@@ -1156,6 +1160,8 @@ html[lang='en'] .faq-item h3 {
     color: var(--accent);
     font:
       11px ui-monospace,
+      'PingFang TC',
+      'GtourLK Sans TC',
       monospace;
   }
   .brand-title {
