@@ -225,3 +225,12 @@ export const ATLAS_PHOTOS = {
     "position": "center"
   }
 }
+
+// English labels for Chinese-only credit text, so /en/ pages stay in English.
+// Personal names (photographers, Wikimedia users) are kept as credited.
+const CREDIT_EN = {
+  '彰化縣政府／彰化旅遊資訊網': 'Changhua County Government / Changhua Tourism',
+  '網站資料開放宣告': 'Open data notice',
+}
+export const creditText = (text, lang) =>
+  lang === 'en' ? CREDIT_EN[text] || text : text

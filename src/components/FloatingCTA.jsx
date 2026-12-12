@@ -12,7 +12,9 @@ export default function FloatingCTA() {
           hero &&
             booking &&
             hero.getBoundingClientRect().bottom <= 0 &&
-            booking.getBoundingClientRect().top > window.innerHeight &&
+            // Hide a little before the booking form so the bar never covers
+            // the last lines of the section above it (the final FAQ answer).
+            booking.getBoundingClientRect().top > window.innerHeight + 160 &&
             (!atlas || atlas.bottom <= 64 || atlas.top >= window.innerHeight),
         ),
       )

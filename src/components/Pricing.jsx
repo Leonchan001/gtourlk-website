@@ -2,6 +2,7 @@ import { TOUR_PRICING } from '../data/tours'
 import { EXPERIENCE_COPY } from '../data/experienceCopy'
 import { useLanguage } from '../i18n'
 import { SITE_COPY } from '../data/siteCopy'
+import { PaymentNote } from './Contact'
 export default function Pricing({ onBook }) {
   const { lang } = useLanguage()
   const copy = EXPERIENCE_COPY[lang].pricing
@@ -41,6 +42,7 @@ export default function Pricing({ onBook }) {
               </div>
             </div>
             <p className="body-copy">{copy.note}</p>
+            <PaymentNote lang={lang} />
           </div>
         </div>
         <button type="button" className="button" onClick={onBook}>

@@ -21,6 +21,7 @@ import {
   toursIncluding,
 } from '../data/pages.js'
 import { PLACE_GUIDES } from '../data/placeGuides.js'
+import { creditText } from '../data/atlasPhotos.js'
 import { SPECULATION_RULES, LANDING_GA_PATH, landingAnalytics } from '../pagePerf.js'
 
 const other = (lang) => (lang === 'en' ? 'zh' : 'en')
@@ -77,12 +78,12 @@ function Credit({ photo, lang }) {
     <figcaption>
       {copy.photo}
       <a href={credit.source} target="_blank" rel="noreferrer">
-        {credit.author}
+        {creditText(credit.author, lang)}
       </a>
       {' · '}
       {copy.license}
       <a href={credit.licenseUrl} target="_blank" rel="noreferrer">
-        {credit.license}
+        {creditText(credit.license, lang)}
       </a>
     </figcaption>
   )

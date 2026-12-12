@@ -6,6 +6,11 @@ import { useLanguage } from '../i18n'
 import { SITE_COPY } from '../data/siteCopy'
 import { track, trackBookingStep } from '../analytics'
 import { DurationInput, GuestInput } from './TripControls'
+import {
+  COUPON_MINUTES,
+  COUPON_PER_VEHICLE,
+  isCampaignActive,
+} from '../data/campaign'
 import './BookingPreferences.css'
 
 export default function Contact({ trip, updateTrip: setTrip }) {
@@ -46,12 +51,24 @@ export default function Contact({ trip, updateTrip: setTrip }) {
   const phoneOk = validPhone(trip.phone)
   const badPhone = Boolean(trip.phone?.trim()) && !phoneOk
   const valid = Boolean(estimate) && !badDate && !badPhone
+  // 150-minute tours: show the coupon price next to the LINE price so the
+  // campaign's "5% off, then NT$50 per vehicle" never looks like an overcharge.
+  const couponPrice =
+    estimate && trip.minutes === COUPON_MINUTES && isCampaignActive(clock)
+      ? estimate.linePrice - COUPON_PER_VEHICLE * estimate.vehicles
+      : null
   // One visible price placement per breakpoint, from the same calculation.
   const price = (placement) => (
     <div className={`summary-price price-${placement}`} aria-live="polite" aria-atomic="true">
       <span>{copy.estimate}</span>
       <strong>{estimate ? money(estimate.linePrice) : '—'}</strong>
       {estimate && <p className="summary-price-context">{priceCopy.discount}</p>}
+      {couponPrice !== null && (
+        <p className="summary-price-coupon">
+          {copy.coupon(estimate.vehicles, money(couponPrice))}
+          <small>{copy.couponNote}</small>
+        </p>
+      )}
       <p className="summary-price-context">{copy.priceNote}</p>
     </div>
   )
@@ -311,6 +328,7 @@ export default function Contact({ trip, updateTrip: setTrip }) {
                   : ''}
             </p>
             <p className="small-copy">{copy.confirm}</p>
+            <PaymentNote lang={lang} />
             <details ref={summaryDetails} className="summary-details">
               <summary>{copy.preview}</summary>
               <textarea
@@ -359,5 +377,18 @@ export default function Contact({ trip, updateTrip: setTrip }) {
         </details>
       </div>
     </section>
+  )
+}
+
+// Payment methods and the deposit rule, shown by the price list and the
+// booking summary.
+export function PaymentNote({ lang }) {
+  const copy = EXPERIENCE_COPY[lang].booking
+  return (
+    <div className="payment-note">
+      <p className="payment-note-title">{copy.paymentTitle}</p>
+      <p>{copy.payment}</p>
+      <p>{copy.deposit}</p>
+    </div>
   )
 }

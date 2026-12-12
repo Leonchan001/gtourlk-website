@@ -6,7 +6,7 @@ export function getFaqs(lang) {
     return [
       {
         q: 'How much does a tour cost?',
-        a: `${price.minimumMinutes}-minute minimum; choose 60, 90 or 150 minutes. For 1–2 guests: NT$${price.oneToTwoHourly} per vehicle per hour. For 3 or more: NT$${price.threePlusHourlyPerPerson} per guest per hour, including groups using multiple vehicles. Add our official LINE account and book through LINE for 5% off. Private charters, companies and schools can ask for a tailored quote. Payment: cash or bank transfer. Bank details are provided after confirmation.`,
+        a: `${price.minimumMinutes}-minute minimum; choose 60, 90 or 150 minutes. For 1–2 guests: NT$${price.oneToTwoHourly} per vehicle per hour. For 3 or more: NT$${price.threePlusHourlyPerPerson} per guest per hour, including groups using multiple vehicles. Add our official LINE account and book through LINE for 5% off. Private charters, companies and schools can ask for a tailored quote. Payment: cash or bank transfer. Bank details are provided after confirmation. For group or private charter bookings, we will check with you separately whether a deposit is needed; other bookings need no advance payment.`,
       },
       {
         q: 'Does the tour fee include admission tickets?',
@@ -14,7 +14,7 @@ export function getFaqs(lang) {
       },
       {
         q: 'How many guests can ride?',
-        a: `Up to ${price.guestsPerVehicle} adults per four-wheel electric vehicle. Six or more guests use additional vehicles, still priced by total guest count. Your guide also drives and rides with your group.`,
+        a: `Up to ${price.guestsPerVehicle} passengers per four-wheel electric vehicle, not counting the driver. Six or more guests use additional vehicles, still priced by total guest count. Your guide also drives and rides with your group.`,
       },
       {
         q: 'Can the tour run in the rain?',
@@ -33,8 +33,8 @@ export function getFaqs(lang) {
         a: 'Advance booking is recommended. Call for last-minute requests; we can arrange a ride when a slot and vehicle are available. For weekends and holidays, we recommend contacting us by LINE or phone three days ahead. There are no fixed departures; we confirm the departure time with you.',
       },
       {
-        q: 'Do you offer local transport without a tour?',
-        a: 'Yes. Ask about local rides in Lukang, transport for older guests visiting hospitals or clinics, and regular, long-term rides at fixed times. Call for last-minute availability. Arrangements and fees depend on the time, pick-up and drop-off locations, and vehicle availability and condition. Ask on official LINE for a separate quote; the 60, 90 and 150-minute tour calculator does not apply to transport-only rides.',
+        q: 'Do you offer local pick-ups and rides without a tour?',
+        a: 'Yes. We offer local pick-ups and rides around Lukang, including rides to doctor’s appointments and follow-up visits, as well as regular, long-term rides at fixed times. Call for last-minute availability. Arrangements and fees depend on the time, pick-up and drop-off locations, and vehicle availability and condition. Ask on official LINE for a separate quote; the 60, 90 and 150-minute tour calculator does not apply to transport-only rides.',
       },
       {
         q: 'Where do we meet, and where can I park?',
@@ -45,7 +45,7 @@ export function getFaqs(lang) {
   return [
     {
       q: '費用怎麼收？',
-      a: `${price.minimumMinutes} 分鐘起訂，可選 60、90、150 分鐘。1–2 人為 NT$${price.oneToTwoHourly}／車／小時；3 人以上為 NT$${price.threePlusHourlyPerPerson}／人／小時，多車仍依總人數計費。加入官方 LINE 好友並透過 LINE 預約，享導覽費 95 折。包車、企業或學校團體可洽詢專案報價。付款方式：現金或銀行轉帳；匯款資訊於確認後提供。`,
+      a: `${price.minimumMinutes} 分鐘起訂，可選 60、90、150 分鐘。1–2 人為 NT$${price.oneToTwoHourly}／車／小時；3 人以上為 NT$${price.threePlusHourlyPerPerson}／人／小時，多車仍依總人數計費。加入官方 LINE 好友並透過 LINE 預約，享導覽費 95 折。包車、企業或學校團體可洽詢專案報價。付款方式：現金或銀行轉帳；匯款資訊於確認後提供。團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。`,
     },
     {
       q: '導覽費包含門票嗎？',
@@ -53,7 +53,7 @@ export function getFaqs(lang) {
     },
     {
       q: '一台車可以坐幾個人？',
-      a: `每台四輪電動導覽車可搭乘 ${price.guestsPerVehicle} 位成人；6 人以上安排多台車，仍依總人數計費。導覽員兼任司機，全程與旅客同車。`,
+      a: `每台四輪電動導覽車最多搭乘 ${price.guestsPerVehicle} 位乘客（不含司機）；6 人以上安排多台車，仍依總人數計費。導覽員兼任司機，全程與旅客同車。`,
     },
     {
       q: '下雨天可以出發嗎？',
@@ -73,7 +73,7 @@ export function getFaqs(lang) {
     },
     {
       q: '有提供一般接送嗎？',
-      a: '有，鹿港在地接送、長輩醫療接駁、固定時段與長期接送皆可洽詢，臨時需求也歡迎來電詢問空檔。實際是否可安排與費用依時間、上下車地點及車況確認。請透過官方 LINE 個別詢價；單純接送不適用 60／90／150 分鐘導覽試算器。',
+      a: '有，鹿港在地接送（包含看醫生、回診接送）、固定時段與長期接送皆可洽詢，臨時需求也歡迎來電詢問空檔。實際是否可安排與費用依時間、上下車地點及車況確認。請透過官方 LINE 個別詢價；單純接送不適用 60／90／150 分鐘導覽試算器。',
     },
     {
       q: '去哪裡上車？開車可以停哪裡？',

@@ -17,7 +17,7 @@ export const EXPERIENCE_COPY = {
       explore: '看路線與時間',
       note: '建議提前預約・臨時有空檔也可來電詢問',
       photo: '桂花巷藝術村 ／ 導鹿四輪電動導覽車',
-      metadata: '每車最多 5 位成人 ／ LINE 預約 95 折',
+      metadata: '每車最多 5 位乘客（不含司機）／ LINE 預約 95 折',
     },
     brand: {
       title: ['有些地方，走過。', '有些故事，', '有人帶你才懂。'],
@@ -25,7 +25,7 @@ export const EXPERIENCE_COPY = {
       caption: '半邊井・故事藏在日常的細節裡',
     },
     route: {
-      title: ['把時間留給', '你想認識的鹿港。'],
+      title: ['路線與時間'],
       intro: '先選一個步調，再把最想看的地方告訴我們。',
       label: '選擇探索時間',
       map: '鹿港文化路線圖集，可點選景點',
@@ -37,12 +37,12 @@ export const EXPERIENCE_COPY = {
       hint: '點選地圖或景點名稱，讀鹿港的故事。',
     },
     story: {
-      title: ['一段路，', '不只一種風景。'],
+      title: ['導覽怎麼進行'],
       steps: [
         [
           '上車',
           '先把腳步放輕。',
-          '四輪電動導覽車，安靜、平穩。每車最多 5 位成人，導覽員兼任司機，全程與你同車。',
+          '四輪電動導覽車，安靜、平穩。每車最多 5 位乘客（不含司機），導覽員兼任司機，全程與你同車。',
         ],
         [
           '穿進巷弄',
@@ -79,7 +79,7 @@ export const EXPERIENCE_COPY = {
       sign: '鹿港見。',
       caption: '桂花巷藝術村 ／ 我們熟悉的街景',
       extras: '也可以和我們聊聊',
-      transport: '除了觀光導覽，也提供鹿港在地接送、長輩就醫接送與固定時段長期接送。臨時需求可來電詢問；安排與費用依時間、地點及車況確認。接送請透過 LINE 個別詢價。',
+      transport: '除了觀光導覽，也提供鹿港在地接送，包含看醫生、回診接送，以及固定時段長期接送。臨時需求可來電詢問；安排與費用依時間、地點及車況確認。接送請透過 LINE 個別詢價。',
       transportCta: '詢問在地接送',
       services: ['客製包車導覽', '企業與學校包團'],
     },
@@ -95,7 +95,7 @@ export const EXPERIENCE_COPY = {
       large: '3 人以上',
       vehicle: '每車／小時',
       person: '每人／小時',
-      note: `60 分鐘起訂，可選 90／150 分鐘。每車最多 5 位成人；6 人以上安排多台車，仍依總人數計費。例如 2 人 90 分鐘 NT$${exampleTotal}，LINE 預約 95 折為 NT$${exampleLine}。`,
+      note: `60 分鐘起訂，可選 90／150 分鐘。每車最多 5 位乘客（不含司機）；6 人以上安排多台車，仍依總人數計費。例如 2 人 90 分鐘 NT$${exampleTotal}，LINE 預約 95 折為 NT$${exampleLine}。`,
       calculator: '算算這趟旅程',
       guests: '同行人數',
       duration: '導覽時間',
@@ -103,7 +103,7 @@ export const EXPERIENCE_COPY = {
       standard: '牌價',
       discount: '已計入 LINE 預約 95 折',
       cta: '試算費用與預約',
-      fine: '活動優惠券未計入。車輛、時段及最終費用由專人確認；景點停留、購物、排隊與用餐皆計入導覽時間。',
+      fine: '車輛、時段及最終費用由專人確認；景點停留、購物、排隊與用餐皆計入導覽時間。',
       vehicles: '預估車輛',
       unit: '人',
       car: '台',
@@ -111,7 +111,7 @@ export const EXPERIENCE_COPY = {
     booking: {
       defaultRoute:
         '沒有特別要求，就按所選時長的導鹿標準路線安排；想去特定地方，直接跟導覽員說明即可。',
-      title: ['你的鹿港，', '從這裡開始。'],
+      title: ['預約與費用試算'],
       intro:
         '選好導覽時間，把摘要帶到 LINE。路線交給我們，特別需求直接和導覽員聊。',
       date: '希望日期（選填）',
@@ -142,7 +142,13 @@ export const EXPERIENCE_COPY = {
       instruction: '點一下就會開啟導鹿官方 LINE，並自動帶入行程摘要，確認後送出即可。',
       pending: '日期待確認',
       estimate: '預估總費用',
-      priceNote: '活動優惠券未計入，最終行程與費用由導覽員確認。',
+      priceNote: '最終行程與費用由導覽員確認。',
+      coupon: (vehicles, total) =>
+        `有鹿港囝仔活動優惠券？LINE 95 折後每車再折 NT$50，${vehicles} 台車用券後 ${total}。`,
+      couponNote: '上方參考價尚未扣券；請在預約時告知要用券。',
+      paymentTitle: '付款與訂金',
+      payment: '付款方式：現金或銀行轉帳，匯款資訊於確認預約後提供。',
+      deposit: '團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。',
       confirm: '送出 LINE 訊息後，由專人確認預約。此處不會自動保留時段。',
       contact: '習慣直接聊聊？',
       phone: '電話與店面資訊',
@@ -154,8 +160,8 @@ export const EXPERIENCE_COPY = {
       peopleError: '請輸入 1–50 位旅客；更多人請直接聯絡導鹿。',
     },
     faq: {
-      title: ['出發前，', '再聊幾件事。'],
-      intro: '還有其他問題？我們在 LINE 等你。',
+      title: ['常見問題'],
+      intro: '費用、門票、上車地點、天氣與接送，都整理在這裡。還有其他問題？我們在 LINE 等你。',
       cta: '詢問導鹿',
     },
   },
@@ -169,7 +175,7 @@ export const EXPERIENCE_COPY = {
       explore: 'Routes & times',
       note: 'Advance booking recommended · Call for last-minute availability',
       photo: 'Osmanthus Alley Art Village / GtourLK',
-      metadata: 'Up to 5 adults per vehicle / 5% off when you book on LINE',
+      metadata: 'Up to 5 passengers per vehicle, plus the driver / 5% off when you book on LINE',
     },
     brand: {
       title: ['Some places you pass.', 'Some stories', 'you are invited into.'],
@@ -177,7 +183,7 @@ export const EXPERIENCE_COPY = {
       caption: 'The half well / History in an everyday detail',
     },
     route: {
-      title: ['Make time for', 'your kind of Lukang.'],
+      title: ['Routes & timing'],
       intro: 'Choose a pace. Then tell us which places matter to you.',
       label: 'Choose an exploration duration',
       map: 'Lukang cultural route atlas with selectable sights',
@@ -189,12 +195,12 @@ export const EXPERIENCE_COPY = {
       hint: 'Tap a sight on the atlas or in the list to read its story.',
     },
     story: {
-      title: ['One journey.', 'A town of stories.'],
+      title: ['How the tour works'],
       steps: [
         [
           'Settle in',
           'Meet your guide. Settle into the vehicle.',
-          'A quiet, steady four-wheel electric vehicle. Up to five adults per vehicle, with your local guide driving and riding alongside you.',
+          'A quiet, steady four-wheel electric vehicle. Up to five passengers per vehicle, plus your local guide, who drives and rides alongside you.',
         ],
         [
           'Enter the lanes',
@@ -231,7 +237,7 @@ export const EXPERIENCE_COPY = {
       sign: 'See you in Lukang.',
       caption: 'Osmanthus Alley Art Village / Our familiar streets',
       extras: 'We can also help with',
-      transport: 'Alongside sightseeing tours, we offer local rides in Lukang, transport for older guests visiting hospitals or clinics, and regular, long-term rides at fixed times. Call for last-minute requests; arrangements and fees depend on the time, locations and vehicle availability and condition. Ask on LINE for a separate transport quote.',
+      transport: 'Alongside sightseeing tours, we offer local pick-ups and rides in Lukang, including rides to doctor’s appointments and follow-up visits, and regular, long-term rides at fixed times. Call for last-minute requests; arrangements and fees depend on the time, locations and vehicle availability and condition. Ask on LINE for a separate transport quote.',
       transportCta: 'Ask about local transport',
       services: [
         'Private custom tours',
@@ -250,7 +256,7 @@ export const EXPERIENCE_COPY = {
       large: '3+ guests',
       vehicle: 'per vehicle / hour',
       person: 'per guest / hour',
-      note: `60-minute minimum, with 90 and 150-minute options. Up to five adults per vehicle. Groups of six or more use multiple vehicles and are charged by total guest count. Example: 2 guests for 90 minutes is NT$${exampleTotal}, or NT$${exampleLine} with the 5% LINE booking discount.`,
+      note: `60-minute minimum, with 90 and 150-minute options. Up to five passengers per vehicle, not counting the driver. Groups of six or more use multiple vehicles and are charged by total guest count. Example: 2 guests for 90 minutes is NT$${exampleTotal}, or NT$${exampleLine} with the 5% LINE booking discount.`,
       calculator: 'Estimate your tour',
       guests: 'Guests travelling',
       duration: 'Tour length',
@@ -258,7 +264,7 @@ export const EXPERIENCE_COPY = {
       standard: 'Standard',
       discount: 'Includes the 5% LINE booking discount',
       cta: 'Estimate & plan your visit',
-      fine: 'Campaign coupons not included. Vehicles, availability and final fee require confirmation. Stops, shopping, queues and meals count toward your tour time.',
+      fine: 'Vehicles, availability and final fee require confirmation. Stops, shopping, queues and meals count toward your tour time.',
       vehicles: 'Estimated vehicles',
       unit: 'guests',
       car: 'vehicles',
@@ -267,7 +273,7 @@ export const EXPERIENCE_COPY = {
     booking: {
       defaultRoute:
         'We follow the GtourLK standard route for your chosen duration unless you request otherwise. Tell your guide directly about any special requests.',
-      title: ['Your Lukang', 'begins here.'],
+      title: ['Book & estimate your price'],
       intro:
         'Choose your group size and tour length. Take your summary to LINE; your guide will help with the route and any special requests.',
       date: 'Preferred date (optional)',
@@ -300,8 +306,13 @@ export const EXPERIENCE_COPY = {
         'The button opens GtourLK’s official LINE with your trip summary already filled in. Just check it and send.',
       pending: 'Date to be confirmed',
       estimate: 'Estimated tour total',
-      priceNote:
-        'Campaign coupons not included. Your guide confirms the final itinerary and fee.',
+      priceNote: 'Your guide confirms the final itinerary and fee.',
+      coupon: (vehicles, total) =>
+        `Have a Lukang Kids coupon? Take another NT$50 off each vehicle after the 5% LINE discount: ${total} for ${vehicles} ${vehicles === 1 ? 'vehicle' : 'vehicles'}.`,
+      couponNote: 'The estimate above does not include the coupon. Mention it when you book.',
+      paymentTitle: 'Payment & deposit',
+      payment: 'Payment: cash or bank transfer. Bank details are provided once your booking is confirmed.',
+      deposit: 'For group or private charter bookings, we will check with you separately whether a deposit is needed. Other bookings need no advance payment.',
       confirm:
         'Our team confirms your booking after you message us on LINE. This planner does not reserve a time slot.',
       contact: 'Prefer a conversation?',
@@ -316,8 +327,8 @@ export const EXPERIENCE_COPY = {
         'Enter 1–50 guests. For a larger group, contact GtourLK directly.',
     },
     faq: {
-      title: ['Before you go,', 'a few small things.'],
-      intro: 'More on your mind? Find us on LINE.',
+      title: ['Frequently asked questions'],
+      intro: 'Prices, admission, pick-up points, weather and local rides. More on your mind? Find us on LINE.',
       cta: 'Ask GtourLK',
     },
   },
