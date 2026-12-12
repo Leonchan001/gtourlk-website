@@ -702,21 +702,39 @@ function readErrors() {
 /** token 能不能用、最近有沒有出錯、多久沒收到事件。 */
 function healthStatus(now) {
   var problems = [];
+  var kinds = [];
   var tokenOk = false;
   try { tokenOk = lineFetch('get', '/info').code < 300; } catch (err) { tokenOk = false; }
-  if (!tokenOk) problems.push('LINE token 無法使用（可能過期或被重新發行）');
+  if (!tokenOk) { problems.push('LINE token 無法使用（可能過期或被重新發行）'); kinds.push('token'); }
   var errors = readErrors();
-  if (errors.count) problems.push('最近有 ' + errors.count + ' 次處理失敗：' + errors.message);
+  if (errors.count) { problems.push('最近有 ' + errors.count + ' 次處理失敗：' + errors.message); kinds.push('errors'); }
   var last = Number(prop('LAST_EVENT_AT')) || 0;
   var staleHours = Number(prop('STALE_HOURS')) || 72;
   if (last && now.getTime() - last > staleHours * 3600 * 1000) {
-    problems.push('已經超過 ' + staleHours + ' 小時沒收到任何 LINE 訊息（Webhook 可能被關掉）');
+    problems.push('已經超過 ' + staleHours + ' 小時沒收到任何 LINE 訊息（Webhook 可能被關掉，也可能只是這幾天沒人傳訊息）');
+    kinds.push('stale');
   }
-  return { ok: problems.length === 0, tokenOk: tokenOk, errors: errors.count,
+  return { ok: problems.length === 0, tokenOk: tokenOk, errors: errors.count, kinds: kinds,
     lastEventAt: last ? new Date(last).toISOString() : '', problems: problems };
 }
 
-/** 每小時由觸發執行：有問題就寄信給管理者，並（token 還能用時）推一則給負責人。同一個問題 6 小時內只通知一次。 */
+/** 上一次警報：{ at: 時間, sig: 問題種類 }。舊版只存時間數字，也讀得懂。 */
+function readAlert() {
+  var raw = prop('ALERT_OPEN');
+  if (!raw) return null;
+  try {
+    var a = JSON.parse(raw);
+    if (a && typeof a === 'object') return { at: Number(a.at) || 0, sig: String(a.sig || '') };
+    return { at: Number(a) || 0, sig: '' };
+  } catch (err) { return { at: Number(raw) || 0, sig: '' }; }
+}
+
+/**
+ * 每小時由觸發執行。
+ * - 同一種問題只推播負責人一次，之後只每 24 小時寄一封提醒信給管理者，直到恢復。
+ * - 問題種類變了（例如多了 token 失效）才重新通知。
+ * - 「很久沒收到訊息」可能只是沒人傳，只寄信、不推播給負責人。
+ */
 function healthCheck(now) {
   now = now && typeof now.getTime === 'function' ? now : new Date();
   var status = healthStatus(now);
@@ -727,11 +745,13 @@ function healthCheck(now) {
     }
     return status;
   }
-  var lastAlert = Number(prop('ALERT_OPEN')) || 0;
-  if (now.getTime() - lastAlert >= 6 * 3600 * 1000) {
-    setProp('ALERT_OPEN', String(now.getTime()));
-    sendAlertMail('【導鹿】LINE 小幫手異常，請處理', alertBody(status));
-    if (status.tokenOk) {
+  var sig = status.kinds.join(',');
+  var prev = readAlert();
+  var isNew = !prev || prev.sig !== sig;
+  if (isNew || now.getTime() - prev.at >= 24 * 3600 * 1000) {
+    setProp('ALERT_OPEN', JSON.stringify({ at: now.getTime(), sig: sig }));
+    sendAlertMail((isNew ? '' : '（仍未恢復）') + '【導鹿】LINE 小幫手異常，請處理', alertBody(status));
+    if (isNew && status.tokenOk && status.kinds.indexOf('errors') !== -1) {
       pushToStaff([text('⚠️ LINE 預約小幫手暫時有狀況，leon 已收到通知。\n這段時間請多留意官方帳號聊天室，旅客點「我要預約導覽」可能沒有自動回覆。')], now);
     }
   }

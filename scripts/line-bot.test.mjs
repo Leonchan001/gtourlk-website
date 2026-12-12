@@ -788,3 +788,26 @@ test('setup only replaces its own triggers', () => {
   assert.deepEqual(deleted.sort(), ['healthCheck', 'sendMorningDigest'])
   assert.deepEqual(created.sort(), ['healthCheck', 'sendMorningDigest'])
 })
+
+test('quiet account: stale alert emails once a day and never pushes staff', () => {
+  const bot = load({ props: { PUSH_TO: 'Umom', LAST_EVENT_AT: String(DAY.getTime() - 80 * 3600e3) } })
+  assert.equal(bot.ctx.healthCheck(DAY).ok, false)
+  assert.equal(bot.mails.length, 1)
+  assert.equal(pushes(bot).length, 0)
+  for (let h = 1; h < 24; h++) bot.ctx.healthCheck(new Date(DAY.getTime() + h * 3600e3))
+  assert.equal(bot.mails.length, 1)
+  bot.ctx.healthCheck(new Date(DAY.getTime() + 24 * 3600e3))
+  assert.equal(bot.mails.length, 2)
+  assert.match(bot.mails[1].subject, /仍未恢復/)
+  assert.equal(pushes(bot).length, 0)
+})
+
+test('same error problem pushes staff only once; old numeric ALERT_OPEN still works', () => {
+  const bot = load({ props: { PUSH_TO: 'Umom', ALERT_OPEN: String(DAY.getTime() - 7 * 3600e3) } })
+  bot.ctx.recordError(new Error('boom'))
+  bot.ctx.healthCheck(DAY)
+  assert.equal(pushes(bot).length, 1)
+  bot.ctx.recordError(new Error('boom again'))
+  bot.ctx.healthCheck(new Date(DAY.getTime() + 7 * 3600e3))
+  assert.equal(pushes(bot).length, 1)
+})
