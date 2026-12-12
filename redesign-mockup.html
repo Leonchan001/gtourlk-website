@@ -127,17 +127,9 @@ section{padding:52px 0}
   font-size:1rem;font-weight:700;color:var(--ink);padding:8px}
 .seg button small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
 .seg button[aria-pressed="true"]{border-color:var(--brick);background:#fbeee7;color:var(--brick-d)}
-input[type="date"],input[type="text"],select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;
+input[type="date"],input[type="time"],input[type="text"],select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;
   padding:10px 14px;font-size:1rem;font-family:inherit;background:#fff;color:var(--ink)}
 .two{display:grid;gap:14px}
-.slots{display:flex;flex-wrap:wrap;gap:8px}
-.slots button{min-height:48px;padding:8px 14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;font-size:.98rem;font-weight:700}
-.slots button small{display:block;font-size:.76rem;font-weight:500;color:var(--green-d)}
-.slots button[aria-pressed="true"]{border-color:var(--brick);background:#fbeee7;color:var(--brick-d)}
-.slots button:disabled{color:#b3a58d;background:#f1ead9;cursor:not-allowed}
-.slots button:disabled small{color:#b3a58d}
-.demo-tag{display:inline-block;background:#f3e3c8;color:#7a4a21;font-size:.76rem;font-weight:700;
-  border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
 .summary{position:sticky;top:84px}
 .sum-rows{display:grid;gap:8px;font-size:.98rem}
 .sum-rows .row{display:flex;justify-content:space-between;gap:16px}
@@ -232,7 +224,7 @@ footer a{color:#f0c9a8}
 
 <div class="mockbar">
   <div class="wrap">
-    <b>改版示意・非官方網站</b><span>政策與空檔為示意</span>
+    <b>改版示意・非官方網站</b><span>政策為示意，待導鹿提供</span>
     <span class="sp"></span>
     <label class="switch"><input type="checkbox" id="noteToggle" checked> 顯示改版說明</label>
   </div>
@@ -246,7 +238,7 @@ footer a{color:#f0c9a8}
       <a href="#trust">安心資訊</a><a href="#reviews">旅客評價</a><a href="#faq">常見問題</a>
     </nav>
     <span class="lang"><b>中文</b> / EN</span>
-    <a class="btn btn-brick" href="#booking">查可預約時間</a>
+    <a class="btn btn-brick" href="#booking">價格試算與預約</a>
   </div>
 </header>
 
@@ -265,13 +257,13 @@ footer a{color:#f0c9a8}
         <p class="lede">導覽員兼司機，全程和你同車。走天后宮、老街、桂花巷、摸乳巷、龍山寺，長輩同行也輕鬆，不用自己找路、不用趕行程。</p>
         <ul class="facts">
           <li><b>60／90／150</b> 分鐘</li>
-          <li>每車最多 <b>5 位成人</b></li>
+          <li>每車最多 <b>5 位乘客（不含司機）</b></li>
           <li><b>NT$600</b> 起／每車每小時</li>
           <li><span class="star">★</span> Google <b>5.0</b>・276 則評價</li>
           <li>LINE 預約 <b>95 折</b></li>
         </ul>
         <div class="hero-cta">
-          <a class="btn btn-brick" href="#booking">查可預約時間 →</a>
+          <a class="btn btn-brick" href="#booking">價格試算與預約 →</a>
           <a class="btn btn-ghost" href="#routes">看路線與時間 ↓</a>
         </div>
         <p class="hero-sub">建議提前預約・臨時有空檔也可來電詢問・營業時間 08:00–19:00</p>
@@ -320,17 +312,17 @@ footer a{color:#f0c9a8}
           <img src="" alt="鹿港龍山寺的庭院與正殿">
           <span class="body">
             <span class="mins">150 分鐘<small>深度慢遊</small></span>
-            <span class="spots">經典全線＋下車停留更久，在地小吃與巷弄故事慢慢聊</span>
+            <span class="spots">經典全線＋辜家大宅、丁家大宅、民俗文物館等南北鹿港古蹟，實際下車停點</span>
             <span class="fit">適合：想深入認識鹿港、拍照與逛店時間要夠</span>
             <span class="prices">
-              <span class="row"><span>2 人</span><span><s>NT$1,500</s><b>NT$1,375</b></span></span>
-              <span class="row"><span>5 人</span><span><s>NT$2,500</s><b>NT$2,325</b></span></span>
+              <span class="row"><span>2 人</span><span><s>NT$1,500</s><b>NT$1,425</b></span></span>
+              <span class="row"><span>5 人</span><span><s>NT$2,500</s><b>NT$2,375</b></span></span>
             </span>
             <span class="pick">選這條路線</span>
           </span>
         </button>
       </div>
-      <p class="price-rule">計價方式：1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。上方為 LINE 預約 95 折後價格，150 分鐘再折 NT$50（已計入）。</p>
+      <p class="price-rule">計價方式：1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。上方為 LINE 預約 95 折後價格。導覽費不含門票：民俗文物館門票 NT$70／人另計。鹿港囝仔活動券每車可再折 NT$50，需先領券，於試算區勾選。</p>
       <p class="note"><b>改版重點：</b>原版路線資訊完整但要讀很多字才能比較；改版卡片化，一眼看完景點、適合誰、2 人與 5 人各多少錢。</p>
     </div>
   </section>
@@ -341,7 +333,7 @@ footer a{color:#f0c9a8}
       <div class="sec-head">
         <p class="poem">先算清楚，再決定</p>
         <h2>價格試算與預約</h2>
-        <p class="desc">選人數、時長與時間，總價即時算給你看，優惠直接扣好。填完一鍵帶進 LINE，不用重新打字。</p>
+        <p class="desc">選人數與時長，總價即時算給你看。填希望的日期時間，一鍵帶進 LINE，由專人確認是否有車，不用重新打字。</p>
       </div>
       <div class="book-grid">
         <div class="panel">
@@ -353,44 +345,39 @@ footer a{color:#f0c9a8}
               <output id="peopleOut">2 人</output>
               <button type="button" id="plus" aria-label="增加人數">＋</button>
             </div>
-            <p class="hint">每車最多 5 位成人。6 人以上請加 LINE 詢問加車安排。</p>
+            <p class="hint">每車最多 5 位乘客（不含司機），6 人以上自動安排多台車，依總人數計費。</p>
           </div>
           <div class="field">
             <span class="flabel">導覽時長</span>
             <div class="seg" id="durSeg" role="group" aria-label="導覽時長">
               <button type="button" data-mins="60" aria-pressed="false">60 分鐘<small>精選小走</small></button>
               <button type="button" data-mins="90" aria-pressed="true">90 分鐘<small>最多人選</small></button>
-              <button type="button" data-mins="150" aria-pressed="false">150 分鐘<small>再折 NT$50</small></button>
+              <button type="button" data-mins="150" aria-pressed="false">150 分鐘<small>深度慢遊</small></button>
             </div>
-          </div>
-          <div class="field">
-            <label for="dateInput">出發日期</label>
-            <input type="date" id="dateInput">
-          </div>
-          <div class="field">
-            <span class="flabel">可預約時間<span class="demo-tag">空檔為示意</span></span>
-            <div class="slots" id="slots" role="group" aria-label="可預約時間"></div>
-            <p class="hint">正式版每天更新空檔；想約的時間不在上面，加 LINE 問看看，臨時也可能有車。</p>
           </div>
           <div class="two">
-            <div class="field" style="margin-bottom:0">
-              <label for="pickup">上車地點</label>
-              <select id="pickup">
-                <option>導鹿出發點（永寧街 236 號）</option>
-                <option>鹿港天后宮附近</option>
-                <option>鹿港老街入口</option>
-                <option>其他地點（LINE 裡說明）</option>
-              </select>
+            <div class="field">
+              <label for="dateInput">希望出發日期</label>
+              <input type="date" id="dateInput">
             </div>
-            <div class="field" style="margin-bottom:0">
-              <label for="dropoff">下車地點</label>
-              <select id="dropoff">
-                <option>同上車地點</option>
-                <option>鹿港天后宮附近</option>
-                <option>鹿港老街入口</option>
-                <option>其他地點（LINE 裡說明）</option>
-              </select>
+            <div class="field">
+              <label for="timeInput">希望出發時間</label>
+              <input type="time" id="timeInput" value="10:30" min="08:00" max="19:00">
             </div>
+          </div>
+          <p class="hint" style="margin:-8px 0 20px">填希望時間，由專人確認是否有車；送出訊息不會自動保留時段，以 LINE 回覆確認為準。</p>
+          <div class="field" style="margin-bottom:0">
+            <span class="flabel">上車地點</span>
+            <p style="margin:0 0 10px">天后宮停車場旁上車。希望在其他地點上車或下車，請填在下方，LINE 裡再和我們確認。</p>
+            <label for="pickup" class="hint" style="margin:0 0 6px">希望上／下車地點（選填）</label>
+            <input type="text" id="pickup" placeholder="例：鹿港老街入口下車">
+          </div>
+          <div class="field" style="margin:20px 0 0">
+            <label class="switch" style="align-items:flex-start">
+              <input type="checkbox" id="couponCheck" style="margin-top:3px">
+              <span>使用鹿港囝仔活動券（每車折 NT$50）<br>
+              <small style="color:var(--muted)">需先至 LINE @lukang2012 領券，每車一張，2027/2/28 結束；預約時請告知要用券。</small></span>
+            </label>
           </div>
         </div>
 
@@ -399,11 +386,13 @@ footer a{color:#f0c9a8}
           <div class="sum-rows">
             <div class="row"><span id="baseLabel">90 分鐘・2 人</span><span id="baseAmt">NT$900</span></div>
             <div class="row"><span>LINE 預約 95 折</span><span class="minus" id="discAmt">−NT$45</span></div>
-            <div class="row" id="couponRow" hidden><span>150 分鐘優惠券</span><span class="minus">−NT$50</span></div>
+            <div class="row" id="couponRow" hidden><span id="couponLabel">鹿港囝仔活動券</span><span class="minus" id="couponAmt">−NT$50</span></div>
           </div>
           <div class="sum-total"><span>總計</span><span class="amt" id="totalAmt">NT$855</span></div>
-          <p class="sum-meta" id="perPerson">每人約 NT$428・現場或轉帳付款（待店家確認）</p>
-          <p class="policy-line"><b>取消／改期：</b>政策摘要放在這裡，預約前就看得到，不用翻 FAQ。<span class="todo">示意文案，待店家確認</span></p>
+          <p class="sum-meta" id="perPerson">每人約 NT$428・現金或銀行轉帳</p>
+          <p class="policy-line"><b>付款與訂金：</b>現金或銀行轉帳，匯款資訊於確認預約後提供。團體或包車預約，我們會另外和你確認是否需要訂金。<br>
+          <b>取消／改期：</b><span class="todo">待導鹿提供</span> 取消與改期的期限和方式，正式上線前由導鹿確認後填入。<br>
+          <b>保險：</b><span class="todo">待導鹿提供</span> 車輛與旅客保險資訊，正式上線前由導鹿確認後填入。</p>
           <button class="btn btn-line" type="button" id="lineBtn">帶著這份試算，加 LINE 預約</button>
           <div class="msg-preview" id="msgPreview" aria-live="polite">
             <pre id="msgText"></pre>
@@ -412,10 +401,10 @@ footer a{color:#f0c9a8}
               <span class="hint" style="margin:0;align-self:center">示意：正式版會直接開啟 LINE 並帶入這段文字</span>
             </div>
           </div>
-          <p class="alt-contact">不想用 LINE？<a href="#footer">Email／WhatsApp 聯絡（示意）</a></p>
+          <p class="alt-contact">不想用 LINE？也可以打電話預約，號碼見頁尾聯絡資訊。</p>
         </div>
       </div>
-      <p class="note"><b>改版重點：</b>試算與預約合併，優惠正確計入——2 人 150 分鐘顯示 NT$1,375（95 折後再折 50），不再出現文案與試算對不起來的情況；空檔狀態先給看，不用加了 LINE 才知道沒位置。</p>
+      <p class="note"><b>改版重點：</b>試算與預約合併，優惠正確計入——2 人 150 分鐘 NT$1,425，勾選活動券後每車再折 50。不放假空檔，改填希望時間由專人確認，避免旅客誤以為已訂到；團體人數可直接試算多台車。</p>
     </div>
   </section>
 
@@ -436,20 +425,28 @@ footer a{color:#f0c9a8}
           </div>
         </div>
         <div class="trust">
-          <h3>商號・保險・車輛 <span class="todo">待店家確認</span></h3>
+          <h3>商號・保險・車輛 <span class="todo">待導鹿提供</span></h3>
           <p>商號登記、車輛說明與保險資訊公告於此，讓帶長輩與醫療接送需求的旅客，預約前就能確認。</p>
         </div>
         <div class="trust">
-          <h3>雨天怎麼辦 <span class="todo">待店家確認</span></h3>
+          <h3>雨天怎麼辦 <span class="todo">待導鹿提供</span></h3>
           <p>小雨照常出發或調整路線？大雨可否改期？正式版在此寫明判斷方式與通知時間，不讓旅客當天才猜。</p>
         </div>
         <div class="trust">
-          <h3>取消與改期 <span class="todo">待店家確認</span></h3>
+          <h3>取消與改期 <span class="todo">待導鹿提供</span></h3>
           <p>取消／改期的期限、訂金與退款方式，正式版在此完整公告，並在價格區與預約區各放一行摘要。</p>
         </div>
         <div class="trust">
-          <h3>付款方式 <span class="todo">待店家確認</span></h3>
-          <p>現金、轉帳或行動支付，是否需要訂金——付款方式不再藏在 FAQ 裡，預約前就交代清楚。</p>
+          <h3>付款方式 <span class="todo">待導鹿提供</span></h3>
+          <p>現金或銀行轉帳，匯款資訊於確認預約後提供。團體或包車預約，我們會另外和你確認是否需要訂金。付款方式不再藏在 FAQ 裡，預約前就交代清楚。</p>
+        </div>
+        <div class="trust">
+          <h3>在地接送</h3>
+          <p>除了導覽，也提供鹿港在地接送，包含看醫生、回診及固定時段長期接送，透過 LINE 個別詢價。</p>
+        </div>
+        <div class="trust">
+          <h3>門票另計</h3>
+          <p>導覽費不含景點門票。150 分鐘路線停靠民俗文物館，門票 NT$70／人另計，現場購票。</p>
         </div>
         <div class="trust">
           <h3>輪椅與嬰兒車</h3>
@@ -497,15 +494,15 @@ footer a{color:#f0c9a8}
       </div>
       <details>
         <summary>一台車最多坐幾個人？</summary>
-        <p class="ans">每車最多 5 位成人，導覽員兼司機另外同車。6 人以上請加 LINE 詢問加車安排。中英文版資訊統一以此為準。</p>
+        <p class="ans">每車最多 5 位乘客（不含司機），導覽員兼司機另外同車。6 人以上安排多台車，試算器會自動算車數與總價。</p>
       </details>
       <details>
         <summary>價格怎麼算？LINE 95 折怎麼折？</summary>
-        <p class="ans">1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。LINE 預約享 95 折，150 分鐘再折 NT$50，上方試算會直接把優惠扣好給你看。</p>
+        <p class="ans">1–2 人每車 NT$600／小時；3 人以上每人 NT$200／小時。LINE 預約享 95 折。鹿港囝仔活動券每車可再折 NT$50，需先至 LINE @lukang2012 領券（2027/2/28 結束），在上方試算勾選後會扣給你看。導覽費不含門票，民俗文物館門票 NT$70／人另計。</p>
       </details>
       <details>
         <summary>下雨天還能出發嗎？</summary>
-        <p class="ans">雨天安排正式版會在此寫明（示意文案，待店家確認）：包含小雨是否照常、大雨改期方式與通知時間。</p>
+        <p class="ans">雨天安排正式版會在此寫明（示意文案，待導鹿提供）：包含小雨是否照常、大雨改期方式與通知時間。</p>
       </details>
       <details>
         <summary>帶長輩、輪椅或嬰兒車方便嗎？</summary>
@@ -513,15 +510,15 @@ footer a{color:#f0c9a8}
       </details>
       <details>
         <summary>在哪裡上車？可以指定下車地點嗎？</summary>
-        <p class="ans">可從導鹿出發點（永寧街 236 號）或約定地點上車，下車地點也可在預約時指定，試算區就能先選好。</p>
+        <p class="ans">在天后宮停車場旁上車。希望在其他地點上車或下車，預約時在試算區填寫希望地點，再於 LINE 確認。</p>
       </details>
       <details>
         <summary>付款、取消與改期規則是什麼？</summary>
-        <p class="ans">正式版在此完整公告付款方式、訂金與取消／改期規則（示意文案，待店家確認），價格區與預約區也會各放一行摘要。</p>
+        <p class="ans">正式版在此完整公告付款方式、訂金與取消／改期規則（示意文案，待導鹿提供），價格區與預約區也會各放一行摘要。</p>
       </details>
       <details>
-        <summary>不會用 LINE，或是外國旅客怎麼辦？</summary>
-        <p class="ans">英文版提供 Email 與 WhatsApp 聯絡管道，不必為了預約先辦 LINE。頁尾也有電話與聯絡資訊。</p>
+        <summary>有提供一般接送嗎？</summary>
+        <p class="ans">有。提供鹿港在地接送，包含看醫生、回診及固定時段長期接送，透過 LINE @lk167 個別詢價；也可以打電話聯絡，號碼見頁尾。</p>
       </details>
       <p class="note"><b>改版重點：</b>標題功能詞放大、詩意文案退為小字——「常見問題」是大標，「出發前，再聊幾件事」是小字，想快速找資訊的人不用逐段猜。</p>
     </div>
@@ -536,8 +533,6 @@ footer a{color:#f0c9a8}
         <p>鹿港四輪電動車導覽，導覽員兼司機同車，慢慢走、慢慢看。</p>
         <div class="foot-btns">
           <a href="#booking">LINE 預約 @lk167</a>
-          <a href="#footer">Email（示意）</a>
-          <a href="#footer">WhatsApp（示意）</a>
         </div>
       </div>
       <div>
@@ -549,30 +544,23 @@ footer a{color:#f0c9a8}
       <div>
         <h3 style="font-size:1.05rem">語言</h3>
         <p><b style="color:#fff">中文</b> / EN（切換示意）</p>
-        <p>英文版容量、接送與政策資訊與中文版同步，另提供 Email／WhatsApp 預約。</p>
+        <p>英文版容量、接送與政策資訊與中文版同步，聯絡方式同樣是 LINE 與電話。</p>
       </div>
     </div>
-    <p class="foot-note">改版示意，非官方網站。價格、評價與聯絡資訊依原站（gtourlk.com.tw）公開內容整理；空檔、政策與評價卡為示意，正式上線前需經店家確認。景點照片：彰化旅遊資訊網。</p>
+    <p class="foot-note">改版示意，非官方網站。價格、評價與聯絡資訊依原站（gtourlk.com.tw）公開內容整理；政策與評價卡為示意，正式上線前需經店家確認。景點照片：彰化旅遊資訊網。</p>
   </div>
 </footer>
 
 <div class="stickybar">
   <div class="in">
     <div class="price"><b id="stickyPrice">NT$855</b><small id="stickyMeta">90 分鐘・2 人・LINE 95 折後</small></div>
-    <a class="btn btn-brick" href="#booking">查可預約時間</a>
+    <a class="btn btn-brick" href="#booking">價格試算與預約</a>
   </div>
 </div>
 
 <script>
 (function(){
-  var state={people:2,mins:90,slot:"10:30"};
-  var slotsData=[
-    {t:"09:00",label:"可預約",ok:true},
-    {t:"10:30",label:"剩 1 車",ok:true},
-    {t:"13:00",label:"已滿",ok:false},
-    {t:"15:00",label:"可預約",ok:true},
-    {t:"16:30",label:"可預約",ok:true}
-  ];
+  var state={people:2,mins:90,coupon:false};
   function $(id){return document.getElementById(id)}
   function fmt(n){return "NT$"+n.toLocaleString("zh-TW")}
   function calc(){
@@ -580,8 +568,9 @@ footer a{color:#f0c9a8}
     var perHour=state.people<=2?600:200*state.people;
     var base=Math.round(perHour*hours);
     var after=Math.round(base*0.95);
-    var coupon=state.mins===150?50:0;
-    return {base:base,discount:base-after,coupon:coupon,total:after-coupon};
+    var cars=Math.ceil(state.people/5);
+    var coupon=state.coupon?50*cars:0;
+    return {base:base,discount:base-after,coupon:coupon,cars:cars,total:after-coupon};
   }
   function dateLabel(){
     var v=$("dateInput").value;
@@ -590,58 +579,41 @@ footer a{color:#f0c9a8}
     var wk=["日","一","二","三","四","五","六"][d.getDay()];
     return (d.getMonth()+1)+" 月 "+d.getDate()+" 日（週"+wk+"）";
   }
-  function renderSlots(){
-    var box=$("slots");box.innerHTML="";
-    slotsData.forEach(function(s){
-      var b=document.createElement("button");
-      b.type="button";
-      var tooLate=(s.t==="16:30"&&state.mins===150);
-      b.innerHTML=s.t+"<small>"+(tooLate?"150 分鐘太晚出發":s.label)+"</small>";
-      b.disabled=!s.ok||tooLate;
-      b.setAttribute("aria-pressed",state.slot===s.t?"true":"false");
-      b.addEventListener("click",function(){state.slot=s.t;render();});
-      box.appendChild(b);
-    });
-    if(state.slot==="16:30"&&state.mins===150)state.slot="15:00";
-  }
   function render(){
     var c=calc();
     $("peopleOut").textContent=state.people+" 人";
     $("minus").disabled=state.people<=1;
-    $("plus").disabled=state.people>=5;
+    $("plus").disabled=state.people>=50;
     document.querySelectorAll("#durSeg button").forEach(function(b){
       b.setAttribute("aria-pressed",+b.dataset.mins===state.mins?"true":"false");
     });
     document.querySelectorAll("#routeCards .card").forEach(function(b){
       b.setAttribute("aria-pressed",+b.dataset.mins===state.mins?"true":"false");
     });
-    renderSlots();
-    document.querySelectorAll("#slots button").forEach(function(b){
-      b.setAttribute("aria-pressed",b.textContent.indexOf(state.slot)===0?"true":"false");
-    });
-    $("baseLabel").textContent=state.mins+" 分鐘・"+state.people+" 人";
+    $("baseLabel").textContent=state.mins+" 分鐘・"+state.people+" 人"+(c.cars>1?"・"+c.cars+" 台車":"");
     $("baseAmt").textContent=fmt(c.base);
     $("discAmt").textContent="−"+fmt(c.discount);
     $("couponRow").hidden=c.coupon===0;
+    $("couponLabel").textContent="鹿港囝仔活動券"+(c.cars>1?"（"+c.cars+" 張）":"");
+    $("couponAmt").textContent="−"+fmt(c.coupon);
     $("totalAmt").textContent=fmt(c.total);
-    $("perPerson").textContent="每人約 "+fmt(Math.round(c.total/state.people))+"・現場或轉帳付款（待店家確認）";
+    $("perPerson").textContent="每人約 "+fmt(Math.round(c.total/state.people))+"・現金或銀行轉帳";
     $("stickyPrice").textContent=fmt(c.total);
-    $("stickyMeta").textContent=state.mins+" 分鐘・"+state.people+" 人・LINE 95 折後"+(c.coupon?"再折 50":"");
+    $("stickyMeta").textContent=state.mins+" 分鐘・"+state.people+" 人"+(c.cars>1?"・"+c.cars+" 台車":"")+"・LINE 95 折後"+(c.coupon?"再折 "+c.coupon:"");
     updateMsg(c);
   }
   function updateMsg(c){
     c=c||calc();
     $("msgText").textContent=
       "您好，我想預約導鹿導覽：\n"+
-      "日期："+dateLabel()+" "+state.slot+"\n"+
-      "時長："+state.mins+" 分鐘・"+state.people+" 人\n"+
-      "上車："+$("pickup").value+"\n"+
-      "下車："+$("dropoff").value+"\n"+
-      "試算總計："+fmt(c.total)+"（LINE 95 折"+(c.coupon?"＋150 分鐘折 50":"")+"後）\n"+
+      "希望日期時間："+dateLabel()+" "+($("timeInput").value||"（未填時間）")+"\n"+
+      "時長："+state.mins+" 分鐘・"+state.people+" 人"+(c.cars>1?"・"+c.cars+" 台車":"")+"\n"+
+      "上車：天后宮停車場旁"+($("pickup").value?"（希望地點："+$("pickup").value+"）":"")+"\n"+
+      "試算總計："+fmt(c.total)+"（LINE 95 折"+(c.coupon?"＋活動券折 "+c.coupon:"")+"後）\n"+
       "請問這個時間還有車嗎？謝謝！";
   }
   $("minus").addEventListener("click",function(){if(state.people>1){state.people--;render();}});
-  $("plus").addEventListener("click",function(){if(state.people<5){state.people++;render();}});
+  $("plus").addEventListener("click",function(){if(state.people<50){state.people++;render();}});
   document.querySelectorAll("#durSeg button").forEach(function(b){
     b.addEventListener("click",function(){state.mins=+b.dataset.mins;render();});
   });
@@ -651,9 +623,10 @@ footer a{color:#f0c9a8}
       document.getElementById("booking").scrollIntoView({behavior:"smooth"});
     });
   });
-  ["dateInput","pickup","dropoff"].forEach(function(id){
+  ["dateInput","timeInput","pickup"].forEach(function(id){
     $(id).addEventListener("change",function(){updateMsg();});
   });
+  $("couponCheck").addEventListener("change",function(){state.coupon=this.checked;render();});
   $("lineBtn").addEventListener("click",function(){
     updateMsg();
     $("msgPreview").classList.add("show");
