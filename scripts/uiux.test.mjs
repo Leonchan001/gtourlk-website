@@ -9,7 +9,8 @@ test('home page shows price, rating and booking contacts without scrolling to th
     assert.match(hero, /hero-facts/)
     assert.match(hero, /NT\$600/)
     assert.match(hero, /Google 5\.0/)
-    assert.equal((html.match(/class="mid-cta"/g) || []).length, 2)
+    // The two mid-page LINE prompts repeated the floating bar; they are gone.
+    assert.equal((html.match(/class="mid-cta"/g) || []).length, 0)
     assert.ok(html.indexOf('id="faq"') < html.indexOf('id="contact"'), 'FAQ comes before the booking form')
   }
 })
@@ -26,4 +27,18 @@ test('sight pages prefill the LINE message with the sight and show the price', (
   assert.ok(prefilled.some((href) => href.includes('鹿港老街')))
   assert.match(html, /lp-cta-price/)
   assert.match(html, /tel:\+886927013167/)
+})
+
+test('passenger limit, local rides and the deposit rule match what leon confirmed', () => {
+  const zh = fs.readFileSync('dist/index.html', 'utf8')
+  const en = fs.readFileSync('dist/en/index.html', 'utf8')
+  assert.match(zh, /5 位乘客（不含司機）/)
+  assert.ok(!zh.includes('位成人'))
+  assert.match(zh, /看醫生、回診/)
+  assert.match(zh, /團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。/)
+  assert.match(en, /five passengers per vehicle, not counting the driver/)
+  assert.ok(!/\badults\b/.test(en))
+  assert.match(en, /doctor’s appointments and follow-up visits/)
+  assert.match(en, /whether a deposit is needed/)
+  assert.equal((zh.match(/class="payment-note"/g) || []).length, 2)
 })

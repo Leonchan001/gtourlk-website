@@ -9,7 +9,6 @@ const GROUPS = [
   '.route-layout',
   '.story-heading',
   '.story-coda',
-  '.mid-cta-inner',
   '.reviews-rating',
   '.reviews-quotes > *',
   '.price-introduction',

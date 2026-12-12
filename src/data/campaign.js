@@ -1,3 +1,7 @@
+// Lukang Kids coupon: NT$50 off each vehicle on a 150-minute tour, taken
+// after the 5% LINE booking discount.
+export const COUPON_MINUTES = 150
+export const COUPON_PER_VEHICLE = 50
 export const CAMPAIGN_END = new Date('2027-03-01T00:00:00+08:00').getTime()
 export const COUPON_LINE_URL = 'https://line.me/R/ti/p/@lukang2012'
 export const CAMPAIGN_SOURCE_URL =

@@ -4,7 +4,7 @@ import { EXPERIENCE_COPY } from '../data/experienceCopy'
 import { ATLAS_STOPS } from '../data/atlas'
 import { MORE_PLACES } from '../data/morePlaces'
 import { ATLAS_STORIES } from '../data/atlasStories'
-import { ATLAS_PHOTOS } from '../data/atlasPhotos'
+import { ATLAS_PHOTOS, creditText } from '../data/atlasPhotos'
 import { atlasSources } from '../data/atlasSources'
 import { ATLAS_ITINERARIES } from '../data/atlasItineraries'
 import { MEDIA, MEDIA_CREDITS } from '../data/media'
@@ -44,9 +44,9 @@ const UI = {
   },
 }
 
-function photoFor(place) {
+function photoFor(place, lang) {
   const photo = ATLAS_PHOTOS[place.id]
-  if (photo) return { sources: atlasSources(photo.src, photo.width), src: photo.src, width: photo.width, height: photo.height, position: photo.position, alt: photo.alt, source: photo.source, credit: `${photo.author}${photo.year ? ` (${photo.year})` : ''}`, license: photo.license, licenseUrl: photo.licenseUrl }
+  if (photo) return { sources: atlasSources(photo.src, photo.width), src: photo.src, width: photo.width, height: photo.height, position: photo.position, alt: photo.alt, source: photo.source, credit: `${creditText(photo.author, lang)}${photo.year ? ` (${photo.year})` : ''}`, license: creditText(photo.license, lang), licenseUrl: photo.licenseUrl }
   const key = ATLAS_STORIES[place.id]?.photoKey
   const media = key && MEDIA[key]
   const credit = key && MEDIA_CREDITS[key]
@@ -55,7 +55,7 @@ function photoFor(place) {
 
 function Visual({ place, lang, large = false }) {
   const [failed, setFailed] = useState(false)
-  const photo = photoFor(place)
+  const photo = photoFor(place, lang)
   if (!photo || failed) return <span className="route-stop-visual is-drawing" aria-hidden="true"><LandmarkDrawing kind={DRAWING[place.id] || 'lane'} /></span>
   return (
     <figure className="route-stop-visual">
