@@ -7,14 +7,15 @@ export default function FloatingCTA() {
       const hero = document.getElementById('top')
       const booking = document.getElementById('contact')
       const atlas = document.getElementById('routes')?.getBoundingClientRect()
+      const form = booking?.getBoundingClientRect()
       setShow(
         Boolean(
           hero &&
-            booking &&
+            form &&
             hero.getBoundingClientRect().bottom <= 0 &&
-            // Hide a little before the booking form so the bar never covers
-            // the last lines of the section above it (the final FAQ answer).
-            booking.getBoundingClientRect().top > window.innerHeight + 160 &&
+            // Hidden while the booking form is on screen (it has its own
+            // LINE button), and back again once the guest scrolls past it.
+            (form.top > window.innerHeight + 160 || form.bottom < 0) &&
             (!atlas || atlas.bottom <= 64 || atlas.top >= window.innerHeight),
         ),
       )

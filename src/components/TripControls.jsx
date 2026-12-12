@@ -75,7 +75,7 @@ export function DurationInput({ value, onChange, name }) {
               <span className="duration-number">{option.minutes}
                 <small>{lang === 'zh' ? ' 分鐘' : ' min'}</small>
               </span>
-              <small className="duration-choice-label">{option.durationLabel}</small>
+              <small className="duration-choice-label">{option.title}</small>
             </span>
           </label>
         ))}

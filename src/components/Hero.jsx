@@ -24,9 +24,15 @@ export default function Hero() {
         {lang === 'en' && <p className="hero-script">The art of taking your time.</p>}
         <p className="hero-intro">{copy.intro}</p>
         <p className="hero-facts">
-          <span>
-            <strong>{'NT$' + TOUR_PRICING.oneToTwoHourly}</strong> {site.from}
-            <small>{site.perCarHour}</small>
+          <span className="hero-price">
+            <small>{site.priceSmall}</small>
+            <strong>{'NT$' + TOUR_PRICING.oneToTwoHourly}</strong>
+            <small>{site.perHour}</small>
+          </span>
+          <span className="hero-price">
+            <small>{site.priceLarge}</small>
+            <strong>{'NT$' + TOUR_PRICING.threePlusHourlyPerPerson}</strong>
+            <small>{site.perGuestHour || site.perHour}</small>
           </span>
           <a href={BUSINESS.googleReviewsUrl} target="_blank" rel="noreferrer">
             <strong>{'Google ' + BUSINESS.reviewRating}</strong>
