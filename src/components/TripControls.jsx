@@ -2,33 +2,34 @@ import { getTourPlans } from '../data/tours'
 import { useLanguage } from '../i18n'
 import { EXPERIENCE_COPY } from '../data/experienceCopy'
 
-export function GuestInput({ value, onChange, id, error }) {
+export function GuestInput({ value, onChange, id, error, label, min = 1, max = 50, less, more, describedBy }) {
   const { lang } = useLanguage()
   const copy = EXPERIENCE_COPY[lang].pricing
+  const described = [error ? `${id}-error` : '', describedBy || ''].filter(Boolean).join(' ')
   return (
     <div className="guest-field">
       <label htmlFor={id} className="field-label">
-        {copy.guests}
+        {label || copy.guests}
       </label>
       <div className="guest-stepper">
         <button
           type="button"
-          aria-label={lang === 'zh' ? '減少一位旅客' : 'Remove one guest'}
-          disabled={Number(value) <= 1}
-          onClick={() => onChange(Math.max(1, Number(value || 1) - 1))}
+          aria-label={less || (lang === 'zh' ? '減少一位旅客' : 'Remove one guest')}
+          disabled={Number(value) <= min}
+          onClick={() => onChange(Math.max(min, Number(value || min) - 1))}
         >
           −
         </button>
         <input
           id={id}
           type="number"
-          min="1"
-          max="50"
+          min={min}
+          max={max}
           step="1"
           inputMode="numeric"
           value={value}
           aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={described || undefined}
           onChange={(event) =>
             onChange(
               event.target.value === '' ? '' : Number(event.target.value),
@@ -37,9 +38,9 @@ export function GuestInput({ value, onChange, id, error }) {
         />
         <button
           type="button"
-          aria-label={lang === 'zh' ? '增加一位旅客' : 'Add one guest'}
-          disabled={Number(value) >= 50}
-          onClick={() => onChange(Math.min(50, Number(value || 0) + 1))}
+          aria-label={more || (lang === 'zh' ? '增加一位旅客' : 'Add one guest')}
+          disabled={Number(value) >= max}
+          onClick={() => onChange(Math.min(max, Number(value || 0) + 1))}
         >
           +
         </button>
