@@ -1,9 +1,9 @@
-import { BUSINESS, lineMessageUrl } from '../data/business'
+import { BUSINESS, lineMessageUrl, phoneText } from '../data/business'
 import { useLanguage } from '../i18n'
 
 // LINE + phone pair used in the menu and the floating bar.
 export function QuickContact({ location, className = '', showCall = true }) {
-  const { copy } = useLanguage()
+  const { lang, copy } = useLanguage()
   const phone = BUSINESS.phones[0]
   return (
     <div className={`quick-contact ${className}`} data-analytics-location={location}>
@@ -22,7 +22,7 @@ export function QuickContact({ location, className = '', showCall = true }) {
           href={`tel:${phone.tel}`}
         >
           {copy.contact.call}{' '}
-          <span className="quick-call-number">{phone.display}</span>
+          <span className="quick-call-number">{phoneText(phone, lang)}</span>
         </a>
       )}
     </div>

@@ -1,7 +1,7 @@
 /* Sight and route pages. Inlined after the main stylesheet at build time. */
 .lp-header { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: var(--rule); }
 .lp-header-inner { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.lp-brand { display: inline-flex; align-items: center; gap: 10px; font: 20px/1 var(--display); letter-spacing: .04em; }
+.lp-brand { flex-shrink: 0; display: inline-flex; align-items: center; gap: 10px; font: 20px/1 var(--display); letter-spacing: .04em; }
 .lp-brand small { display: block; font: 10px/1.6 var(--serif); letter-spacing: .3em; color: var(--muted); }
 .lp-header nav { display: flex; align-items: center; gap: clamp(12px, 2.4vw, 32px); font-size: 13px; }
 .lp-header nav a { min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
@@ -114,3 +114,7 @@ figcaption a { text-decoration: underline; text-underline-offset: 3px; }
     }
   }
 }
+
+/* Phones: the English nav is too long beside the brand; sights stay in the breadcrumb and footer. */
+@media (max-width: 560px) { html[lang="en"] .lp-header nav > a.lp-nav-places { display: none; } }
+@media (max-width: 374px) { .lp-brand > span { display: none; } }

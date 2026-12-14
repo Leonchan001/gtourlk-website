@@ -33,13 +33,13 @@ const TOUR_DEFINITIONS = [
     coverSub: 'Heritage',
     zh: {
       duration: '90 分鐘',
-      durationLabel: '經典',
+      durationLabel: '深遊',
       title: '文化深遊',
       coverTitle: 'Heritage Culture Tour',
       photoAlt: '鹿港老街紅瓦屋頂空拍俯瞰，旅客穿梭於九曲巷弄',
       tagline: '多一點時間，走進寺廟與巷弄的故事。',
       fit: '想兼顧經典景點與在地故事',
-      stops: ['鹿港天后宮', '鹿港老街', '摸乳巷', '九曲巷', '鹿港龍山寺'],
+      stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷'],
       route: {
         path: ['天后宮停車場旁上車', '日茂行', '鹿港天后宮', '新祖宮', '鹿港公會堂', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '興安宮・九曲巷・意樓', '天后宮廣場下車'],
         hopOff: ['日茂行或新祖宮', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺'],
@@ -48,13 +48,13 @@ const TOUR_DEFINITIONS = [
     },
     en: {
       duration: '90 minutes',
-      durationLabel: 'Classic',
+      durationLabel: 'Heritage',
       title: 'Heritage Immersion',
       coverTitle: 'Lukang Heritage Tour',
       photoAlt: 'An aerial view of Lukang’s red-tiled roofs and visitors winding through its historic lanes',
       tagline: 'More time for temple stories and historic lanes.',
       fit: 'Travelers who want both landmark sights and local stories',
-      stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Molu Lane', 'Nine-Turns Lane', 'Lukang Longshan Temple'],
+      stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane'],
       route: {
         path: ['Pick-up beside the Tianhou Temple car park', 'Rimao Hang', 'Lukang Tianhou Temple', 'Xinzu Temple', 'Lukang Public Hall', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Xing’an Temple · Nine-Turns Lane · Yi House', 'Drop-off at Tianhou Temple square'],
         hopOff: ['Rimao Hang or Xinzu Temple', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple'],
@@ -75,7 +75,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: '鹿港辜家大宅 — 巴洛克建築，米其林綠色指南推薦景點',
       tagline: '從北鹿港到南鹿港，從容看得更完整。',
       fit: '想深度走讀，並安排米其林綠色指南推薦景點',
-      stops: ['鹿港天后宮', '鹿港龍山寺', '鹿港老街', '桂花巷藝術村', '辜家大宅', '南北鹿港經典古蹟'],
+      stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷', '辜家大宅', '南北鹿港經典古蹟'],
       route: {
         path: ['天后宮停車場旁上車', '日茂行', '鹿港天后宮', '新祖宮', '鹿港公會堂', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '興安宮・九曲巷・意樓', '丁家大宅', '和興青創基地', '謝家甕牆', '鹿港民俗文物館', '天后宮廣場下車'],
         hopOff: ['日茂行或新祖宮', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷（意樓、十宜樓）', '丁家大宅', '鹿港民俗文物館（入館參觀）'],
@@ -87,13 +87,13 @@ const TOUR_DEFINITIONS = [
     },
     en: {
       duration: '150 minutes',
-      durationLabel: 'Grand Tour',
+      durationLabel: 'Complete',
       title: 'Complete Lukang',
       coverTitle: 'Lukang Grand Tour',
       photoAlt: 'The Baroque-style Lukang Koo Family Mansion, a Michelin Green Guide–recommended sight',
       tagline: 'Take your time exploring both north and south Lukang.',
       fit: 'Travelers seeking an in-depth visit including Michelin Green Guide–recommended sights',
-      stops: ['Lukang Tianhou Temple', 'Lukang Longshan Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village', 'Koo Family Mansion', 'Historic sights across north and south Lukang'],
+      stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane', 'Koo Family Mansion', 'Historic sights across north and south Lukang'],
       route: {
         path: ['Pick-up beside the Tianhou Temple car park', 'Rimao Hang', 'Lukang Tianhou Temple', 'Xinzu Temple', 'Lukang Public Hall', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Xing’an Temple · Nine-Turns Lane · Yi House', 'Ding Family Mansion', 'Hexing Creative Hub', 'Xie Family Urn Wall', 'Lukang Folk Arts Museum', 'Drop-off at Tianhou Temple square'],
         hopOff: ['Rimao Hang or Xinzu Temple', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane (Yi House, Shiyi House)', 'Ding Family Mansion', 'Lukang Folk Arts Museum (with a visit inside)'],
@@ -149,5 +149,7 @@ export const TOUR_PRICING = {
   oneToTwoHourly: 600,
   threePlusHourlyPerPerson: 200,
   guestsPerVehicle: 5,
+  // Children under 6 pay half the per-guest rate (vehicle minimum still applies).
+  childRate: 0.5,
   lineDiscountRate: 0.95,
 }

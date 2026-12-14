@@ -316,8 +316,10 @@ function parseInquiry(textValue, keywords) {
   var zhForm = t.indexOf('您好導鹿，我想詢問') === 0, enForm = t.indexOf('Hello GtourLK, I would like to ask about') === 0;
   if (zhForm || enForm) {
     var labels = {
-      date: ['日期', 'Date'], departure: ['出發時間', 'Departure'], people: ['人數', 'Guests'], phone: ['聯絡手機', 'Mobile'],
-      minutes: ['導覽時間', 'Duration'], pickup: ['上下車地點', 'Pick-up / drop-off'], notes: ['其他需求', 'Other requests'],
+      date: ['日期', 'Date'], departure: ['出發時間', 'Departure'], when: ['日期 / 出發時間', 'Date / departure'],
+      people: ['人數', 'Guests', '乘車人數（含兒童）', 'Passengers (incl. children)'], phone: ['聯絡手機', '手機', 'Mobile'],
+      minutes: ['導覽時間', '導覽時長', 'Duration'], pickup: ['上下車地點', '上車地點', 'Pick-up / drop-off', 'Pick-up'],
+      notes: ['其他需求', 'Other requests'],
       price: ['官方 LINE 預約參考價（95 折）', 'Official LINE estimate (5% off)']
     };
     var empty = ['待確認', 'To be confirmed', '未指定', 'None specified'];
@@ -327,6 +329,7 @@ function parseInquiry(textValue, keywords) {
       if (!m) return;
       Object.keys(labels).forEach(function (k) { if (labels[k].indexOf(m[1].trim()) !== -1) f[k] = m[2].trim(); });
     });
+    if (f.when) { var w = f.when.split(' / '); f.date = w[0]; f.departure = w[1] || ''; }
     Object.keys(f).forEach(function (k) { if (empty.indexOf(f[k]) !== -1) f[k] = ''; });
     var people = (f.people || '').match(/\d+/), minutes = (f.minutes || '').match(/\d+/);
     return { source: 'website', lang: enForm ? 'en' : 'zh', date: f.date || '', departure: f.departure || '',

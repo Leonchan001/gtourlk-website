@@ -11,7 +11,9 @@ test('home page shows price, rating and booking contacts without scrolling to th
     assert.match(hero, /Google 5\.0/)
     // The two mid-page LINE prompts repeated the floating bar; they are gone.
     assert.equal((html.match(/class="mid-cta"/g) || []).length, 0)
-    assert.ok(html.indexOf('id="faq"') < html.indexOf('id="contact"'), 'FAQ comes before the booking form')
+    // The booking form comes straight after pricing, so it sits higher on the page.
+    assert.ok(html.indexOf('id="pricing"') < html.indexOf('id="contact"'), 'pricing comes before the booking form')
+    assert.ok(html.indexOf('id="contact"') < html.indexOf('id="faq"'), 'booking form comes before the FAQ')
   }
 })
 
