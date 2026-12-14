@@ -97,3 +97,13 @@ test('phone check accepts Taiwan and international numbers, rejects junk', () =>
   for (const bad of ['', '   ', '0912', 'abc12345678', '09-12', '+1234567890123456'])
     assert.equal(validPhone(bad), false, bad)
 })
+
+test('adults plus children under 6: children at half price, vehicle minimum kept', async () => {
+  const { estimateTour } = await import('../src/data/booking.js')
+  // 2 adults + 2 children, 60 min: 2×200 + 2×100 = 600 (= vehicle minimum).
+  assert.equal(estimateTour(4, 60, 2).total, 600)
+  // 4 adults + 1 child, 60 min: 4×200 + 100 = 900.
+  assert.equal(estimateTour(5, 60, 1).total, 900)
+  // 1 adult + 1 child: vehicle minimum NT$600.
+  assert.equal(estimateTour(2, 60, 1).total, 600)
+})

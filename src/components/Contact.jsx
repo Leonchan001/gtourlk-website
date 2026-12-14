@@ -48,6 +48,10 @@ export default function Contact({ trip, updateTrip: setTrip }) {
   }, [])
   const summary = bookingSummary(trip, lang)
   const kids = cleanKids(trip.kids, trip.people)
+  // The form asks for adults and children separately; the trip keeps the
+  // total in `people` (what pricing, the summary and the LINE bot read).
+  const adults = Math.max(0, (Number(trip.people) || 0) - kids)
+  const adultsValue = trip.people === '' ? '' : adults
   const estimate = estimateTour(trip.people, trip.minutes, kids)
   const formula = priceFormula(trip.people, trip.minutes, kids, lang)
   const today = new Intl.DateTimeFormat('en-CA', {
@@ -151,42 +155,42 @@ export default function Contact({ trip, updateTrip: setTrip }) {
             onSubmit={(event) => event.preventDefault()}
           >
             <div className="booking-count">
-              <GuestInput
-                id="booking-guests"
-                value={trip.people}
-                onChange={(people) => updateTrip({ people })}
-                error={!estimate ? copy.peopleError : ''}
-              />
+              <div className="booking-party">
+                <GuestInput
+                  id="booking-adults"
+                  label={copy.adults}
+                  less={copy.adultsLess}
+                  more={copy.adultsMore}
+                  value={adultsValue}
+                  max={50 - kids}
+                  onChange={(value) =>
+                    updateTrip({ people: value === '' ? '' : value + kids })
+                  }
+                  error={!estimate ? copy.peopleError : ''}
+                />
+                <GuestInput
+                  id="trip-kids"
+                  label={copy.kids}
+                  less={copy.kidsLess}
+                  more={copy.kidsMore}
+                  min={0}
+                  max={Math.max(0, 50 - adults)}
+                  value={kids}
+                  describedBy="kids-note"
+                  onChange={(value) => {
+                    const next = Math.max(0, Number(value) || 0)
+                    updateTrip({ kids: next, people: Math.max(1, adults) + next })
+                  }}
+                />
+              </div>
+              <p className="small-copy booking-kids-note" id="kids-note">
+                {copy.kidsNote}
+              </p>
               <DurationInput
                 name="booking-duration"
                 value={trip.minutes}
                 onChange={(minutes) => updateTrip({ minutes })}
               />
-            </div>
-            <div className="form-field booking-kids">
-              <label className="field-label" htmlFor="trip-kids">
-                {copy.kids}
-              </label>
-              <select
-                id="trip-kids"
-                value={kids}
-                aria-describedby="kids-note"
-                onChange={(event) =>
-                  updateTrip({ kids: Number(event.target.value) })
-                }
-              >
-                {Array.from(
-                  { length: Math.min(Number(trip.people) || 0, 50) + 1 },
-                  (_, n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ),
-                )}
-              </select>
-              <p className="small-copy" id="kids-note">
-                {copy.kidsNote}
-              </p>
             </div>
             {price('mobile')}
             <div className="form-row">

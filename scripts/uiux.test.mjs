@@ -39,7 +39,8 @@ test('passenger limit, local rides and the deposit rule match what leon confirme
   assert.match(zh, /看醫生、回診/)
   assert.match(zh, /團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。/)
   assert.match(en, /five passengers per vehicle, not counting the driver/)
-  assert.ok(!/\badults\b/.test(en))
+  // The form now asks for adults and children (leon, 2026-12-14); the passenger limit still counts everyone.
+  assert.ok(!/\b(?:five|5) adults\b/i.test(en))
   assert.match(en, /doctor’s appointments and follow-up visits/)
   assert.match(en, /whether a deposit is needed/)
   assert.equal((zh.match(/class="payment-note"/g) || []).length, 2)
