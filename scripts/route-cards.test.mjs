@@ -54,3 +54,16 @@ test('route pages link to the calculator with their tour length preselected', ()
 test('route page analytics records price-calculator taps', () => {
   assert.match(landingAnalytics('G-TEST1234'), /'calc_click'/)
 })
+
+test('90-minute card says most popular; older relatives are pointed to the longer tours', () => {
+  const zh = fs.readFileSync('dist/index.html', 'utf8')
+  assert.match(zh, /route-card-badge">最多人選</)
+  assert.match(fs.readFileSync('dist/en/index.html', 'utf8'), /route-card-badge">Most popular</)
+  const page = (m, prefix = '') => fs.readFileSync(`dist${prefix}/tours/${m}-minutes/index.html`, 'utf8')
+  assert.ok(!page(60).includes('帶長輩'))
+  assert.match(page(60), /預算有限/)
+  for (const m of [90, 150]) {
+    assert.match(page(m), /帶長輩，坐車慢慢看不用走路/)
+    assert.match(page(m, '/en'), /Travelling with older relatives/)
+  }
+})
