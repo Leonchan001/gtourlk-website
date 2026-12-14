@@ -24,7 +24,7 @@ export const SPECULATION_RULES = JSON.stringify({
 // Static sight and route pages have no app bundle, so this tiny script
 // (written to dist/landing-ga.js at build time, never inline, so the Content
 // Security Policy needs no 'unsafe-inline') loads GA after the page has loaded
-// and records LINE and phone taps with the same event names as the home page
+// and records LINE, phone and price-calculator taps with the same event names as the home page
 // (see src/analytics.js).
 export const LANDING_GA_PATH = '/landing-ga.js'
 export function landingAnalytics(id = GA_MEASUREMENT_ID) {
@@ -35,7 +35,9 @@ var lang=(d.documentElement.lang||'').indexOf('en')===0?'en':'zh';
 function gtag(){w.dataLayer.push(arguments)}w.gtag=w.gtag||gtag;
 gtag('js',new Date());gtag('config',${JSON.stringify(id)},{site_language:lang});
 function where(el){var t=el.closest('[data-analytics-location]');if(t)return t.dataset.analyticsLocation;var a=el.closest('section[id],header,footer,nav');return a?(a.id||a.tagName.toLowerCase()):'other'}
-d.addEventListener('click',function(e){var l=e.target.closest&&e.target.closest('a[href]');if(!l)return;var h=l.getAttribute('href');
+d.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('[data-analytics-cta]');
+if(c){var n=Number(c.dataset.analyticsMinutes);var p={link_location:c.dataset.analyticsCta};if(n)p.duration_minutes=n;w.gtag('event','calc_click',p)}
+var l=e.target.closest&&e.target.closest('a[href]');if(!l)return;var h=l.getAttribute('href');
 if(/^https?:\\/\\/(?:[\\w-]+\\.)*line\\.me\\//i.test(h)){var m=/line\\.me\\/.*?(@[\\w.-]+)/i.exec(decodeURIComponent(h));
 w.gtag('event','line_click',{link_location:where(l),line_account:m?m[1].toLowerCase():'unknown',with_summary:l.dataset.analyticsSummary==='true',link_url:h.split('?')[0]})}
 else if(h.indexOf('tel:')===0)w.gtag('event','phone_click',{link_location:where(l),phone_number:h.slice(4)})},true);

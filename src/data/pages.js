@@ -128,6 +128,9 @@ export function tourPrices(minutes) {
   }
 }
 
+/** Home page price calculator with this tour length already chosen. */
+export const calcPath = (lang, minutes) => `${homePath(lang)}?tour=${minutes}#contact`
+
 export function tourPhoto(plan) {
   const media = Object.values(MEDIA).find((m) => m?.src === plan.photo)
   return media
@@ -163,6 +166,14 @@ export const PAGE_COPY = {
     photo: '照片：',
     license: '授權：',
     bookTour: '預約這條路線',
+    calc: (m) => `試算 ${m} 分鐘價格`,
+    calcNote: '選好人數與日期，就能看到 LINE 預約價，再把行程摘要傳到 LINE。',
+    suits: '適合誰',
+    compareTitle: (a, b) => `${a} 分鐘和 ${b} 分鐘差在哪？`,
+    compareMore: (b) => `${b} 分鐘多了這些地方：`,
+    compareSame: () => `兩條路線都會到：`,
+    comparePrice: (b, pair, five) => `${b} 分鐘 LINE 預約價：2 人 NT$${pair.toLocaleString('en')}、5 人 NT$${five.toLocaleString('en')}。`,
+    compareLink: (b) => `看 ${b} 分鐘路線`,
     ctaTitle: (name) => `想去${name}？`,
     ctaBody:
       '導鹿的導覽員兼任司機，與你同車，依你的時間與想看的地方安排路線。',
@@ -229,6 +240,14 @@ export const PAGE_COPY = {
     photo: 'Photo: ',
     license: 'License: ',
     bookTour: 'Book this route',
+    calc: (m) => `Price a ${m}-minute tour`,
+    calcNote: 'Add your group size and date to see the LINE booking price, then send the trip summary on LINE.',
+    suits: 'Who it suits',
+    compareTitle: (a, b) => `${a} or ${b} minutes?`,
+    compareMore: (b) => `${b} minutes adds: `,
+    compareSame: () => `Both include: `,
+    comparePrice: (b, pair, five) => `${b} minutes on LINE: NT$${pair.toLocaleString('en')} for 2 guests, NT$${five.toLocaleString('en')} for 5.`,
+    compareLink: (b) => `See the ${b}-minute route`,
     ctaTitle: (name) => `Visit ${name} with a local guide`,
     ctaBody:
       'Your GtourLK guide drives and stays with your group, shaping the route around your time and the places you want to see.',

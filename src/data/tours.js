@@ -12,6 +12,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: '鹿港老街小巷夜景，紅燈籠串連紅磚老屋',
       tagline: '第一次來鹿港，先看最有代表性的風景。',
       fit: '時間有限、第一次造訪',
+      suits: ['第一次來鹿港，想先看最有代表性的廟宇與老街', '後面還有行程，只能留一小時給鹿港', '帶長輩或小孩，不想排太長的行程'],
       stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村'],
     },
     en: {
@@ -22,6 +23,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: 'Red lanterns glowing above a historic lane in Lukang Old Street',
       tagline: 'A concise introduction to Lukang’s signature sights.',
       fit: 'First-time visitors and travelers with limited time',
+      suits: ['First time in Lukang and want to see the signature temple and old streets', 'Only an hour to spare before your next stop', 'Travelling with older relatives or young children and want a shorter outing'],
       stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village'],
     },
   },

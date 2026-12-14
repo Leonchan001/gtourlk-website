@@ -111,3 +111,11 @@
 
 /* Leave room for the floating LINE bar so it never covers the last lines. */
 @media (max-width: 767px) { body:has(.floating-booking) { padding-bottom: 76px; } }
+
+/* Floating bar: price calculator first, then a smaller LINE chat link and the phone. */
+.floating-booking { gap: 6px; }
+.floating-booking .floating-calc { min-height: 48px; flex: 1 1 auto; justify-content: space-between; gap: 12px; color: #fff; white-space: nowrap; }
+.floating-line, .floating-call { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 4px 12px; border: 1px solid var(--border); color: var(--text); font-size: 14px; line-height: 1.3; white-space: nowrap; }
+.floating-line { border-color: #06c755; color: #04813a; font-weight: 700; }
+.floating-line:hover, .floating-call:hover { color: var(--accent); }
+@media (max-width: 380px) { .floating-booking .floating-calc { padding-inline: 14px; gap: 6px; } .floating-line, .floating-call { padding-inline: 8px; font-size: 13px; } }

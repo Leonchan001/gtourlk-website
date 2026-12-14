@@ -9,6 +9,7 @@ import {
   PAGE_COPY,
   PLACES,
   absolute,
+  calcPath,
   homePath,
   nearbyPlaces,
   placeById,
@@ -22,6 +23,7 @@ import {
 } from '../data/pages.js'
 import { PLACE_GUIDES } from '../data/placeGuides.js'
 import { creditText } from '../data/atlasPhotos.js'
+import { estimateTour, money } from '../data/booking.js'
 import { SPECULATION_RULES, LANDING_GA_PATH, landingAnalytics } from '../pagePerf.js'
 
 const other = (lang) => (lang === 'en' ? 'zh' : 'en')
@@ -129,7 +131,15 @@ function Breadcrumbs({ lang, trail }) {
   )
 }
 
-function Cta({ lang, title, lineText, showPrice = true }) {
+function CalcButton({ lang, minutes, location }) {
+  return (
+    <a className="button" href={calcPath(lang, minutes)} data-analytics-cta={location} data-analytics-minutes={minutes}>
+      {PAGE_COPY[lang].calc(minutes)} <span aria-hidden="true">→</span>
+    </a>
+  )
+}
+
+function Cta({ lang, title, lineText, showPrice = true, minutes }) {
   const copy = PAGE_COPY[lang]
   const phone = BUSINESS.phones[0]
   return (
@@ -139,7 +149,8 @@ function Cta({ lang, title, lineText, showPrice = true }) {
       {showPrice && <p className="lp-cta-price">{copy.priceFrom}</p>}
       <p className="lp-cta-note">{copy.lineDiscount}</p>
       <div className="lp-actions">
-        <a className="button" href={lineMessageUrl(lineText || copy.lineHello)} target="_blank" rel="noreferrer">
+        {minutes && <CalcButton lang={lang} minutes={minutes} location="tour_page_cta" />}
+        <a className={minutes ? 'button button-outline' : 'button'} href={lineMessageUrl(lineText || copy.lineHello)} target="_blank" rel="noreferrer">
           {copy.book} <span aria-hidden="true">↗</span>
         </a>
         <a className="lp-text-link" href={`tel:${phone.tel}`}>
@@ -360,6 +371,12 @@ function tourView(lang, minutes) {
   const prices = tourPrices(minutes)
   const photo = tourPhoto(plan)
   const heading = copy.tourHeading(plan)
+  // Shorter tours compare themselves with the next length up.
+  const plans = getTourPlans(lang)
+  const next = plans[plans.indexOf(plan) + 1]
+  const added = next
+    ? tourStops(next.minutes, lang).filter((stop) => !stops.some((s) => s.id === stop.id))
+    : []
   const trail = [
     [copy.home, homePath(lang)],
     [heading, tourPath(lang, minutes)],
@@ -422,6 +439,18 @@ function tourView(lang, minutes) {
             {copy.fit}
             {plan.fit}
           </p>
+          <ul className="lp-hero-prices">
+            {[2, 5].map((people) => (
+              <li key={people}>
+                <span>{lang === 'en' ? `${people} guests` : `${people} 人`}</span>
+                <strong>{money(estimateTour(people, minutes).linePrice)}</strong>
+              </li>
+            ))}
+          </ul>
+          <div className="lp-actions lp-hero-actions">
+            <CalcButton lang={lang} minutes={minutes} location="tour_page_hero" />
+          </div>
+          <p className="small-copy">{copy.calcNote}</p>
         </div>
         {photo && (
           <figure className="lp-hero-figure">
@@ -436,7 +465,8 @@ function tourView(lang, minutes) {
             {stops.map((stop) => (
               <li key={stop.id}>
                 {stop.place ? (
-                  <a href={placePath(lang, stop.id)}>
+                  <a href={placePath(lang, stop.id)} className={stop.place.photo ? 'lp-stop-with-photo' : undefined}>
+                    {stop.place.photo && <Picture photo={stop.place.photo} lang={lang} sizes="96px" />}
                     <strong>{stop.place[lang].name}</strong>
                     <span>{stop.place[lang].highlight || stop.place[lang].detail}</span>
                   </a>
@@ -449,6 +479,35 @@ function tourView(lang, minutes) {
             ))}
           </ol>
           <p className="small-copy">{copy.note}</p>
+          {plan.suits && (
+            <>
+              <h2>{copy.suits}</h2>
+              <ul className="lp-suits">
+                {plan.suits.map((text) => (
+                  <li key={text} className="body-copy">{text}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          {next && (
+            <section className="lp-compare" aria-labelledby="lp-compare-title">
+              <h2 id="lp-compare-title">{copy.compareTitle(minutes, next.minutes)}</h2>
+              <p className="body-copy">
+                <strong>{copy.compareSame()}</strong>
+                {stops.map((stop) => stop.place?.[lang].name || stop.label).join(lang === 'en' ? ', ' : '、')}
+              </p>
+              <p className="body-copy">
+                <strong>{copy.compareMore(next.minutes)}</strong>
+                {added.map((stop) => stop.place?.[lang].name || stop.label).join(lang === 'en' ? ', ' : '、')}
+              </p>
+              <p className="body-copy">
+                {copy.comparePrice(next.minutes, estimateTour(2, next.minutes).linePrice, estimateTour(5, next.minutes).linePrice)}
+              </p>
+              <a className="lp-text-link" href={tourPath(lang, next.minutes)}>
+                {copy.compareLink(next.minutes)} <span aria-hidden="true">→</span>
+              </a>
+            </section>
+          )}
           {plan.route && (
             <>
               <h2>{copy.tourRoute}</h2>
@@ -488,7 +547,7 @@ function tourView(lang, minutes) {
           </ul>
         </aside>
       </div>
-      <Cta lang={lang} title={copy.bookTour} lineText={copy.lineTour(plan)} showPrice={false} />
+      <Cta lang={lang} title={copy.bookTour} lineText={copy.lineTour(plan)} showPrice={false} minutes={minutes} />
     </>
   )
   return {

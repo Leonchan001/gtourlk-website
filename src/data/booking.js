@@ -108,3 +108,17 @@ export function bookingSummary(trip, lang) {
     ? `Hello GtourLK, I would like to ask about a private electric tour.\n\nContact name: ${trip.contact?.trim() || pending}\nMobile: ${trip.phone?.trim() || pending}\nDate / departure: ${trip.date || pending} / ${trip.departure || pending}\nPassengers (incl. children): ${trip.people}${kids ? ` (${kids} under 6)` : ''}\nDuration: ${trip.minutes} minutes\nPick-up: ${trip.pickup || pending}\nRoute: ${route}\nOther requests: ${trip.notes || 'None specified'}\nEstimated vehicles: ${estimate?.vehicles ?? pending}\nStandard total: ${estimate ? money(estimate.total) : pending}\nOfficial LINE estimate (5% off): ${estimate ? money(estimate.linePrice) : pending}\n\nPlease confirm availability, meeting point and final fee. Campaign coupons are not included in this estimate. Thank you.`
     : `您好導鹿，我想詢問四輪電動車私人導覽：\n\n聯絡人：${trip.contact?.trim() || pending}\n手機：${trip.phone?.trim() || pending}\n日期 / 出發時間：${trip.date || pending} / ${trip.departure || pending}\n乘車人數（含兒童）：${trip.people} 位${kids ? `（6 歲以下兒童 ${kids} 位）` : ''}\n導覽時長：${trip.minutes} 分鐘\n上車地點：${trip.pickup || pending}\n路線：${route}\n其他需求：${trip.notes || '未指定'}\n預估車輛：${estimate?.vehicles ?? pending} 台\n牌價合計：${estimate ? money(estimate.total) : pending}\n官方 LINE 預約參考價（95 折）：${estimate ? money(estimate.linePrice) : pending}\n\n麻煩協助確認時段、集合地點與實際費用。試算尚未扣除活動優惠券，謝謝。`
 }
+
+// Route-card prices for a sample group: standard price, the LINE booking
+// price and, for the 150-minute tour while the campaign runs, the price after
+// the Lukang Kids coupon (NT$50 off each vehicle). Back to the LINE price
+// automatically once the campaign ends.
+export function routeCardPrice(people, minutes, couponPerVehicle = 0) {
+  const estimate = estimateTour(people, minutes)
+  if (!estimate) return null
+  return {
+    total: estimate.total,
+    final: estimate.linePrice - couponPerVehicle * estimate.vehicles,
+    vehicles: estimate.vehicles,
+  }
+}

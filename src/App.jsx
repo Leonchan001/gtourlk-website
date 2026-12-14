@@ -65,7 +65,21 @@ export default function App() {
   const [trip, setTrip] = useState(INITIAL_TRIP)
   const [draftReady, setDraftReady] = useState(false)
   useEffect(() => {
-    setTrip(readSavedTrip())
+    const saved = readSavedTrip()
+    // Route pages link to /?tour=60#contact: preselect that tour length,
+    // then drop the query so a reload or a shared link stays clean.
+    const params = new URLSearchParams(window.location.search)
+    const tour = Number(params.get('tour'))
+    if (params.has('tour')) {
+      params.delete('tour')
+      const query = params.toString()
+      window.history.replaceState(
+        window.history.state,
+        '',
+        `${window.location.pathname}${query ? `?${query}` : ''}${window.location.hash}`,
+      )
+    }
+    setTrip([60, 90, 150].includes(tour) ? { ...saved, minutes: tour } : saved)
     setDraftReady(true)
   }, [])
   useEffect(() => {
