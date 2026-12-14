@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { BUSINESS, lineMessageUrl, phoneText } from '../data/business'
 import {
   bookingSummary,
-  cleanKids,
   estimateTour,
   money,
   priceFormula,
@@ -47,9 +46,8 @@ export default function Contact({ trip, updateTrip: setTrip }) {
     return () => observer.disconnect()
   }, [])
   const summary = bookingSummary(trip, lang)
-  const kids = cleanKids(trip.kids, trip.people)
-  const estimate = estimateTour(trip.people, trip.minutes, kids)
-  const formula = priceFormula(trip.people, trip.minutes, kids, lang)
+  const estimate = estimateTour(trip.people, trip.minutes)
+  const formula = priceFormula(trip.people, trip.minutes, 0, lang)
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Taipei',
     year: 'numeric',
@@ -162,31 +160,6 @@ export default function Contact({ trip, updateTrip: setTrip }) {
                 value={trip.minutes}
                 onChange={(minutes) => updateTrip({ minutes })}
               />
-            </div>
-            <div className="form-field booking-kids">
-              <label className="field-label" htmlFor="trip-kids">
-                {copy.kids}
-              </label>
-              <select
-                id="trip-kids"
-                value={kids}
-                aria-describedby="kids-note"
-                onChange={(event) =>
-                  updateTrip({ kids: Number(event.target.value) })
-                }
-              >
-                {Array.from(
-                  { length: Math.min(Number(trip.people) || 0, 50) + 1 },
-                  (_, n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ),
-                )}
-              </select>
-              <p className="small-copy" id="kids-note">
-                {copy.kidsNote}
-              </p>
             </div>
             {price('mobile')}
             <div className="form-row">
@@ -312,7 +285,6 @@ export default function Contact({ trip, updateTrip: setTrip }) {
               </p>
               <p className="summary-people">
                 {trip.people || '—'} {lang === 'zh' ? '位旅客' : 'guests'}
-                {kids > 0 && <span> ({copy.kidsShort(kids)})</span>}
                 <span> / {trip.minutes} min</span>
               </p>
               {estimate && (

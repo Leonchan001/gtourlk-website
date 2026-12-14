@@ -33,10 +33,8 @@ function readSavedTrip() {
         saved.people <= 50
           ? saved.people
           : 2,
-      kids:
-        Number.isInteger(saved.kids) && saved.kids >= 0 && saved.kids <= 50
-          ? saved.kids
-          : 0,
+      // The form no longer asks about children; drop any saved count.
+      kids: 0,
       minutes: [60, 90, 150].includes(saved.minutes) ? saved.minutes : 90,
       stops: Array.isArray(saved.stops)
         ? saved.stops.filter((id) => known.includes(id))

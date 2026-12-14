@@ -97,8 +97,6 @@
 
 /* Children under 6, inside the booking form. */
 .form-field > select { width: 100%; min-height: 54px; padding: 0 14px; border: 1px solid var(--border); border-radius: 0; background: transparent; font: inherit; color: inherit; }
-.booking-kids { max-width: 280px; }
-.booking-kids .small-copy { margin-top: 6px; }
 
 /* How the estimate was worked out, under the price. */
 .summary-price-formula { margin-top: 8px; font-size: 14px; line-height: 1.8; color: var(--text); font-variant-numeric: tabular-nums; }
