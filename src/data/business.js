@@ -11,6 +11,9 @@ export const BUSINESS = {
   reviewsAsOf: '2026-12',
   googleCid: '12797714118618682370',
   googlePlaceId: 'ChIJUwmJPZNFaTQRApREiS-dmrE',
+  // Registered business (Ministry of Economic Affairs commercial registry).
+  legalName: { zh: '導鹿企業社', en: 'GtourLK Enterprise (導鹿企業社)' },
+  taxId: '80127949',
   lineId: '@lk167',
   lineUrl: 'https://line.me/R/ti/p/@lk167',
   // Opens a chat with the official account and prefills the message box.

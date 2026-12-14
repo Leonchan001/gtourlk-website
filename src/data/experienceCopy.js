@@ -154,9 +154,10 @@ export const EXPERIENCE_COPY = {
       coupon: (vehicles, total) =>
         `有鹿港囝仔活動優惠券？LINE 95 折後每車再折 NT$50，${vehicles} 台車用券後 ${total}。`,
       couponNote: '上方參考價尚未扣券；請在預約時告知要用券。',
-      paymentTitle: '付款與訂金',
+      paymentTitle: '付款、訂金與天候改期',
       payment: '付款方式：現金或銀行轉帳，匯款資訊於確認預約後提供。',
       deposit: '團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。',
+      weather: '遇到颱風、大雨等天候，我們會依實際情況和你聯繫改期。',
       confirm: '送出 LINE 訊息後，由專人確認預約。此處不會自動保留時段。',
       contact: '習慣直接聊聊？',
       phone: '電話與店面資訊',
@@ -326,9 +327,10 @@ export const EXPERIENCE_COPY = {
       coupon: (vehicles, total) =>
         `Have a Lukang Kids coupon? Take another NT$50 off each vehicle after the 5% LINE discount: ${total} for ${vehicles} ${vehicles === 1 ? 'vehicle' : 'vehicles'}.`,
       couponNote: 'The estimate above does not include the coupon. Mention it when you book.',
-      paymentTitle: 'Payment & deposit',
+      paymentTitle: 'Payment, deposit & weather',
       payment: 'Payment: cash or bank transfer. Bank details are provided once your booking is confirmed.',
       deposit: 'For group or private charter bookings, we will check with you separately whether a deposit is needed. Other bookings need no advance payment.',
+      weather: 'If a typhoon, heavy rain or other bad weather affects your tour, we will contact you to reschedule based on the conditions.',
       confirm:
         'Our team confirms your booking after you message us on LINE. This planner does not reserve a time slot.',
       contact: 'Prefer a conversation?',

@@ -75,6 +75,10 @@ export default function Footer() {
             © {new Date(clock).getFullYear()} {BUSINESS.name}. All rights
             reserved.
           </span>
+          <span>
+            {BUSINESS.legalName[lang]}・{lang === 'zh' ? '統一編號' : 'Tax ID'}{' '}
+            {BUSINESS.taxId}
+          </span>
           <span>{lang === 'zh' ? '台灣・彰化・鹿港' : 'LUKANG · CHANGHUA · TAIWAN'}</span>
           <a href="#top">{lang === 'zh' ? '回到頁首 ↑' : 'Back to top ↑'}</a>
         </div>
