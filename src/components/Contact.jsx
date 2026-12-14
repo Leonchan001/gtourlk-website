@@ -459,6 +459,7 @@ export function PaymentNote({ lang }) {
       <p className="payment-note-title">{copy.paymentTitle}</p>
       <p>{copy.payment}</p>
       <p>{copy.deposit}</p>
+      <p>{copy.weather}</p>
     </div>
   )
 }
