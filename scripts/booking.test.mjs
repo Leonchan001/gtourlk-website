@@ -48,6 +48,7 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
     stops: ['鹿港老街', '鹿港龍山寺'],
     pickup: '停車場',
     notes: '折疊輪椅',
+    contact: '陳先生',
     phone: '0912-345-678',
   }
   const zh = bookingSummary(trip, 'zh')
@@ -63,7 +64,8 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
     'NT$3,000',
     'NT$2,850',
     '尚未扣除活動優惠券',
-    '聯絡手機：0912-345-678',
+    '聯絡人：陳先生\n手機：0912-345-678\n日期 / 出發時間：2026-09-10 / 10:30\n乘車人數（含兒童）：6 位',
+    '導覽時長：150 分鐘\n上車地點：',
   ])
     assert.ok(zh.includes(text), text)
   const en = bookingSummary(trip, 'en')
@@ -71,14 +73,14 @@ test('booking summary carries all entered fields, exact discount and disclaimer'
     'GtourLK standard route',
     'NT$2,850',
     'Campaign coupons are not included',
-    'Mobile: 0912-345-678',
+    'Contact name: 陳先生\nMobile: 0912-345-678',
   ])
     assert.ok(en.includes(text), text)
 })
 test('guide-choice summary has no fabricated stops or booking confirmation', () => {
   const summary = bookingSummary(INITIAL_TRIP, 'zh')
   assert.ok(summary.includes('導鹿標準路線'))
-  assert.ok(summary.includes('日期：待確認'))
+  assert.ok(summary.includes('日期 / 出發時間：待確認 / 待確認'))
   assert.ok(summary.includes('麻煩協助確認'))
 })
 test('bilingual sights retain matching stable IDs', () => {

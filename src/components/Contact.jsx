@@ -230,6 +230,20 @@ export default function Contact({ trip, updateTrip: setTrip }) {
               </div>
             </div>
             <div className="form-field">
+              <label className="field-label" htmlFor="trip-contact">
+                {copy.contactName}
+              </label>
+              <input
+                id="trip-contact"
+                type="text"
+                autoComplete="name"
+                maxLength={60}
+                value={trip.contact}
+                placeholder={copy.contactNameHint}
+                onChange={(event) => updateTrip({ contact: event.target.value })}
+              />
+            </div>
+            <div className="form-field">
               <label className="field-label" htmlFor="trip-phone">
                 {copy.mobile}
               </label>
