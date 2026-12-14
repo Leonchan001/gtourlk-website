@@ -13,6 +13,9 @@ import TownMap, { MAP_PLACES } from './TownMap'
 import LandmarkDrawing from './LandmarkDrawing'
 import { useLanguage } from '../i18n'
 import { SITE_COPY } from '../data/siteCopy'
+import { money, routeCardPrice } from '../data/booking'
+import { TOUR_PRICING } from '../data/tours'
+import { COUPON_MINUTES, COUPON_PER_VEHICLE, isCampaignActive } from '../data/campaign'
 import './RouteExplorer.css'
 
 const PLACES = [...ATLAS_STOPS, ...MORE_PLACES]
@@ -29,6 +32,18 @@ const UI = {
     more: '看完整介紹', cta: minutes => `詢問 ${minutes} 分鐘行程`, ctaSub: '下一步填寫日期與人數，由導鹿確認安排。',
     note: '路線為步行示意，不是車行路線或固定停靠；實際行程依需求、上下車地點、路況與停留時間安排。地圖街道依 OpenStreetMap 繪製，上北下南、東西南北等比例。',
     license: '照片授權',
+    cardsIntro: '三種時長並排比較，選一條路線就帶入下方試算。實際停靠點依當日路況與旅客狀況調整，出發前會再和你確認。',
+    minutes: '分鐘',
+    featured: '最多人選',
+    fit: '適合：',
+    guests: n => `${n} 人`,
+    standard: '原價',
+    choose: '選這條路線',
+    chosen: '已選，往下試算',
+    viewMap: '看地圖路線',
+    cardStops: { 60: '天后宮 → 老街 → 桂花巷藝術村', 90: '天后宮 → 新祖宮 → 桂花巷 → 摸乳巷 → 龍山寺 → 九曲巷', 150: '90 分鐘路線＋丁家大宅、謝家甕牆、民俗文物館（辜家大宅）' },
+    cardsNote: coupon => `計價方式：1–2 人每車 NT$${TOUR_PRICING.oneToTwoHourly}／小時；3 人以上每人 NT$${TOUR_PRICING.threePlusHourlyPerPerson}／小時。上方為 LINE 預約 95 折後價格${coupon ? `；150 分鐘已再扣鹿港囝仔優惠券每車 NT$${COUPON_PER_VEHICLE}（至 2/28）` : ''}。`,
+    mapTitle: '在地圖上看路線',
   },
   en: {
     overview: { 60: 'Begin in northern Lukang with Tianhou, the old streets and Osmanthus Alley.', 90: 'Make time for temples and historic lanes, from the old streets to Longshan.', 150: 'Allow more time for mansions, temples and old streets across northern and southern Lukang.' },
@@ -41,6 +56,18 @@ const UI = {
     more: 'Read the full guide', cta: minutes => `Enquire about ${minutes} minutes`, ctaSub: 'Next, add your date and group size. Your guide will confirm the arrangements.',
     note: 'The line shows an example walk, not a vehicle route or guaranteed stops. Your guide adapts the visit to your interests, pickup point, traffic and time at each place. Streets drawn from OpenStreetMap, north up, true to scale.',
     license: 'Photo license',
+    cardsIntro: 'Compare the three lengths side by side. Choose a route and the price calculator below fills in for you. Stops can change with traffic and your group; your guide confirms before you set off.',
+    minutes: 'minutes',
+    featured: 'Most popular',
+    fit: 'Best for: ',
+    guests: n => `${n} guests`,
+    standard: 'Standard',
+    choose: 'Choose this route',
+    chosen: 'Chosen. See your price below',
+    viewMap: 'See it on the map',
+    cardStops: { 60: 'Tianhou Temple → Old Street → Osmanthus Alley', 90: 'Tianhou → Xinzu Temple → Osmanthus Alley → Molu Lane → Longshan Temple → Nine-Turns Lane', 150: 'The 90-minute route, plus Ding Family Mansion, the Xie urn wall and the Folk Arts Museum (Koo Family Mansion)' },
+    cardsNote: coupon => `Pricing: 1–2 guests NT$${TOUR_PRICING.oneToTwoHourly} per vehicle per hour; 3+ guests NT$${TOUR_PRICING.threePlusHourlyPerPerson} per guest per hour. Prices shown include the 5% LINE booking discount${coupon ? `; the 150-minute tour also includes the NT$${COUPON_PER_VEHICLE}-per-vehicle Lukang Kids coupon (until Feb 28)` : ''}.`,
+    mapTitle: 'See the routes on the map',
   },
 }
 
@@ -82,6 +109,82 @@ function Story({ place, lang }) {
   )
 }
 
+
+const CARD_PHOTO = { 60: '鹿港天后宮', 90: 'townOverview', 150: '辜家大宅' }
+const CARD_SIZES = '(min-width: 900px) 30vw, 82vw'
+
+function cardPhoto(minutes, lang) {
+  const key = CARD_PHOTO[minutes]
+  const place = PLACES.find(item => item.id === key)
+  if (place) return photoFor(place, lang)
+  const media = MEDIA[key]
+  return media ? { ...media } : null
+}
+
+function CardPhoto({ minutes, lang }) {
+  const photo = cardPhoto(minutes, lang)
+  if (!photo) return null
+  return (
+    <figure className="route-card-photo">
+      <picture>
+        {photo.sources && <>
+          <source type="image/avif" srcSet={photo.sources.avif} sizes={CARD_SIZES} />
+          <source type="image/webp" srcSet={photo.sources.webp} sizes={CARD_SIZES} />
+        </>}
+        <img src={photo.src} alt={photo.alt?.[lang] || ''} width={photo.width} height={photo.height} loading="lazy" decoding="async" style={{ objectPosition: photo.position || 'center' }} />
+      </picture>
+      {photo.source && photo.credit && <figcaption><a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a>{photo.licenseUrl && <> · <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license || UI[lang].license}</a></>}</figcaption>}
+    </figure>
+  )
+}
+
+// Three route cards side by side (a swipeable row on phones). Choosing one
+// sets the calculator's duration and takes the guest to the booking form.
+function RouteCards({ plans, lang, chosen, onChoose, onShowMap }) {
+  const ui = UI[lang]
+  const { clock } = useLanguage()
+  const coupon = isCampaignActive(clock)
+  return (
+    <>
+      <ul className="route-cards" aria-label={EXPERIENCE_COPY[lang].route.label}>
+        {plans.map(plan => {
+          const off = coupon && plan.minutes === COUPON_MINUTES ? COUPON_PER_VEHICLE : 0
+          const isChosen = chosen === plan.minutes
+          return (
+            <li key={plan.minutes} className={`route-card${isChosen ? ' is-chosen' : ''}`}>
+              <CardPhoto minutes={plan.minutes} lang={lang} />
+              {plan.featured && <span className="route-card-badge">{ui.featured}</span>}
+              <div className="route-card-body">
+                <h3><span className="route-card-minutes">{plan.minutes} {ui.minutes}</span> <small>{plan.title}</small></h3>
+                <p className="route-card-stops">{ui.cardStops[plan.minutes]}</p>
+                <p className="route-card-fit">{ui.fit}{plan.fit}</p>
+                <dl className="route-card-prices">
+                  {[2, 5].map(people => {
+                    const price = routeCardPrice(people, plan.minutes, off)
+                    return (
+                      <div key={people}>
+                        <dt>{ui.guests(people)}</dt>
+                        <dd><s aria-label={`${ui.standard} ${money(price.total)}`}>{money(price.total)}</s> <strong>{money(price.final)}</strong></dd>
+                      </div>
+                    )
+                  })}
+                </dl>
+                <div className="route-card-actions">
+                  <button type="button" className="route-card-choose" aria-pressed={isChosen} data-analytics-cta="route_card" data-analytics-minutes={plan.minutes} onClick={() => onChoose(plan.minutes)}>
+                    {isChosen ? <>{ui.choose} <span aria-hidden="true">✓</span> <small>{ui.chosen}</small></> : <>{ui.choose} <span aria-hidden="true">→</span></>}
+                  </button>
+                  <button type="button" className="route-card-map" onClick={() => onShowMap(plan.minutes)}>{ui.viewMap}<span aria-hidden="true"> ↓</span></button>
+                </div>
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="route-cards-note">{ui.cardsNote(coupon)}</p>
+    </>
+  )
+}
+
 export default function RouteExplorer({ trip, updateTrip, onPlan }) {
   const { lang } = useLanguage()
   const copy = EXPERIENCE_COPY[lang].route
@@ -95,6 +198,8 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
   const itinerary = ATLAS_ITINERARIES[plan.minutes] || ATLAS_ITINERARIES[90]
   const [selectedId, setSelectedId] = useState(itinerary.order[0])
   const tabs = useRef([])
+  // Marks the card the guest picked here (not the calculator default).
+  const [chosenMinutes, setChosenMinutes] = useState(null)
   useEffect(() => { setSelectedId(itinerary.order[0]) }, [plan.minutes])
   const stops = itinerary.order.map(id => PLACES.find(place => place.id === id))
   const others = MAP_PLACES.filter(place => !itinerary.order.includes(place.id))
@@ -111,6 +216,15 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
     selectDuration(next)
     tabs.current[next]?.focus()
   }
+  function choose(minutes) {
+    setChosenMinutes(minutes)
+    updateTrip({ minutes })
+    onPlan()
+  }
+  function showMap(minutes) {
+    setViewMinutes(minutes)
+    requestAnimationFrame(() => document.getElementById('route-map-title')?.scrollIntoView({ block: 'start' }))
+  }
   function toggle(id) { setSelectedId(previous => previous === id ? null : id) }
 
   return (
@@ -119,8 +233,10 @@ export default function RouteExplorer({ trip, updateTrip, onPlan }) {
         <header className="section-heading">
           <p className="eyebrow">{SITE_COPY[lang].sections.routes}</p>
           <h2 id="route-title">{copy.title.map(line => <span key={line}>{line}</span>)}</h2>
-          <p className="body-copy">{lang === 'zh' ? '選一段時間，從地圖認識鹿港的廟宇、老屋與巷弄。' : 'Choose your time, then discover Lukang’s temples, old houses and lanes.'}</p>
+          <p className="body-copy">{ui.cardsIntro}</p>
         </header>
+        <RouteCards plans={plans} lang={lang} chosen={chosenMinutes && trip.minutes} onChoose={choose} onShowMap={showMap} />
+        <h3 className="route-map-title" id="route-map-title">{ui.mapTitle}</h3>
         <div className="route-tabs" role="tablist" aria-label={copy.label}>
           {plans.map((item, index) => <button key={item.minutes} type="button" role="tab" id={`route-tab-${item.minutes}`} ref={el => { tabs.current[index] = el }} aria-selected={item.minutes === plan.minutes} aria-controls="route-panel" tabIndex={item.minutes === plan.minutes ? 0 : -1} onClick={() => selectDuration(index)} onKeyDown={event => keySelect(event, index)}>
             <span className="route-tab-number">{item.minutes}</span><span>{lang === 'zh' ? '分鐘' : 'min'}・{item.title}</span>

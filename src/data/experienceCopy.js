@@ -13,7 +13,7 @@ export const EXPERIENCE_COPY = {
       kicker: '鹿港四輪電動車導覽・在地人帶路',
       lines: ['鹿港，', '值得慢慢來。'],
       intro: '私人導覽不併車，導覽員兼司機全程和你同車。60／90／150 分鐘，走天后宮、老街、龍山寺，長輩同行也輕鬆。',
-      book: '預約導覽',
+      book: '試算價格／預約',
       explore: '看路線與時間',
       note: '可提前預約，也可當天預約（依當天空車確認）・需要英文導覽請預約時告知',
       photo: '桂花巷藝術村 ／ 導鹿四輪電動導覽車',
@@ -180,7 +180,7 @@ export const EXPERIENCE_COPY = {
       lines: ['Through the lanes.', 'Into the stories', 'of Lukang.'],
       intro:
         'A private electric-vehicle tour of Lukang, 60 to 150 minutes, just for your group. Your local guide drives and rides with you, from Tianhou Temple and the old streets to Longshan Temple. English-speaking guide available: just ask when you book.',
-      book: 'Plan your visit',
+      book: 'Check price & book',
       explore: 'Routes & times',
       note: 'Book ahead or on the day, subject to availability · Ask for an English-speaking guide when you book',
       photo: 'Osmanthus Alley Art Village / GtourLK',

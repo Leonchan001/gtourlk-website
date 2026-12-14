@@ -12,6 +12,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: '鹿港老街小巷夜景，紅燈籠串連紅磚老屋',
       tagline: '第一次來鹿港，先看最有代表性的風景。',
       fit: '時間有限、第一次造訪',
+      suits: ['第一次來鹿港，想先看最有代表性的廟宇與老街', '後面還有行程，只能留一小時給鹿港', '預算有限，想用最少的時間看精華'],
       stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村'],
     },
     en: {
@@ -22,6 +23,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: 'Red lanterns glowing above a historic lane in Lukang Old Street',
       tagline: 'A concise introduction to Lukang’s signature sights.',
       fit: 'First-time visitors and travelers with limited time',
+      suits: ['First time in Lukang and want to see the signature temple and old streets', 'Only an hour to spare before your next stop', 'On a budget and want the highlights in the least time'],
       stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village'],
     },
   },
@@ -39,6 +41,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: '鹿港老街紅瓦屋頂空拍俯瞰，旅客穿梭於九曲巷弄',
       tagline: '多一點時間，走進寺廟與巷弄的故事。',
       fit: '想兼顧經典景點與在地故事',
+      suits: ['想兼顧經典景點與在地故事', '帶長輩，坐車慢慢看不用走路'],
       stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷'],
       route: {
         path: ['天后宮停車場旁上車', '日茂行', '鹿港天后宮', '新祖宮', '鹿港公會堂', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '興安宮・九曲巷・意樓', '天后宮廣場下車'],
@@ -54,6 +57,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: 'An aerial view of Lukang’s red-tiled roofs and visitors winding through its historic lanes',
       tagline: 'More time for temple stories and historic lanes.',
       fit: 'Travelers who want both landmark sights and local stories',
+      suits: ['Want both the landmark sights and the local stories', 'Travelling with older relatives: see it all from the vehicle at an easy pace, no long walks'],
       stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane'],
       route: {
         path: ['Pick-up beside the Tianhou Temple car park', 'Rimao Hang', 'Lukang Tianhou Temple', 'Xinzu Temple', 'Lukang Public Hall', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Xing’an Temple · Nine-Turns Lane · Yi House', 'Drop-off at Tianhou Temple square'],
@@ -75,6 +79,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: '鹿港辜家大宅 — 巴洛克建築，米其林綠色指南推薦景點',
       tagline: '從北鹿港到南鹿港，從容看得更完整。',
       fit: '想深度走讀，並安排米其林綠色指南推薦景點',
+      suits: ['想深度走讀，並安排米其林綠色指南推薦景點', '帶長輩，坐車慢慢看不用走路'],
       stops: ['鹿港天后宮', '鹿港老街', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '九曲巷', '辜家大宅', '南北鹿港經典古蹟'],
       route: {
         path: ['天后宮停車場旁上車', '日茂行', '鹿港天后宮', '新祖宮', '鹿港公會堂', '桂花巷藝術村', '摸乳巷', '鹿港龍山寺', '興安宮・九曲巷・意樓', '丁家大宅', '和興青創基地', '謝家甕牆', '鹿港民俗文物館', '天后宮廣場下車'],
@@ -93,6 +98,7 @@ const TOUR_DEFINITIONS = [
       photoAlt: 'The Baroque-style Lukang Koo Family Mansion, a Michelin Green Guide–recommended sight',
       tagline: 'Take your time exploring both north and south Lukang.',
       fit: 'Travelers seeking an in-depth visit including Michelin Green Guide–recommended sights',
+      suits: ['Want an in-depth visit including Michelin Green Guide–recommended sights', 'Travelling with older relatives: see it all from the vehicle at an easy pace, no long walks'],
       stops: ['Lukang Tianhou Temple', 'Lukang Old Street', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Nine-Turns Lane', 'Koo Family Mansion', 'Historic sights across north and south Lukang'],
       route: {
         path: ['Pick-up beside the Tianhou Temple car park', 'Rimao Hang', 'Lukang Tianhou Temple', 'Xinzu Temple', 'Lukang Public Hall', 'Osmanthus Alley Art Village', 'Molu Lane', 'Lukang Longshan Temple', 'Xing’an Temple · Nine-Turns Lane · Yi House', 'Ding Family Mansion', 'Hexing Creative Hub', 'Xie Family Urn Wall', 'Lukang Folk Arts Museum', 'Drop-off at Tianhou Temple square'],

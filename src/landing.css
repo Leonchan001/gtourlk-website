@@ -118,3 +118,21 @@ figcaption a { text-decoration: underline; text-underline-offset: 3px; }
 /* Phones: the English nav is too long beside the brand; sights stay in the breadcrumb and footer. */
 @media (max-width: 560px) { html[lang="en"] .lp-header nav > a.lp-nav-places { display: none; } }
 @media (max-width: 374px) { .lp-brand > span { display: none; } }
+
+/* Route pages: sample prices, price calculator link, stop photos, comparison. */
+.lp-hero-prices { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 20px 0 0; padding: 0; }
+.lp-hero-prices li { display: flex; align-items: baseline; gap: 8px; }
+.lp-hero-prices span { color: var(--muted); font-size: 15px; }
+.lp-hero-prices strong { color: var(--accent); font-size: 22px; }
+.lp-hero-actions { margin-top: 20px; }
+.lp-hero-actions + .small-copy { margin-top: 10px; color: var(--muted); }
+.lp-stops a.lp-stop-with-photo { display: grid; grid-template-columns: 1fr 96px; grid-template-rows: auto 1fr; column-gap: 16px; align-items: start; }
+.lp-stop-with-photo .lp-photo { grid-column: 2; grid-row: 1 / span 2; }
+.lp-stop-with-photo .lp-photo img { display: block; width: 96px; height: 72px; object-fit: cover; border-radius: 4px; }
+.lp-stop-with-photo strong { grid-column: 1; grid-row: 1; }
+.lp-stop-with-photo span { grid-column: 1; grid-row: 2; }
+.lp-suits { margin: 0; padding-left: 1.2em; }
+.lp-suits li { margin-bottom: 4px; }
+.lp-compare { margin-top: 40px; padding: 24px; border: var(--rule); background: var(--surface); }
+.lp-compare h2 { margin-bottom: 12px; }
+.lp-compare p { margin-bottom: 8px; }

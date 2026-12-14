@@ -24,6 +24,8 @@ export const SITE_COPY = {
       callPrimary: '撥打預約專線',
       // Prefilled LINE text for buttons outside the booking form.
       hello: '你好，我想預約鹿港導覽。',
+      calc: '試算價格／預約',
+      chat: '直接 LINE 聊',
     },
     priceSmall: '1–2 人每車',
     priceLarge: '3 人以上每人',
@@ -64,6 +66,8 @@ export const SITE_COPY = {
       call: 'Call',
       callPrimary: 'Call to book',
       hello: 'Hi, I would like to book a Lukang tour.',
+      calc: 'Check price & book',
+      chat: 'Chat on LINE',
     },
     priceSmall: '1–2 guests',
     priceLarge: '3+ guests',

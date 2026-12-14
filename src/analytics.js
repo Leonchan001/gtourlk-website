@@ -53,6 +53,15 @@ export function lineAccount(href) {
 }
 
 function onDocumentClick(event) {
+  // Buttons and links that open the price calculator / booking form.
+  const cta = event.target.closest?.('[data-analytics-cta]')
+  if (cta) {
+    const minutes = Number(cta.dataset.analyticsMinutes)
+    track('calc_click', {
+      link_location: cta.dataset.analyticsCta,
+      ...(minutes && { duration_minutes: minutes }),
+    })
+  }
   const link = event.target.closest?.('a[href]')
   if (!link) return
   const href = link.getAttribute('href')

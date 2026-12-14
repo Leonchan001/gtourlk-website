@@ -41,7 +41,7 @@ export default function Hero() {
           </a>
         </p>
         <div className="hero-actions">
-          <a href="#contact" className="button">
+          <a href="#contact" className="button" data-analytics-cta="hero">
             {copy.book}
             <span aria-hidden="true">↗</span>
           </a>
