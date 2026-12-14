@@ -163,7 +163,7 @@ export const EXPERIENCE_COPY = {
       payment: '付款方式：現金或銀行轉帳，匯款資訊於確認預約後提供。',
       deposit: '團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。',
       weather: '遇到颱風、大雨等天候，我們會依實際情況和你聯繫改期。',
-      confirm: '送出 LINE 訊息後，由專人確認預約。此處不會自動保留時段。',
+      confirm: '送出 LINE 訊息後，由專人確認預約。此處不會自動保留時段；你選的時段沒有車時，我們會提供其他時段讓你選。',
       contact: '習慣直接聊聊？',
       phone: '電話與店面資訊',
       hours: '每日 08:00–19:00・可提前預約，也可當天預約（依當天空車確認）',
@@ -342,7 +342,7 @@ export const EXPERIENCE_COPY = {
       deposit: 'For group or private charter bookings, we will check with you separately whether a deposit is needed. Other bookings need no advance payment.',
       weather: 'If a typhoon, heavy rain or other bad weather affects your tour, we will contact you to reschedule based on the conditions.',
       confirm:
-        'Our team confirms your booking after you message us on LINE. This planner does not reserve a time slot.',
+        'Our team confirms your booking after you message us on LINE. This planner does not reserve a time slot; if no vehicle is free at your chosen time, we will offer you other times.',
       contact: 'Prefer a conversation?',
       phone: 'Phone & address',
       hours: 'Daily 08:00–19:00 · Book ahead or on the day, subject to availability',
