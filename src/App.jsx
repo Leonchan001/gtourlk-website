@@ -51,6 +51,7 @@ function readSavedTrip() {
           : [],
       pickup: text(saved.pickup, 200),
       notes: text(saved.notes, 1000),
+      contact: text(saved.contact, 60),
       phone: text(saved.phone, 30),
     }
   } catch {

@@ -122,7 +122,9 @@ export const EXPERIENCE_COPY = {
       sightsNote:
         '先選想去的地方，不代表保證停靠；導覽員會依時間與路況，和你確認實際安排。',
       guide: '我還不知道，請導覽員幫我安排',
-      mobile: '聯絡手機（選填）',
+      contactName: '聯絡人（選填）',
+      contactNameHint: '方便稱呼的名字',
+      mobile: '手機（選填）',
       mobileHint: '例如 0912-345-678',
       mobileNote: '留下手機，方便導覽員確認時段與當天聯絡；只用於這次預約。',
       mobileError: '這個號碼格式看起來不太對，例如 0912-345-678。仍可送出，導覽員會在 LINE 跟你確認。',
@@ -290,6 +292,8 @@ export const EXPERIENCE_COPY = {
       sightsNote:
         'These are preferences, not guaranteed stops. Your guide will confirm what fits your time and road conditions.',
       guide: 'I’m not sure yet. Please let the guide arrange it.',
+      contactName: 'Contact name (optional)',
+      contactNameHint: 'e.g. Alex Chen',
       mobile: 'Mobile number (optional)',
       mobileHint: 'e.g. +81 90 1234 5678',
       mobileNote: 'Helps your guide reach you on the day. No local number? Leave it blank and we will use LINE.',
