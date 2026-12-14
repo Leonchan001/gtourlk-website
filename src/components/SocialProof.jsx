@@ -36,7 +36,7 @@ export default function SocialProof() {
         </div>
         <div className="reviews-quotes">
           <h2 id="reviews-title">{copy.title}</h2>
-          {REVIEW_COPY[lang].reviews.slice(0, 3).map((review, i) => (
+          {REVIEW_COPY[lang].reviews.map((review, i) => (
             <figure className={i === 0 ? 'review-lead' : ''} key={review.name}>
               <p className="review-theme">{review.tag}</p>
               <blockquote>{review.excerpt}</blockquote>
