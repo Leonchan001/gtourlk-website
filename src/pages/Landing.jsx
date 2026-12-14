@@ -184,6 +184,8 @@ function Footer({ lang, year }) {
       </div>
       <p className="page-width lp-copyright">
         © {year} {BUSINESS.name}. All rights reserved.
+        {' · '}
+        {BUSINESS.legalName[lang]}・{lang === 'zh' ? '統一編號' : 'Tax ID'} {BUSINESS.taxId}
       </p>
     </footer>
   )
