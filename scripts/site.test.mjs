@@ -46,7 +46,7 @@ for (const [lang, file, canonical] of [
     assert.equal(Number(offers[1].price), TOUR_PRICING.threePlusHourlyPerPerson)
     assert.equal(
       schemas.find((schema) => schema['@type'] === 'FAQPage').mainEntity.length,
-      2,
+      3,
     )
   })
   test(
@@ -127,7 +127,7 @@ test(
       ])
         assert.ok(html.includes(`id="${id}"`), id)
       assert.equal((html.match(/<h1\b/g) || []).length, 1)
-      assert.equal((html.match(/class="faq-item"/g) || []).length, 12)
+      assert.equal((html.match(/class="faq-item"/g) || []).length, 13)
     }
   },
 )

@@ -9,6 +9,10 @@ export function getFaqs(lang) {
         a: `${price.minimumMinutes}-minute minimum; choose 60, 90 or 150 minutes. For 1–2 guests: NT$${price.oneToTwoHourly} per vehicle per hour. For 3 or more: NT$${price.threePlusHourlyPerPerson} per guest per hour, including groups using multiple vehicles. Add our official LINE account and book through LINE for 5% off. Private charters, companies and schools can ask for a tailored quote. Payment: cash or bank transfer. Bank details are provided after confirmation. For group or private charter bookings, we will check with you separately whether a deposit is needed; other bookings need no advance payment.`,
       },
       {
+        q: 'Is this a Lukang trishaw tour?',
+        a: `Many visitors search for Lukang trishaw (pedicab) tours. GtourLK uses four-wheel electric vehicles instead: a local guide still takes you through Lukang's temples, heritage sites and lanes, and drives and rides with your group. Vehicles have seat belts and rain covers and carry up to ${price.guestsPerVehicle} passengers, not counting the driver. Every tour is private; see the question above for fees.`,
+      },
+      {
         q: 'Does the tour fee include admission tickets?',
         a: 'No. The tour fee covers your guide and vehicle. Admission, shopping and meals are paid by guests. The 150-minute tour includes a visit to the Folk Arts Museum: admission is NT$70 per person when you arrive on a GtourLK tour (NT$130 full price on your own), paid at the door.',
       },
@@ -58,6 +62,10 @@ export function getFaqs(lang) {
     {
       q: '費用怎麼收？',
       a: `${price.minimumMinutes} 分鐘起訂，可選 60、90、150 分鐘。1–2 人為 NT$${price.oneToTwoHourly}／車／小時；3 人以上為 NT$${price.threePlusHourlyPerPerson}／人／小時，多車仍依總人數計費。加入官方 LINE 好友並透過 LINE 預約，享導覽費 95 折。包車、企業或學校團體可洽詢專案報價。付款方式：現金或銀行轉帳；匯款資訊於確認後提供。團體或包車預約，我們會另外和你確認是否需要訂金；其他預約不用先付。`,
+    },
+    {
+      q: '鹿港三輪車導覽和導鹿四輪車有什麼不同？',
+      a: `很多人用「鹿港三輪車」找老街導覽。導鹿用的是四輪電動導覽車：一樣由在地導覽員帶你走訪鹿港古蹟、廟宇與巷弄，導覽員兼任司機、全程同車講解。車上有安全帶與遮雨設備，每車最多 ${price.guestsPerVehicle} 位乘客（不含司機），每一趟都是私人包車、不併車；費用見上一題。`,
     },
     {
       q: '導覽費包含門票嗎？',
