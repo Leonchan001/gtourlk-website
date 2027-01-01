@@ -48,13 +48,12 @@ export default function Contact({ trip, updateTrip: setTrip }) {
   }, [])
   const summary = bookingSummary(trip, lang)
   const kids = cleanKids(trip.kids, trip.people)
-  const kidsHalf = cleanKids(trip.kidsHalf, trip.people - kids)
   // The form asks for adults and children separately; the trip keeps the
   // total in `people` (what pricing, the summary and the LINE bot read).
-  const adults = Math.max(0, (Number(trip.people) || 0) - kids - kidsHalf)
+  const adults = Math.max(0, (Number(trip.people) || 0) - kids)
   const adultsValue = trip.people === '' ? '' : adults
-  const estimate = estimateTour(trip.people, trip.minutes, kids, kidsHalf)
-  const formula = priceFormula(trip.people, trip.minutes, kids, lang, kidsHalf)
+  const estimate = estimateTour(trip.people, trip.minutes, kids)
+  const formula = priceFormula(trip.people, trip.minutes, kids, lang)
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Taipei',
     year: 'numeric',
@@ -163,11 +162,9 @@ export default function Contact({ trip, updateTrip: setTrip }) {
                   less={copy.adultsLess}
                   more={copy.adultsMore}
                   value={adultsValue}
-                  max={50 - kids - kidsHalf}
+                  max={50 - kids}
                   onChange={(value) =>
-                    updateTrip({
-                      people: value === '' ? '' : value + kids + kidsHalf,
-                    })
+                    updateTrip({ people: value === '' ? '' : value + kids })
                   }
                   error={!estimate ? copy.peopleError : ''}
                 />
@@ -177,32 +174,12 @@ export default function Contact({ trip, updateTrip: setTrip }) {
                   less={copy.kidsLess}
                   more={copy.kidsMore}
                   min={0}
-                  max={Math.max(0, 50 - adults - kidsHalf)}
+                  max={Math.max(0, 50 - adults)}
                   value={kids}
                   describedBy="kids-note"
                   onChange={(value) => {
                     const next = Math.max(0, Number(value) || 0)
-                    updateTrip({
-                      kids: next,
-                      people: Math.max(1, adults) + next + kidsHalf,
-                    })
-                  }}
-                />
-                <GuestInput
-                  id="trip-kids-half"
-                  label={copy.kidsHalf}
-                  less={copy.kidsHalfLess}
-                  more={copy.kidsHalfMore}
-                  min={0}
-                  max={Math.max(0, 50 - adults - kids)}
-                  value={kidsHalf}
-                  describedBy="kids-note"
-                  onChange={(value) => {
-                    const next = Math.max(0, Number(value) || 0)
-                    updateTrip({
-                      kidsHalf: next,
-                      people: Math.max(1, adults) + kids + next,
-                    })
+                    updateTrip({ kids: next, people: Math.max(1, adults) + next })
                   }}
                 />
               </div>
@@ -339,9 +316,7 @@ export default function Contact({ trip, updateTrip: setTrip }) {
               </p>
               <p className="summary-people">
                 {trip.people || '—'} {lang === 'zh' ? '位旅客' : 'guests'}
-                {(kids > 0 || kidsHalf > 0) && (
-                  <span> ({copy.kidsShort(kids, kidsHalf)})</span>
-                )}
+                {kids > 0 && <span> ({copy.kidsShort(kids)})</span>}
                 <span> / {trip.minutes} min</span>
               </p>
               {estimate && (
