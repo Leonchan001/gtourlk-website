@@ -29,10 +29,22 @@ export function track(name, params = {}) {
   window.gtag('event', name, params)
 }
 
+let viewBookingFormSent = false
+// The booking section is taller than a phone viewport, so the exposure
+// event can miss when a visitor jumps straight to a field. Send it once,
+// whichever comes first: the section scrolling into view, a field focus,
+// or the first booking step.
+export function trackViewBookingForm() {
+  if (viewBookingFormSent) return
+  viewBookingFormSent = true
+  track('view_booking_form')
+}
+
 const sentSteps = new Set()
 // One `booking_step` per form field per page load, so the funnel shows how
 // far visitors get without flooding GA with every keystroke.
 export function trackBookingStep(step, params = {}) {
+  trackViewBookingForm()
   if (sentSteps.has(step)) return
   sentSteps.add(step)
   track('booking_step', { step, ...params })

@@ -11,7 +11,7 @@ import {
 import { EXPERIENCE_COPY } from '../data/experienceCopy'
 import { useLanguage } from '../i18n'
 import { SITE_COPY } from '../data/siteCopy'
-import { track, trackBookingStep } from '../analytics'
+import { track, trackBookingStep, trackViewBookingForm } from '../analytics'
 import { DurationInput, GuestInput } from './TripControls'
 import {
   COUPON_MINUTES,
@@ -39,10 +39,10 @@ export default function Contact({ trip, updateTrip: setTrip }) {
     if (!node || typeof IntersectionObserver === 'undefined') return
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        track('view_booking_form')
+        trackViewBookingForm()
         observer.disconnect()
       }
-    }, { threshold: 0.25 })
+    }, { threshold: 0.1, rootMargin: '0px 0px -10% 0px' })
     observer.observe(node)
     return () => observer.disconnect()
   }, [])
@@ -153,6 +153,7 @@ export default function Contact({ trip, updateTrip: setTrip }) {
           <form
             className="booking-form"
             onSubmit={(event) => event.preventDefault()}
+            onFocus={() => trackViewBookingForm()}
           >
             <div className="booking-count">
               <div className="booking-party">

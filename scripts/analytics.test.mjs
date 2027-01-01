@@ -32,7 +32,7 @@ test('booking funnel buttons carry analytics hooks', () => {
   const contact = fs.readFileSync('src/components/Contact.jsx', 'utf8')
   for (const hook of [
     "track('copy_summary'",
-    "track('view_booking_form')",
+    "trackViewBookingForm()",
     'trackBookingStep(step)',
     'data-analytics-summary="true"',
     'data-analytics-location="booking_direct_chat"',
