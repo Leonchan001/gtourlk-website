@@ -51,7 +51,7 @@ export default function ExperienceStory() {
           <div className="story-chapters">
             {copy.steps.map(([label, title, body], index) => (
               <article key={label} ref={el => { chapters.current[index] = el }} data-chapter={index} className={`story-step ${active === index ? 'is-current' : ''}`}>
-                <span className="story-number" aria-hidden="true">0{index + 1}</span>
+                <span className="story-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <div><p className="eyebrow">{label}</p><h3>{title}</h3><p className="body-copy">{body}</p></div>
               </article>
             ))}
