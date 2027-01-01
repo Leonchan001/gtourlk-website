@@ -401,6 +401,17 @@ function placeView(lang, id) {
           <p className="small-copy lp-walk-note">{copy.walkNote}</p>
         </aside>
       </div>
+      {PLACE_FAQS[id] && (
+        <section className="lp-faq">
+          <h2>{lang === 'en' ? 'Frequently asked questions' : '常見問題'}</h2>
+          {PLACE_FAQS[id][lang].map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p className="body-copy">{answer}</p>
+            </details>
+          ))}
+        </section>
+      )}
       <Cta lang={lang} title={copy.ctaTitle(p.name)} lineText={copy.linePlace(p.name)} />
     </>
   )
