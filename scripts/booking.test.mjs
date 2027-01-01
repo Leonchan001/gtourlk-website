@@ -98,12 +98,19 @@ test('phone check accepts Taiwan and international numbers, rejects junk', () =>
     assert.equal(validPhone(bad), false, bad)
 })
 
-test('adults plus children under 6: children at half price, vehicle minimum kept', async () => {
+test('children: under 3 free (one per vehicle), ages 3–6 half price', async () => {
   const { estimateTour } = await import('../src/data/booking.js')
-  // 2 adults + 2 children, 60 min: 2×200 + 2×100 = 600 (= vehicle minimum).
+  // 2 adults + 2 under-3s, 60 min: one free, one at regular rate:
+  // 3×200 = 600 (= vehicle minimum).
   assert.equal(estimateTour(4, 60, 2).total, 600)
-  // 4 adults + 1 child, 60 min: 4×200 + 100 = 900.
-  assert.equal(estimateTour(5, 60, 1).total, 900)
-  // 1 adult + 1 child: vehicle minimum NT$600.
+  // 4 adults + 1 under-3, 60 min: child free, 4×200 = 800.
+  assert.equal(estimateTour(5, 60, 1).total, 800)
+  // 1 adult + 1 under-3: vehicle minimum NT$600.
   assert.equal(estimateTour(2, 60, 1).total, 600)
+  // 9 adults + 1 under-3 (2 vehicles): child free, max(2×600, 9×200) = 1800.
+  assert.equal(estimateTour(10, 60, 1).total, 1800)
+  // 4 adults + 1 child aged 3–6, 60 min: 4×200 + 100 = 900.
+  assert.equal(estimateTour(5, 60, 0, 1).total, 900)
+  // 3 adults + 1 under-3 + 1 aged 3–6: 3×200 + 100 = 700.
+  assert.equal(estimateTour(5, 60, 1, 1).total, 700)
 })

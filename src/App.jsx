@@ -37,6 +37,12 @@ function readSavedTrip() {
         Number.isInteger(saved.kids) && saved.kids >= 0 && saved.kids <= 50
           ? saved.kids
           : 0,
+      kidsHalf:
+        Number.isInteger(saved.kidsHalf) &&
+        saved.kidsHalf >= 0 &&
+        saved.kidsHalf <= 50
+          ? saved.kidsHalf
+          : 0,
       minutes: [60, 90, 150].includes(saved.minutes) ? saved.minutes : 90,
       stops: Array.isArray(saved.stops)
         ? saved.stops.filter((id) => known.includes(id))

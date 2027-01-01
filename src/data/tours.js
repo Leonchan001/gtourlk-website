@@ -155,7 +155,9 @@ export const TOUR_PRICING = {
   oneToTwoHourly: 600,
   threePlusHourlyPerPerson: 200,
   guestsPerVehicle: 5,
-  // Children under 6 pay half the per-guest rate (vehicle minimum still applies).
+  // One child under 3 rides free per vehicle; children aged 3–6 pay half
+  // the per-guest rate (vehicle minimum still applies either way).
+  freeKidsPerVehicle: 1,
   childRate: 0.5,
   lineDiscountRate: 0.95,
 }
