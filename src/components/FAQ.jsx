@@ -34,7 +34,7 @@ export default function FAQ() {
           {getFaqs(lang).map((faq, i) => (
             <details className="faq-item" key={faq.q}>
               <summary>
-                <span className="faq-number">0{i + 1}</span>
+                <span className="faq-number">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{faq.q}</h3>
                 <span className="faq-plus" aria-hidden="true">
                   +
