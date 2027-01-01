@@ -15,8 +15,9 @@ export const INITIAL_TRIP = {
   contact: '',
   phone: '',
 }
-// Children under 6 are counted in `people` and pay half the per-guest rate,
-// but every vehicle costs at least the 1–2 guest rate per hour. With no
+// Children under 3 are counted in `people`; one rides free per vehicle and
+// any extra under-3s pay the regular rate, as do children aged 3 and over.
+// Every vehicle costs at least the 1–2 guest rate per hour. With no
 // children this is the published rule: 1–2 guests NT$600 per vehicle,
 // 3 or more NT$200 per guest.
 export function cleanKids(kids, people) {
@@ -24,10 +25,13 @@ export function cleanKids(kids, people) {
   if (!Number.isInteger(n) || n < 0) return 0
   return Math.min(n, Math.max(0, Number(people) || 0))
 }
+function freeKids(kids, vehicles) {
+  return Math.min(kids, vehicles * TOUR_PRICING.freeKidsPerVehicle)
+}
 function hourlyFee(guests, kids, vehicles) {
   const perGuest =
-    (guests - kids) * TOUR_PRICING.threePlusHourlyPerPerson +
-    kids * TOUR_PRICING.threePlusHourlyPerPerson * TOUR_PRICING.childRate
+    (guests - freeKids(kids, vehicles)) *
+    TOUR_PRICING.threePlusHourlyPerPerson
   return Math.max(TOUR_PRICING.oneToTwoHourly * vehicles, perGuest)
 }
 export function estimateTour(people, minutes, kids = 0) {
@@ -56,13 +60,13 @@ export function priceFormula(people, minutes, kids = 0, lang = 'zh') {
   const en = lang === 'en'
   const guests = Number(people)
   const children = cleanKids(kids, guests)
-  const adults = guests - children
   const hours = Number(minutes) / 60
   const { vehicles, total } = estimate
   const nt = (n) => money(n)
   const rate = TOUR_PRICING.threePlusHourlyPerPerson
-  const childFee = rate * TOUR_PRICING.childRate
-  const perGuest = adults * rate + children * childFee
+  const free = freeKids(children, vehicles)
+  const paying = guests - free
+  const perGuest = paying * rate
   const minimum = TOUR_PRICING.oneToTwoHourly * vehicles
   const time = en ? `${hours} h` : `${hours} 小時`
   let left
@@ -72,8 +76,8 @@ export function priceFormula(people, minutes, kids = 0, lang = 'zh') {
       : `每車 ${nt(TOUR_PRICING.oneToTwoHourly)} × ${vehicles} 台 × ${time}`
   else if (children)
     left = en
-      ? `(${nt(rate)} × ${adults} + ${nt(childFee)} × ${children} under 6) × ${time}`
-      : `（${nt(rate)} × ${adults} 人 + 兒童 ${nt(childFee)} × ${children} 人）× ${time}`
+      ? `(${nt(rate)} × ${paying} + ${free} under 3 free) × ${time}`
+      : `（${nt(rate)} × ${paying} 人 + 3 歲以下免費 ${free} 位）× ${time}`
   else
     left = en
       ? `${nt(rate)} × ${guests} guests × ${time}`
@@ -105,8 +109,8 @@ export function bookingSummary(trip, lang) {
   const pending = en ? 'To be confirmed' : '待確認'
   const route = EXPERIENCE_COPY[lang].booking.defaultRoute
   return en
-    ? `Hello GtourLK, I would like to ask about a private electric tour.\n\nContact name: ${trip.contact?.trim() || pending}\nMobile: ${trip.phone?.trim() || pending}\nDate / departure: ${trip.date || pending} / ${trip.departure || pending}\nPassengers (incl. children): ${trip.people}${kids ? ` (${kids} under 6)` : ''}\nDuration: ${trip.minutes} minutes\nPick-up: ${trip.pickup || pending}\nRoute: ${route}\nOther requests: ${trip.notes || 'None specified'}\nEstimated vehicles: ${estimate?.vehicles ?? pending}\nStandard total: ${estimate ? money(estimate.total) : pending}\nOfficial LINE estimate (5% off): ${estimate ? money(estimate.linePrice) : pending}\n\nPlease confirm availability, meeting point and final fee. Campaign coupons are not included in this estimate. Thank you.`
-    : `您好導鹿，我想詢問四輪電動車私人導覽：\n\n聯絡人：${trip.contact?.trim() || pending}\n手機：${trip.phone?.trim() || pending}\n日期 / 出發時間：${trip.date || pending} / ${trip.departure || pending}\n乘車人數（含兒童）：${trip.people} 位${kids ? `（6 歲以下兒童 ${kids} 位）` : ''}\n導覽時長：${trip.minutes} 分鐘\n上車地點：${trip.pickup || pending}\n路線：${route}\n其他需求：${trip.notes || '未指定'}\n預估車輛：${estimate?.vehicles ?? pending} 台\n牌價合計：${estimate ? money(estimate.total) : pending}\n官方 LINE 預約參考價（95 折）：${estimate ? money(estimate.linePrice) : pending}\n\n麻煩協助確認時段、集合地點與實際費用。試算尚未扣除活動優惠券，謝謝。`
+    ? `Hello GtourLK, I would like to ask about a private electric tour.\n\nContact name: ${trip.contact?.trim() || pending}\nMobile: ${trip.phone?.trim() || pending}\nDate / departure: ${trip.date || pending} / ${trip.departure || pending}\nPassengers (incl. children): ${trip.people}${kids ? ` (${kids} under 3)` : ''}\nDuration: ${trip.minutes} minutes\nPick-up: ${trip.pickup || pending}\nRoute: ${route}\nOther requests: ${trip.notes || 'None specified'}\nEstimated vehicles: ${estimate?.vehicles ?? pending}\nStandard total: ${estimate ? money(estimate.total) : pending}\nOfficial LINE estimate (5% off): ${estimate ? money(estimate.linePrice) : pending}\n\nPlease confirm availability, meeting point and final fee. Campaign coupons are not included in this estimate. Thank you.`
+    : `您好導鹿，我想詢問四輪電動車私人導覽：\n\n聯絡人：${trip.contact?.trim() || pending}\n手機：${trip.phone?.trim() || pending}\n日期 / 出發時間：${trip.date || pending} / ${trip.departure || pending}\n乘車人數（含兒童）：${trip.people} 位${kids ? `（3 歲以下兒童 ${kids} 位）` : ''}\n導覽時長：${trip.minutes} 分鐘\n上車地點：${trip.pickup || pending}\n路線：${route}\n其他需求：${trip.notes || '未指定'}\n預估車輛：${estimate?.vehicles ?? pending} 台\n牌價合計：${estimate ? money(estimate.total) : pending}\n官方 LINE 預約參考價（95 折）：${estimate ? money(estimate.linePrice) : pending}\n\n麻煩協助確認時段、集合地點與實際費用。試算尚未扣除活動優惠券，謝謝。`
 }
 
 // Route-card prices for a sample group: standard price, the LINE booking

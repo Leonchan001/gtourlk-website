@@ -46,7 +46,7 @@ export function getFaqs(lang) {
       },
       {
         q: 'How are children charged?',
-        a: `Children under 6 pay half the per-guest rate: NT$${price.threePlusHourlyPerPerson * price.childRate} per child per hour. Each vehicle still costs at least NT$${price.oneToTwoHourly} per hour, so for small groups the price is often the vehicle minimum. Enter children in the booking form and the estimate shows the calculation.`,
+        a: `One child under 3 rides free per vehicle; children aged 3 and over pay the regular per-guest rate. Each vehicle still costs at least NT$${price.oneToTwoHourly} per hour, so for small groups the price is often the vehicle minimum. Enter children under 3 in the booking form and the estimate shows the calculation.`,
       },
       {
         q: 'Do you offer local pick-ups and rides without a tour?',
@@ -101,7 +101,7 @@ export function getFaqs(lang) {
     },
     {
       q: '小孩怎麼收費？',
-      a: `6 歲以下兒童半價，每人每小時 NT$${price.threePlusHourlyPerPerson * price.childRate}；但每車每小時最低 NT$${price.oneToTwoHourly}，人數少時通常以每車最低價計算。在預約表單填入兒童人數，試算會列出算式。`,
+      a: `3 歲以下兒童免費（每車限 1 位），3 歲以上依一般乘客計費；每車每小時最低 NT$${price.oneToTwoHourly}，人數少時通常以每車最低價計算。在預約表單填入 3 歲以下兒童人數，試算會列出算式。`,
     },
     {
       q: '有提供一般接送嗎？',
