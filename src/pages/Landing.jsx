@@ -222,6 +222,46 @@ const provider = (lang) => ({
   telephone: BUSINESS.phones[0].tel,
 })
 
+
+const PLACE_FAQS = {
+  鹿港天后宮: {
+    zh: [
+      ['鹿港天后宮怎麼去？', '天后宮在鹿港老街核心，導鹿導覽車會停靠並下車導覽；自行前往可從中山路老街步行進入。'],
+      ['天后宮建議停留多久？', '參拜加看建築細節約 20–30 分鐘，90 分鐘以上路線通常會安排下車停留。'],
+      ['導覽會在天后宮下車嗎？', '會。天后宮是標準路線的下車導覽點，導覽員會陪同入內解說媽祖信仰與廟宇工藝。'],
+    ],
+    en: [
+      ['How do I get to Lukang Tianhou Temple?', 'It sits at the heart of the old street. GtourLK tours stop here and the guide walks in with you; on foot, enter from Zhongshan Road.'],
+      ['How long should I spend at Tianhou Temple?', 'About 20–30 minutes for worship and the architecture; 90-minute and longer tours normally stop here.'],
+      ['Does the tour stop at Tianhou Temple?', 'Yes. It is a hop-off stop on the standard route, with the guide explaining Mazu worship and temple craft inside.'],
+    ],
+  },
+  鹿港龍山寺: {
+    zh: [
+      ['鹿港龍山寺怎麼去？', '龍山寺在鹿港南側金門巷，離老街步行約 10 分鐘；導鹿 90 分鐘以上路線會停靠下車導覽。'],
+      ['龍山寺建議停留多久？', '看藻井、戲台與石雕約 20–30 分鐘，是鹿港建築工藝最值得慢慢看的一站。'],
+      ['導覽會在龍山寺下車嗎？', '90 與 150 分鐘路線會下車導覽；60 分鐘路線視時間可能改在車上解說。'],
+    ],
+    en: [
+      ['How do I get to Lukang Longshan Temple?', 'It is on Jinmen Lane south of the old street, about a 10-minute walk; GtourLK 90-minute and longer tours stop here.'],
+      ['How long should I spend at Longshan Temple?', 'About 20–30 minutes for the caisson ceiling, stage and stone carving — the finest temple craftsmanship in Lukang.'],
+      ['Does the tour stop at Longshan Temple?', 'The 90- and 150-minute routes hop off here; on the 60-minute route it may be explained from the vehicle if time is short.'],
+    ],
+  },
+  九曲巷: {
+    zh: [
+      ['九曲巷怎麼去？', '九曲巷在金盛巷一帶，入口靠近老街；導覽車停靠附近後由導覽員帶著步行走完彎巷。'],
+      ['九曲巷建議停留多久？', '走完巷弄加拍照約 10–15 分鐘，常與十宜樓、意樓排在同一段步行導覽。'],
+      ['導覽會帶走九曲巷嗎？', '會。九曲巷是步行導覽段，導覽員會解說防風、風水與巷弄裡的老屋故事。'],
+    ],
+    en: [
+      ['How do I get to Nine-Turns Lane?', 'It is around Jinsheng Lane near the old street; the vehicle parks nearby and the guide walks the bends with you.'],
+      ['How long should I spend in Nine-Turns Lane?', 'About 10–15 minutes to walk and photograph it, usually paired with Shiyi Lou and Yi Lou on the same walking stretch.'],
+      ['Does the guide walk Nine-Turns Lane with us?', 'Yes. It is a walking segment; the guide explains the wind-breaking bends, feng shui and the old houses along the lane.'],
+    ],
+  },
+}
+
 function placeView(lang, id) {
   const place = placeById(id)
   const guide = PLACE_GUIDES[id]
@@ -253,6 +293,18 @@ function placeView(lang, id) {
       ...(place.source && { sameAs: place.source }),
     },
     breadcrumbSchema(trail),
+    ...(PLACE_FAQS[id]
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: PLACE_FAQS[id][lang].map(([question, answer]) => ({
+              '@type': 'Question',
+              name: question,
+              acceptedAnswer: { '@type': 'Answer', text: answer },
+            })),
+          },
+        ]
+      : []),
   ]
   const body = (
     <>
@@ -412,6 +464,8 @@ function tourView(lang, minutes) {
           name: copy.pair(prices.pair),
           price: String(prices.pair),
           priceCurrency: 'TWD',
+          availability: 'https://schema.org/InStock',
+          priceValidUntil: '2027-12-31',
           url: absolute(tourPath(lang, minutes)),
         },
         {
@@ -419,6 +473,8 @@ function tourView(lang, minutes) {
           name: copy.perPerson(prices.perPerson),
           price: String(prices.perPerson),
           priceCurrency: 'TWD',
+          availability: 'https://schema.org/InStock',
+          priceValidUntil: '2027-12-31',
           url: absolute(tourPath(lang, minutes)),
         },
       ],

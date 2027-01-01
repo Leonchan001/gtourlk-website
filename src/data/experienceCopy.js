@@ -184,10 +184,10 @@ export const EXPERIENCE_COPY = {
       kicker: 'Lukang · Private electric tours',
       lines: ['Through the lanes.', 'Into the stories', 'of Lukang.'],
       intro:
-        'A private electric-vehicle tour of Lukang, 60 to 150 minutes, just for your group. Your local guide drives and rides with you, from Tianhou Temple and the old streets to Longshan Temple. English-speaking guide available: just ask when you book.',
+        'A private electric-vehicle tour of Lukang, 60 to 150 minutes, just for your group. Your local guide drives and rides with you, from Tianhou Temple and the old streets to Longshan Temple. One English-speaking guide is available, so please book ahead and ask for English guiding when you book.',
       book: 'Check price & book',
       explore: 'Routes & times',
-      note: 'Book ahead or on the day, subject to availability · Ask for an English-speaking guide when you book',
+      note: 'Book ahead or on the day, subject to availability · One English-speaking guide: please book ahead for English guiding',
       photo: 'Osmanthus Alley Art Village / GtourLK',
       metadata: 'Private tours, never shared / Up to 5 passengers per vehicle, plus the driver / 5% off when you book on LINE',
     },
@@ -330,7 +330,7 @@ export const EXPERIENCE_COPY = {
         'Copy was unavailable. Select the full summary below and copy it into LINE.',
       line: 'Ask about this trip on LINE',
       instruction:
-        'The button opens GtourLK’s official LINE with your trip summary already filled in. Just check it and send.',
+        'The button opens GtourLK’s official LINE with your trip summary already filled in. Just check it and send. No LINE? Use “Copy inquiry summary” below and paste it into any chat or email to us.',
       pending: 'Date to be confirmed',
       estimate: 'Estimated tour total',
       priceNote: 'Your guide confirms the final itinerary and fee.',
@@ -349,7 +349,7 @@ export const EXPERIENCE_COPY = {
       night:
         'After 19:00, please use LINE. Replies begin at 08:00 the next day.',
       map: 'View location',
-      notice: 'Book ahead or on the day, subject to availability. Need an English-speaking guide? Tell us when you book.',
+      notice: 'Book ahead or on the day, subject to availability. We have one English-speaking guide, so please book ahead and tell us you need English guiding.',
       dateError: 'Please choose today or a future date.',
       peopleError:
         'Enter 1–50 guests. For a larger group, contact GtourLK directly.',
